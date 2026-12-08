@@ -52,7 +52,7 @@ Preserved implementation: `phase4_exact.py`, `phase4_single.py`, `phase4_scenari
 
 The exact inventory reference and tensor simulator work on the tested problems. The supervised single-product surrogate trains on 4,096 settings, validates on 512, and tests on 512. With three differentiable independent policy-evaluation refinements it passes probability V1: mean TV 0.0125226, setting-p95 TV 0.0810299. Its neural warm start alone fails (mean TV about 0.10998).
 
-The original raw four-plan whole-basket actor **fails V1**, with mean action-distribution TV 0.1388186 for two products and 0.2015235 for three, on 32 test worlds of each size. Gate: equal-setting mean TV ≤0.03 and setting-p95 TV ≤0.10, separately by basket size. This concerns action probabilities and order sequences, not merely average cost.
+The original raw four-plan whole-basket actor **fails V1**, with mean action-distribution TV 0.1388186 for two products and 0.2015235 for three, on 32 tevest worlds of each size. Gate: equal-setting mean TV ≤0.03 and setting-p95 TV ≤0.10, separately by basket size. This concerns action probabilities and order sequences, not merely average cost.
 
 Small-basket joint planning to convergence produces almost exact answers (mean TV about 4e-8 and 9e-8) and matching common-random-number sequences. That saved hybrid is labeled `PASS_VALIDATED_DOMAIN` / `FROZEN_VALIDATED_DOMAIN` in `v2/results/p4`. **The planner passes even without the learned actor. Its success does not complete Task 25 or validate the scalable raw policy.** `basket_decoder.pt`'s historical `v1_passed=True` refers to its planner-assisted configuration, not a passing raw actor. Preserve historical code/weights; do not overwrite their evidence or promote them as a completed whole-trip decoder.
 
