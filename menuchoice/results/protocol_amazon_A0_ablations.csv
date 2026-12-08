@@ -1,0 +1,8 @@
+dataset,ablation,result,value
+amazon,A0 full methodology,L2 slope and its tier share,-0.001; share 0.675
+amazon,A1 remove the tier decomposition,the slope alone conceals its tier share,-0.001 (share not visible)
+amazon,A2 remove large-quantity lines,small-line slope S1 (qty <= 5),-0.001
+amazon,A3 one price definition only,range across W1-W7,-0.145 to -0.022
+amazon,A4 remove product-month effects,L1 (product FE) vs L2 (product x month FE),-0.002 vs -0.001
+amazon,A5 remove historical segmentation,one slope vs T10 segment slopes,Retail-like: -0.002; New/Unclassified: -0.001
+amazon,A6 remove row-level price from LightGBM,Year2 RMSE G0 vs G1 (seen products),0.2382 vs 0.2438
