@@ -1,5 +1,7 @@
 # Phase 4 checkpoint
 
+Update 9 December: scalable Phase 4 remains open. The energy experiment is archived after 20,000 updates; no training is active. The proposed earliest-runout coupling and its second-runout extension were checked analytically/numerically on the eight fixed training worlds. The first cannot satisfy the required eight-world gate; the second narrowly misses one fixture even with unrestricted per-state functions. See [feedback assessment](docs/phase4_runout_feedback_assessment.md) and [capacity evidence](results/p4/runout_feedback_check/capacity_cpu.json). Preserve the historical limited hybrid status below; it does not establish a passing raw scalable actor.
+
 Saved 8 December 2026. The [manifest](results/p4/run_manifest.json) is **PASS_VALIDATED_DOMAIN**, and the [frozen decoder](results/p4/frozen_decoder.json) is **FROZEN_VALIDATED_DOMAIN**. This status applies to the hybrid decoder on single products and small baskets. The raw scalable actor still fails V1, so scalable full-market basket inference is an unresolved part of the intended decoder.
 
 The exact soft reference, supervised single-product network, shared-trip maximum-entropy RL actor, differentiable policy refinements, sequence simulator, frozen API and results gallery are built. No real orders trained them. Raw data and prior frozen market schedules are unchanged. The owner authorized GPU use and the isolated PyTorch installation after CPU dry runs.
