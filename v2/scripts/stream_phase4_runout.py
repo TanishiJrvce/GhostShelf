@@ -20,7 +20,8 @@ from phase4_train_joint_value import control_target
 from phase4_runout_actor import RunoutPolicy
 from phase4_runout_menus import replace_menus,prepare_complete
 from phase4_io import save_torch
-from train_phase4_runout import update,assess
+from train_phase4_runout import assess
+from phase4_runout_batch import update
 from run_phase4_sigma_test import peak_memory_mb
 
 OUT=rt.OUT/'runout_actor/stream';DATA=rt.DATA/'runout_actor/stream'
@@ -28,7 +29,7 @@ OUT=rt.OUT/'runout_actor/stream';DATA=rt.DATA/'runout_actor/stream'
 
 def hashes():
     return {n:hashlib.sha256((rt.ROOT/'scripts'/n).read_bytes()).hexdigest() for n in
-        ('stream_phase4_runout.py','phase4_runout_actor.py','phase4_runout_menus.py','train_phase4_runout.py','phase4_menu_economics.py')}
+        ('stream_phase4_runout.py','phase4_runout_actor.py','phase4_runout_menus.py','train_phase4_runout.py','phase4_menu_economics.py','phase4_runout_batch.py')}
 
 
 def full_menus(s):
@@ -138,7 +139,7 @@ def main():
             if args.stage=='probe':
                 _,records=batch_generate(1,'cuda',DATA/'gpu_probe')
                 _,pairs=specs(2,1);pairs=pairs+[(a+16,b+16) for a,b in pairs]
-                values=update(actor,records,opt,rng,'cuda',states=16,matched=pairs);torch.cuda.synchronize();manifest['update']=values
+                values=update(actor,records,opt,rng,'cuda',states=64,matched=pairs);torch.cuda.synchronize();manifest['update']=values
             else:
                 probe=json.loads((OUT/'probe_manifest.json').read_text())
                 if probe['status']!='PASS' or probe['source']!=hashes():raise RuntimeError('Run the measured GPU path first.')
