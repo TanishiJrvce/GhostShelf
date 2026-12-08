@@ -1,7 +1,15 @@
 # Preserve exact source bytes: frozen implementation hashes are byte-sensitive.
 * -text
+*.parquet filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text
+*.pt filter=lfs diff=lfs merge=lfs -text
+*.npz filter=lfs diff=lfs merge=lfs -text
+menuchoice/data/** filter=lfs diff=lfs merge=lfs -text
 v2/data/** filter=lfs diff=lfs merge=lfs -text
 v2/results/**/*.pt filter=lfs diff=lfs merge=lfs -text
 v2/results/p2/learned_menus.jsonl filter=lfs diff=lfs merge=lfs -text
 v2/results/p2/menu_cells.csv filter=lfs diff=lfs merge=lfs -text
 v2/results/p2/schedules.csv filter=lfs diff=lfs merge=lfs -text
+v2/results/p3/*.csv filter=lfs diff=lfs merge=lfs -text
+v2/results/p3/retail_validation_v*/menus_fold_*.jsonl filter=lfs diff=lfs merge=lfs -text
+v2/results/p3/retail_validation_v*/train_fold_*.csv filter=lfs diff=lfs merge=lfs -text
