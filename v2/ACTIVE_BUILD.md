@@ -1,5 +1,15 @@
 # Current continuation
 
+The owner's sigma-unit, policy-only critic test **PASSED on eight fixed training worlds**, with one shared network. Exact-reference average TV is 0.00944809, worst-world TV 0.02714282; all eight are below 0.03 after 2300 CPU updates. See [the test report](docs/phase4_sigma_policy_test.md) and `results/p4/sigma_policy_test`. No training job is active. No 512-world run or GPU training was performed for this test.
+
+Active experimental code is `scripts/phase4_sigma_critic.py` and `scripts/run_phase4_sigma_test.py`; reloaded checkpoint verification is `scripts/verify_phase4_sigma_checkpoint.py`. Predictions use `V0 + sigma*g`, without learned horizon multipliers or a value-level training phase. Each step covers all eight worlds, equivalent to 32 balanced repeated draws; cached duplicates avoid redundant computation. The old K-scaled table helper is explicitly incompatible with this critic.
+
+This establishes shared training fit, not unseen-world V1 or a passing compressed actor. The new checkpoint is not frozen as the completed decoder. The next build test is broader policy-only training with actual 32-world batches and held-out validation, then actor probability/sequence validation. The original failed broad run and historical limited hybrid remain preserved. No switch to conditioning on observed trips has occurred. Existing project architecture and phase boundaries still apply.
+
+# Earlier audit and build state
+
+# Current continuation
+
 **Phase 4 is incomplete. No training job is active.** The owner requested a root-cause audit across Phases 0–4. See [the audit](docs/phase0_4_root_cause_audit.md) and [findings](results/audit_p0_p4/findings.json).
 
 All raw hashes and preserved production hashes match. Full transaction lineage and Phase 2 entity/cycle accounting reconcile. Existing Phase 0–4 tests pass. No market ledgers numerically enter Phase 4 training; it is synthetic-only.
