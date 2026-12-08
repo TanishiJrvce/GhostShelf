@@ -122,4 +122,10 @@ Ablations, each read as an economic finding: fixed tiers instead of the learned 
 
 ## TASK
 
+### Build notes, 8 December 2026
+
+The owner authorized the Phase 3 correction and then Phase 4. Phase 3 design version 3 passes on identified placebo families; its all-unit retail placebo is unidentified and all causal-use flags remain false. Independent buyer-fold menus and locally supported pre-activation contrasts replace the invalid zero-raw-mass interpretation of the original shuffled-menu diagnostic. Earlier designs remain preserved.
+
+Phase 4 retains the agreed exact-reference, supervised single-product and whole-trip maximum-entropy RL architecture. The implemented decoder uses smooth neural economic warm starts with differentiable soft policy evaluation and improvement. Raw neural accuracy is reported separately from hybrid accuracy. Small-basket planning success does not establish that the scalable actor works on full market baskets. See `phase4_methods.md`, the generated `phase4_report.md`, and the frozen manifest for the actual supported domain. No real orders train this decoder; Phase 5 has not started.
+
 [Replace with the task, for example: "Critique this architecture as a referee would: where is identification weakest?" or "Write the training code for Step 2" or "Propose a title and abstract."]

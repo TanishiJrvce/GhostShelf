@@ -1,0 +1,920 @@
+wait, # Project brief for an LLM collaborator
+
+Copy everything below the line into a new conversation. Replace the TASK section at the end with what you want the model to do.
+
+---
+
+You are a collaborator on an applied economics research project that builds a custom machine-learning model. Read this brief in full before answering. It is the complete context: assume nothing else exists.
+
+## 1. The question
+
+Many sellers and rule-makers make the cost of buying depend on how much is bought at once: quantity tiers ("12 or more: £0.85 each"), multi-packs (a 24-pack cheaper per item than two 12-packs), and procurement thresholds (any city purchase above $3,000 needs three quotes, so the cost of an order jumps there). Call any such rule a **quantity schedule**. A flat price is the schedule with no steps.
+
+The project asks: **when a schedule rewards larger orders, do buyers buy more in total, or do they only repackage the same purchases into fewer, larger, differently timed orders?**
+
+A buyer can respond in four ways:
+- **Expansion**: buy more over a period, because the effective price is lower. This is the only real demand response.
+- **Consolidation**: the same total, in fewer, larger orders, holding more stock in between.
+- **Timing**: buy ahead of a price rise or during a temporary cut.
+- **Reshaping around a threshold**: trim an order to stay under it (shaving), split it in two (splitting), or buy through a channel the rule does not cover.
+
+In a single order record all four look the same: a bigger order. Separating them is the project's contribution.
+
+## 2. Background the model is built on
+
+**Why schedules exist (to be tested, not assumed):** seller cost savings on large orders; screening, i.e. second-degree price discrimination (Maskin and Riley 1984; Wilson 1993); shifting inventory onto buyers; or law (procurement rules).
+
+**Inventory theory.** A buyer using c units per period, with cost k per order line, holding cost h per unit of value per period and price p, orders about q* = sqrt(2kc/(hp)): the square-root law (Harris 1913; Baumol 1952; Tobin 1956). If orders happen on a fixed weekly cycle, an order must last at least one cycle (q ≥ c). So slow-moving products follow the square-root law (slope 0.5 of log order size on log usage), and fast-moving products are ordered every week in amounts equal to usage (slope 1). The usage level where buyers switch, c* = 2k/(hp), reveals the ratio k/h.
+
+**Bunching.** Buyers pile up at a kink or notch in a schedule (Saez 2010; Kleven and Waseem 2013). A notch (a fixed cost added to the whole order above a threshold) should leave a pile just below and a hole just above; the size of the hole relative to the pile measures the fixed cost. Procurement evidence: Carril (2021); Palguta and Pertold (2017).
+
+**Known traps the design must avoid:**
+- **Paid vs posted prices.** Average paid unit prices mix the schedule with which tiers were bought that month (the unit-value problem; Deaton 1988). Use posted schedules.
+- **Per-order vs per-period.** A static model fitted to orders mistakes consolidation and stockpiling for demand response and overstates elasticities (Hendel and Nevo 2006). The outcome is units purchased over a fixed horizon.
+- **The square-root accounting trap.** Usage computed from the same orders equals order size times frequency, which builds in a slope between 0 and 1. Measured on the same period the slope is 0.81 (Online Retail II) and 0.54 (Iowa); using the previous year's usage it is 0.55 and 0.38; on Iowa, instrumenting previous-year usage with the year before gives 0.48.
+- **Selection.** Who faces which schedule is chosen: trade vs guest price lists, contracts vs open-market purchases.
+- **Prices that follow demand.** Iowa price rises are rarer in November–December (0.7–1.0% of item-months against 1.3–2.2% earlier in the year), so seasonality must be controlled.
+- **Discreteness.** Cases and packs restrict what can be bought; some bunching is packaging, not response.
+- **Unequal access.** Bulk discounts need cash and storage (Orhun and Palazzolo 2019).
+
+## 3. The four markets
+
+| Market | Records | Schedule | Role in the project |
+|---|---|---|---|
+| **Iowa liquor wholesale, 2021–2025** (Iowa Data Hub) | ~15M invoice lines; ~2,000 stores; median 24 products per order day; 53% of gaps between a store's orders are exactly 7 days | None: one state-posted price per bottle per month; case packs | **Flagship.** Iowa is a control state for spirits, so stores buy through the state and purchases should be close to complete (to verify). Identifies ordering costs, hidden consumption and the demand response to posted price changes |
+| **UCI Online Retail II** (UK gift wholesaler, Dec 2009–Dec 2011) | ~1.07M lines; ~5,900 registered buyers plus guests; median 15 products per invoice | Posted quantity tiers per product; a registered (trade) list and a guest list | The business-to-business menu. Posted prices change in only 2.3% of product-months; there is a catalogue repricing from September 2011 |
+| **City of Austin purchase orders, 2021–2026** (open data 3ebq-e9iz) | 68,546 lines; 37,655 orders; 45 departments; 2,133 vendors | Legal thresholds at $3,000, $5,000 and $50,000 on open-market purchases; master contracts as an alternative channel | Notches set by law. Mostly analysed without the model; contract orders are a channel buyers choose, not a control group |
+| **Amazon purchases, Open e-commerce 1.0** (Harvard Dataverse) | 1.81M purchases by ~5,000 US households, 2018–2022, with a 23-question survey (income, household size) | Pack sizes of the same product | Who can use bulk discounts; March 2020 stockpiling. Households also buy elsewhere, so consumption cannot be inferred here |
+
+## 4. The model (combined architecture)
+
+Core idea: **purchases are a compressed recording of consumption.** Every buyer has a hidden consumption signal (bottles sold off the shelf, goods used). The order log samples that signal only on order days and rounds it to orderable quantities. A schedule changes the sampling and rounding; only a change in the price level changes the signal itself. So consolidation and timing are changes in the recording; expansion is a change in the signal.
+
+The model is a pipeline of six steps. Each step is trained, checked and **frozen** before the next, so no later step can absorb an earlier step's errors.
+
+**Step 1: Schedule (menu learner).** From transaction prices alone, learn each product's posted schedule per month and price list: breakpoints, step sizes, and whether discounts apply to all units or only beyond the break. A differentiable step function sharpened during training into a readable price list; robust likelihood; breakpoints shared within product groups.
+- Iowa: it should learn no steps (a built-in check).
+- Amazon: a price-per-item curve over pack sizes.
+Frozen before any buyer behaviour is fitted.
+
+Austin's thresholds are compliance costs: they never appear in recorded prices, so the menu learner cannot find them. Austin gets a separate **bunching detector** on the distribution of purchase-order totals, which searches for piles and holes without being told the law and is then checked against $3k / $5k / $50k.
+
+**Step 2: The optimal-buyer decoder for the whole trip, trained in simulation only.** Each week the buyer decides whether to place an order at all (paying a shared order cost K), which products to include (each line costs k_j), and how much of each. Inputs: the buyer's costs (order cost, line cost, holding cost, storage limit, stockout cost), current stock of each product, consumption rates, price expectations and any schedule (flat, tiered, packs). Output: the probability of each action, not a single optimal action.
+- **Choice is stochastic by design.** Buyers have random decision shocks with scale σ (logit / random-utility shocks), so the policy is the soft (maximum-entropy) optimum and σ is a buyer parameter the encoder infers. Without σ, any order off the optimal plan would have zero likelihood. These probabilities are economic, not RL exploration noise: the maximum-entropy optimal policy equals the logit choice probabilities of a dynamic discrete-choice model (Rust), with temperature σ.
+- **Single product: exact.** A soft dynamic programme on a stock grid is solved exactly at thousands of sampled parameter and schedule combinations. A network is trained (supervised) to reproduce those solutions, with smooth activations so gradients pass cleanly into Steps 3–4.
+- **Whole basket: maximum-entropy RL.** Joint ordering across many products is too large for exact methods, so the basket policy is trained by maximum-entropy RL. It is trusted only where it matches the exact soft dynamic programme on small baskets (two or three products), where both can run.
+- Before use, it must reproduce the theory on simulated buyers: square-root sizes, the switch to weekly ordering, products bundled into shared orders, piling at tier breaks.
+- Buyers whose inferred parameters fall outside the range the decoder was trained on are flagged.
+It never sees real data, and is frozen.
+
+**Step 3: Buyer encoder (amortised inference).** Reads a buyer's full order history and outputs a distribution over:
+- each product's consumption, restricted to a level, item seasonality and a few shocks shared across the buyer's basket. Week-to-week timing is the decoder's job, not consumption's: the data pin down consumption only at low frequency (purchases over months ≈ consumption over months), and a freely moving weekly path could explain any order pattern;
+- starting stock, as a hidden variable, with a burn-in period;
+- the buyer's own costs and σ, as interpretable numbers, not an embedding.
+Architecture: attention over (product, week) entries; continuous-time handling of irregular dates. Stock = starting stock + orders − consumption. Explicit prior distributions for every hidden variable; the variational objective balances explaining the orders against those priors. Required check: whether materially different explanations (different starting stock, consumption and costs) fit the same orders equally well, and whether the counterfactual conclusions survive them.
+
+**Step 4: Demand.** Consumption responds to the **posted** price level (never the paid unit price, which depends on the chosen quantity), with item seasonality and shared shocks:
+log c_jt = μ + ε·log P̄_jt + s_j(month) + shocks.
+ε is identified only from posted price changes. That only the price level, not the schedule's shape, moves consumption is an imposed restriction, and the decomposition in Step 6 is stated as conditional on it.
+
+Steps 3 and 4 are trained together on real order logs through the frozen decoder (amortised variational inference). The data can move only the hidden consumption, starting stock, costs, σ and ε; it cannot change the economics in the decoder. **Scale:** purchase costs enter in dollars with a fixed coefficient, which anchors the scale of the other costs and σ through responses to posted price changes. Where that variation is thin, report cost ratios, not dollars.
+
+**Known risk: price expectations.** The decoder assumes a model of how buyers expect prices to move. If real expectations differ, the encoder may push the unexplained spike-and-dip around price changes into consumption and bias ε. The myopic-buyer ablation and the model-free event studies around temporary cuts are the checks.
+
+**Step 5: Measurement check.** Model-free estimates are made separately and serve as targets the model must reproduce: bunching at tier breaks and thresholds, event studies around posted price changes and temporary cuts, the order-size–gap slope (first looks: 0.38 Iowa, 0.13 Online Retail II), the square-root slope.
+
+**Step 6: Economics, with one RL agent outside the model.**
+- **Decomposition:** hold inferred consumption fixed and change the schedule → the change in purchases is repackaging; move consumption through ε → real demand.
+- **Counterfactual schedules:** e.g. Iowa's flat price replaced by Online Retail II-style tiers; Amazon without pack discounts; Online Retail II's menu flattened.
+- **Free-decoder gap:** an unconstrained neural decoder fitted for comparison. The gap is an upper bound on what inventory economics misses, since the free decoder also absorbs non-economic regularities (delivery days, accounting quirks).
+- **RL agent, the fully optimising buyer:** solves each store's ordering problem under the inferred costs with no decision noise and full foresight. Its costs against the model's noisy buyers give **the value of fully optimised ordering under the inferred costs**, labelled model-dependent. It is not evidence that stores are inefficient: the costs were inferred assuming near-optimal behaviour, and the agent may use freedoms or information real stores lack.
+- **Why the menu exists, tested directly (no agent):** under cost-based pricing, tier discounts should roughly equal the per-order handling savings; under screening, tier breaks should sit where the inferred buyer types separate. Both are checked against the inferred distribution of buyer costs on Online Retail II. Matching one pattern is evidence, not proof, of the seller's motive.
+
+## 5. Research designs
+
+| Design | Comparison | What it can show |
+|---|---|---|
+| Schedule ladder | One model across flat (Iowa), tiered (Online Retail II), pack (Amazon) and notched (Austin) schedules | Whether buyer costs and types generalise across institutions |
+| Static vs dynamic | The same data through a static per-purchase choice model and through the dynamic model | How much ignoring stock overstates price response for business buyers |
+| Fully optimised buyer | The model's buyers vs the RL agent | The value of fully optimised ordering under the inferred costs (model-dependent) |
+| Why the menu exists | Tier discounts vs per-order savings; tier breaks vs where inferred buyer types separate | Evidence on cost-based pricing vs screening |
+| Synthetic worlds | Estimators trained and tested where the truth is known | What simpler methods get wrong and by how much |
+| Transfer | Iowa 2021–24 → 2025; Online Retail II year 1 → year 2; costs learned on Iowa applied to Online Retail II | Whether the estimated costs are stable structure |
+| Natural experiments | Austin notches; Iowa temporary cuts; the 2011 repricing; March 2020; weeks where holidays break the weekly cycle (if they exist) | Model-free anchors |
+
+Ablations, each read as an economic finding: fixed tiers instead of the learned menu; paid instead of posted prices; products ordered independently instead of jointly; myopic buyers (no price expectations); no buyer differences vs a finite mixture vs the encoder; encoder given recorded attributes only vs full order history.
+
+## 6. Rules
+
+- Two checks protect the headline claims: the model must recover known parameters from simulated data (90% intervals covering the truth in about 90% of simulated datasets), and placebos (fake thresholds at $4,000 and $10,000; fake price-change dates; schedules shuffled across months) must show nothing. Recovery data are generated by the **exact** solver, never by the trained decoder network, so the network's approximation error is part of what is tested. Recovery is also run on deliberately misspecified simulated worlds (wrong expectations, rule-of-thumb buyers), and the fitted model is checked by predicting held-out order histories. Everything else is a result to report, whichever way it falls.
+- Every result carries a claim level: ESTABLISHED, CONSISTENT-WITH (a named alternative not ruled out), PROMISING, NOT ESTABLISHED, WITHDRAWN. No causal language for associations. Test boring explanations before interesting ones.
+- The split into consolidation and expansion is an output of the model and must be labelled as model-dependent; no dataset observes consumption.
+- Uncertainty: bootstrap over buyers, re-running every step.
+- Hardware: one laptop GPU (RTX 4050, 6 GB). Designs must fit it.
+- This is a student project built with AI assistance; explanations should make the reasoning learnable, not just the result.
+
+## 7. Open facts to verify before building
+
+- Whether Iowa stores buy all spirits through the state, and whether Iowa announces next month's prices in advance (this decides whether forward buying around price rises is possible).
+- Which Austin thresholds were in force on which dates, what spending they apply to, the anti-splitting rules and the exemptions.
+- How well Amazon pack families can be matched from product titles.
+- Whether the combination of ideas in Section 4 is new: dynamic inventory estimation where inventory is observed exists (Aguirregabiria and coauthors on a retail chain; Bray and coauthors on a 73-store supplier), as do neural approximations of economic models. Norets (2012) on neural-network approximation in dynamic discrete-choice estimation is a starting point (cited from memory; check it). The novelty claim needs a literature search.
+
+# All tasks, Phase 0 to Phase 6: for an agent, built from scratch
+
+Give these to an agent in order. They describe what to do and the intended outcome, not how to code it. The agent builds everything itself; no code from earlier attempts is reused.
+
+Phases, as in the plan doc's build plan: 0 audit, 1 exhibits, 2 schedules and order cycles, 3 model-free estimates, 4 decoder, 5 inference, 6 economics and write-up. Each phase ends at a gate; the plan doc is updated at every gate, before the next phase starts.
+
+## Context the agent needs first
+
+- **Read** `docs/project_prompt.md`: the whole project, its question, the four markets and the model.
+- **Raw data** (never edit): `data/raw/` holds the four markets' files as downloaded. Their checksums are in `docs/raw_checksums.txt`.
+  - `iowa/iowa2021.zip` … `iowa2025.zip`: five CSV parts per year.
+  - `online_retail_ii/online_retail_II_raw.parquet`
+  - `austin/austin_po_2021plus_raw.csv`
+  - `amazon/amazon-purchases.csv`, `amazon/survey.csv`, `amazon/fields.csv`
+- **Phase 0's purpose:** before any analysis, establish what every record means, clean it with every dropped row accounted for, and verify the institutional rules each market runs under. Nothing is modelled in Phase 0.
+- **Phase 0 gate (the definition of done):** every field of every market is documented; the cleaning waterfall reconciles exactly to the raw row counts; the institutional facts the design depends on are sourced or marked UNCONFIRMED.
+
+## Rules for every task
+
+- Every number reported must come from code run on the files, kept as a script. No hand-copied numbers.
+- Every fact about the world (laws, prices, rules) needs a source link plus the section. If a primary source can't confirm it, write UNCONFIRMED.
+- Report problems; don't hide them. A data problem found is a result.
+- Code needs tests that check its outputs (counts reconcile, ids unique, no impossible values), and runs from the command line.
+- No new downloads without asking the user.
+- Write outputs only where each task says.
+
+## Findings from a first look, to re-verify, not trust
+
+A quick earlier profile found the following. Each must be re-checked by the agent's own code, and confirmed or corrected in the data cards.
+
+**Iowa**
+- About 14.42M raw rows over 2021–2025.
+- About 15% of rows in 2021 and 2022, and about 18% in 2025, appear to be exact repeats: the last CSV part of each year seems to repeat the tail of the part before it.
+- Returns have invoice numbers starting "RINV" and negative bottles.
+- The state bottle cost and retail price columns are empty until July 2025.
+- From September 2025 the invoice number format changes (it then identifies a whole order).
+- In November–December 2025, money and volume fields appear to be rounded to whole numbers.
+- Paid price per bottle equals one posted price on about 99.5% of item-months in 2021–2024.
+- Orders are delivered on weekdays.
+- Store numbers appear stable across the 2025 change.
+
+**Online Retail II**
+- The two yearly sheets overlap on 1–9 December 2010.
+- Cancellations have invoice numbers starting "C"; three rows starting "A" are bad-debt adjustments.
+- Some stock codes are not products (postage, fees, samples).
+- About 23% of lines have no customer ID (guests).
+- About 12,000 rows are exact duplicates within a sheet.
+
+**Austin**
+- Order numbers appear to encode the channel (PO = department purchase, CT = central purchase order, DO = delivery order on a master agreement), the department, and a date.
+- About 55% of lines carry an amount but no quantity or unit price.
+- Department purchase orders never exceed $5,000.
+- There is no department-name field.
+
+**Amazon**
+- `survey.csv` is tab-separated, with one row per household (5,027); all households link to purchases.
+- There is no order number.
+- Coverage is 2018–2022, plus 39,923 purchases in 2023 and one in 2024.
+
+---
+
+# Phase 0: audit
+
+## Task 1: Raw inventory and provenance
+
+**Do:** confirm every raw file against its checksum. For each market, record:
+- the source;
+- the download date (from file metadata, or ask the user);
+- the licence;
+- the exact raw row count per file;
+- the column list with types as read.
+
+Convert the raw files into a fast, faithful format (one row per raw row, nothing dropped or altered) so later steps can reconcile to it.
+
+**Outcome:** `results/p0/raw_inventory.csv` (file, rows, columns, checksum OK) and the faithful copies under `data/interim/`.
+
+## Task 2: Field profiles, one market at a time (Iowa first)
+
+**Do:** for every column, measure:
+- missing or empty share;
+- values that fail to parse;
+- zeros and negatives;
+- range and top values;
+- how it changes over time, month by month. Format changes are the main risk.
+
+For each market, determine from the data:
+- what one row is;
+- what an order, a buyer and a product are;
+- whether the price is posted or paid, and per unit, case or line;
+- what quantity counts (bottles, cases, packs, items, dollars);
+- how returns and cancellations appear;
+- whether any repeats are genuine or artifacts.
+
+Re-verify every finding in the list above.
+
+**Outcome:** one profile output per market under `results/p0/`, and a list of problems found, each with its evidence.
+
+## Task 3: Cleaning rules and verified lines, with a waterfall
+
+**Do:** write the cleaning rules each market needs. Each rule must:
+- follow from a problem found in Task 2;
+- be stated in one sentence with its reason.
+
+Then build "verified lines" for every market in one common format: market, line id, order id, date, buyer, product, quantity, price paid, posted price if known, pack size if known, channel or price list, product group, vendor. Extra market-specific columns are allowed.
+- Rows that are not purchases (returns, cancellations) go to separate tables; they are not deleted.
+- Problems that can't be fixed are flagged on the row, not dropped silently. Example: the rounded prices in late-2025 Iowa.
+
+**Outcome:**
+- `data/lines/<market>` files;
+- `results/p0/waterfall.csv`: each step, rows removed or set aside, rows remaining, reason;
+- tests showing that, for every market, raw rows minus everything removed equals the verified lines exactly;
+- tests that line ids are unique, quantities and prices are positive, and each order belongs to one buyer and one date.
+
+## Task 4: Austin's rules, dated and sourced
+
+**Why:** Austin's dollar thresholds create notches where orders should pile up just below. A wrong threshold or date means measuring the wrong thing. Any change during 2021–2026 is a second natural experiment.
+
+**Starting leads (verify):**
+- City pages show bands: up to $3,000 (single quote); $3,000.01–$5,000 (three quotes); $5,000.01 to a "competitive threshold" (central approval); above it (formal solicitation and City Council approval).
+- City training decks from 2025–2026 give the competitive threshold as $78,000, "going to $100,000 in FY2026".
+- A $50,000 trigger exists for minority- and women-owned business subcontracting goals.
+- Texas SB 1173 (2025) raised the state threshold in Local Government Code 252.021 from $50,000 to $100,000 from 1 September 2025.
+
+**Answer:**
+1. Each threshold's value and effective dates for January 2021 to 2026, and what authorised each change.
+2. What a threshold applies to: one order, a requisition, a total over a period, or a contract's expected value.
+3. The rules against splitting (City and state wording).
+4. The exemptions.
+5. When departments may use master agreements, and whether delivery orders are subject to the bands.
+6. Procurement-card limits, and whether card purchases appear in this data. If they don't, small purchases are missing.
+
+Then **check the data against the rules:** count purchase orders just below and above each threshold, by fiscal year and channel, and show whether the piles sit where the rules say and move when a threshold moves. This is a description, not the Phase 1 bunching estimate.
+
+**Outcome:** `docs/data_cards/austin_rules.md` with a dated threshold table and sources, plus the counts table.
+
+## Task 5: Iowa's rules, sourced
+
+**Why:** Iowa is the flagship market and is treated as having no quantity discount. The demand response is measured from posted price changes and temporary cuts. That is valid only if:
+- stores face one price whatever quantity they order;
+- we know whether they see price changes in advance;
+- they buy all their spirits through the state.
+
+**Starting leads (verify):** Iowa Administrative Code 185-8.6 lets suppliers make permanent price changes and temporary price reductions, each filed at least 20 business days ahead. A price list is published monthly.
+
+**Answer:**
+1. Do licensed stores have to buy all spirits through the state? What are the exceptions?
+2. How the store price is set from supplier cost: the markup, rounding, fees, any split-case charge, quantity discount or minimum order.
+3. When price changes and temporary cuts take effect, and how long cuts last.
+4. Whether stores see upcoming prices before they apply, and when.
+5. How ordering and delivery work: frequency, days, cut-offs, minimums.
+6. The 2025 system change and the late-2025 rounding: known? fixed since?
+
+Then **check the data against the rules:**
+- Does the paid price per bottle ever depend on quantity, or on full versus partial cases?
+- On which days of the month do posted prices change?
+- Can temporary cuts be seen?
+- Does each store's ordering follow a weekly cycle once repeats are removed?
+
+**Outcome:** `docs/data_cards/iowa_rules.md`, ending with "facts the analysis can rely on" and "facts still uncertain".
+
+## Task 6: Amazon pack families and the 200-family audit
+
+**Why:** Amazon gives no pack-size field. The consumer quantity schedule must be built by reading pack sizes from titles and grouping the same product sold in different pack sizes. Wrong groupings create a fake schedule.
+
+**Do:**
+1. Design a rule for reading units per purchase from titles ("Pack of 6", "24 Count", "12-Pack", "Pack of 2" with "12 Count"). Test it on at least 15 titles whose answer is known, including traps such as "12 oz bags", which is a size, not a count.
+2. Design a family rule that groups listings of the same product differing only in pack size. Item size (oz, ml) must stay part of the product's identity.
+3. Report coverage: the share of purchases and households in families.
+4. Draw 200 families at random with a fixed seed. For each, judge from the titles: same product? (yes/no/unsure); units parsed correctly? (yes/no, with the correct number).
+5. Report the share correct and the main failure modes, and tighten the rules until the audited error rate is acceptable. Results will be reported on the audited subset.
+
+**Outcome:**
+- `results/p0/amazon_pack_families` (the families);
+- `results/p0/amazon_pack_audit.csv` (the 200 judgements);
+- a section in the Amazon data card.
+
+## Task 7: Literature check and references
+
+**Do:**
+1. Verify every reference the project cites, listed in `docs/project_prompt.md` and in the plan's sources: full citation, link, the relevant result, and whether we cite it correctly. Norets (2012) is uncertain.
+2. Search for the closest prior work on:
+   - inferring inventory or ordering costs when inventory is unobserved;
+   - structural models of business ordering, quantity discounts or joint replenishment estimated on transaction data;
+   - neural networks that approximate dynamic economic models inside estimation;
+   - amortised or simulation-based inference for economic models, and its failure under misspecification;
+   - the equivalence of maximum-entropy inverse reinforcement learning and logit dynamic discrete choice;
+   - empirical tests of cost-based pricing versus screening in quantity discounts;
+   - bunching at US procurement thresholds, especially threshold changes used as experiments.
+3. Give a half-page verdict: is the model's combination new, which paper is closest, and what would a referee accept as new?
+
+**Outcome:** `docs/literature.md`.
+
+## Task 8: Re-measure the facts the plan relies on
+
+**Why:** several numbers in the plan were computed by earlier code on data that still contained the repeated rows and other problems. They must be recomputed on the verified lines.
+
+**Recompute, each with its method stated:**
+- Iowa: products per order day; the share of gaps between a store's orders that are exactly 7 days, and the share that are a multiple of 7.
+- Online Retail II: products per invoice; the share of product-months with a posted price change.
+- The order-size slope on usage, measured on the same period versus usage from the previous year, and on Iowa also instrumented by the year before (plan values: Online Retail II 0.81 vs 0.55; Iowa 0.54 vs 0.38; instrumented 0.48).
+- The slope of order size on the gap to the next order (plan: Iowa 0.38, Online Retail II 0.13).
+- The share of Iowa item-months with a price rise, by calendar month (plan: 0.7–1.0% in November–December against 1.3–2.2% earlier in the year).
+- Austin's counts of lines, orders, departments and vendors.
+
+**Outcome:** `results/p0/plan_facts.csv`: fact, plan value, recomputed value, changed? Every changed number is flagged for the plan doc.
+
+## Task 9: Data cards and the gate
+
+**Do:** write one data card per market in `docs/data_cards/<market>.md`, covering:
+- provenance;
+- what a row, an order, a buyer and a product are;
+- every field's meaning;
+- the cleaning waterfall;
+- price and quantity semantics;
+- time coverage and format changes;
+- the institutional rules (linking Tasks 4–5);
+- known problems and how each is handled.
+
+Then check the gate:
+- every field documented;
+- the waterfall reconciles;
+- all tests pass;
+- the institutional facts are sourced or marked UNCONFIRMED.
+
+**Outcome:**
+- the four data cards;
+- a one-page `docs/phase0_report.md` that lists the gate checks with pass/fail, every changed plan fact (Task 8), and every design consequence. For example:
+  - Austin's thresholds differ from the plan's $3k / $5k / $50k: there is also $78,000 moving to $100,000.
+  - Iowa's late-2025 prices are rounded, which affects using 2025 as the test year.
+- the plan doc's "Four markets" and "Risks" sections updated to match, so they describe what the data actually are.
+
+**Phase 0 order:** Tasks 1 -> 2 -> 3 in sequence; Tasks 4, 5 and 7 are research and can run any time; Task 6 and Task 8 need Task 3; Task 9 last.
+
+---
+
+# Phase 1: exhibits (what the data can answer before any model)
+
+Each exhibit gets a script, a figure or table under `results/p1/`, a one-sentence finding with a claim level (ESTABLISHED / CONSISTENT-WITH / PROMISING / NOT ESTABLISHED), and the boring explanation it was checked against. The plan doc's "Data audit and exploratory analysis" section lists X1-X12.
+
+## Task 10: Schedule exhibits (X1, X2)
+
+**Do:** X1, posted price per unit against quantity for typical products: Online Retail II's tiers by price list, Amazon's price per item across pack sizes, Austin contract items. X2, measured price change month to month two ways (the average price paid versus the posted price), and how much of the difference is the mix of tiers bought.
+**Outcome:** how much schedules differ across products, and how wrong paid-price averages are on real menus (the mix bias, Q1).
+
+## Task 11: Order-structure exhibits (X3, X4, X5)
+
+**Do:** X3, order-size histograms with schedule breaks, case sizes and pack sizes marked: how much piling is packaging. X4, order size against usage measured in the previous year (and instrumented by the year before), within product, log scales, split by the previous year's ordering frequency; the expected pattern is slope 0.5 for slow products rising to 1 for products ordered every week. X5, this order's size against the wait until the next order, within buyer-product pairs, with the wait counted in order cycles.
+**Boring explanations to test:** product mix (compare within product); spells cut off by the data window; seasonality.
+**Outcome:** the square-root and order-cycle patterns, measured without the usage-from-the-same-orders trap.
+
+## Task 12: Threshold exhibits (X6, X7)
+
+**Do:** X6, Austin purchase-order totals around every threshold Phase 0 confirmed ($3,000, $5,000, $50,000, $78,000 and $100,000 by date), open-market orders and delivery orders separately, and before and after any threshold change. X7, for orders just below a threshold: fewer units than usual, a second order to the same vendor within days, or a move to a contract.
+**Boring explanations:** round-number pricing (compare with $4,000 and $10,000).
+**Outcome:** where piles and holes sit, whether they move with the rules, and which avoidance channel carries them.
+
+## Task 13: Price-event and consumer exhibits (X8-X12)
+
+**Do:** X8, event studies around posted price changes (Iowa first), outcomes: units per order line, number of order lines, total units, with control products and a placebo. X9, Iowa temporary price cuts: units in the cut month and the months after (spike then dip means buying ahead). X10, Amazon price per item across pack sizes within audited families. X11, pack size chosen by household income and size. X12, weekly multi-unit and large-pack share around March 2020, by income.
+**Outcome:** model-free evidence on timing versus extra demand, and on who uses bulk discounts.
+
+## Task 14: Phase 1 gate
+
+**Do:** a one-page `docs/phase1_report.md`: each exhibit's finding and claim level; the research questions Q1-Q6 re-ranked by what the exhibits support; anything that changes the design. Update the plan doc.
+
+---
+
+# Phase 2: schedules, entities and order cycles (pipeline layers 3-5; model Step 1)
+
+## Task 15: Entities
+
+**Do:** build the tables of orders (what each institution counts as one order; for Iowa a store's delivery day), buyers with their recorded attributes (Iowa store location and size, Amazon income and household size, Austin department), and products and product lines (Online Retail II stock codes, Amazon pack families, Austin commodities and contract items).
+**Outcome:** stored entity tables with tests (every line maps to one order, buyer and product).
+
+## Task 16: The menu learner (model Step 1)
+
+**Do:** from transaction prices alone, learn each product's posted schedule for every month and price list: where the price breaks are, how big each step is, and whether a discount applies to all units or only beyond the break. Breakpoints may be shared within product groups; the fit must be robust to outlying prices and end as a readable price list. On Iowa it must learn no steps (a built-in check); on Amazon it learns the price-per-item curve over pack sizes. Freeze it once it passes.
+**Outcome:** a schedule table giving the cost of every orderable quantity for each product, month and price list. Gate: the learned schedules explain at least 95% of lines in markets with posted prices, and Iowa's is flat.
+
+## Task 17: Austin bunching detector
+
+**Do:** without being told the law, search the distribution of purchase-order totals for piles and holes, by period and channel, and compare what it finds with the thresholds confirmed in Phase 0, including the move from $78,000 to $100,000.
+**Outcome:** a table of detected discontinuities against legal thresholds. A detector that rediscovers the law from orders alone is an exhibit in its own right.
+
+## Task 18: Order cycles
+
+**Do:** for every buyer-product pair: the sequence of orders with size, the gap to the next order (in days and in the buyer's order occasions), the schedule faced at each order, usage measured in an earlier period, and flags for spells cut off by the start or end of the data.
+**Outcome:** the order-cycle table the model-free estimates and the model read.
+
+---
+
+# Phase 3: model-free estimates
+
+These are the targets the model must reproduce later (Step 5 of the model). Every estimate has an interval.
+
+## Task 19: Bunching estimates
+
+**Do:** the excess mass at Online Retail II tier breaks; at Iowa case sizes (packaging, not price); and at each Austin threshold, with the hole above it converted into a cost in dollars, plus the split of bunched orders into shaving, splitting and channel switching. Use the threshold change as a second experiment.
+**Outcome:** notch costs and avoidance shares (Q4).
+
+## Task 20: Event studies by horizon
+
+**Do:** around Iowa posted price changes, the response over 1, 3, 6 and 12 months, with item seasonality controlled. The part that fades as the horizon lengthens is timing; what persists is the demand response. Around temporary cuts, the dip after the spike measures buying ahead. Repeat where possible on Online Retail II (markdowns, the September 2011 repricing) and Amazon.
+**Outcome:** short-run versus long-run responses and the timing share (Q2).
+
+## Task 21: Inventory slopes and the switch point
+
+**Do:** the square-root slope with out-of-period usage and an instrument; the usage level at which products switch to weekly ordering, and whether it falls as bottle price rises (theory says roughly in proportion to 1 over price); the order-size-to-gap slope.
+**Outcome:** the ordering-cost-to-holding-cost ratio estimated without a model (Q3).
+
+## Task 22: Placebos (gate)
+
+**Do:** fake thresholds at $4,000 and $10,000; fake price-change dates; schedules shuffled across months. **Gate:** the placebos show nothing; then report Phase 3 and update the plan doc.
+
+---
+
+# Phase 4: the decoder (model Step 2), built in simulation only
+
+Read the plan doc's Model section first. The decoder is an optimal buyer with random decision noise; it is trained only on simulated problems and frozen before it sees any real data.
+
+## Task 23: Exact soft dynamic programme for one product
+
+**Do:** solve, exactly, the weekly ordering problem of one product: the state is stock (and price state); each week the buyer skips or orders a quantity from the orderable set (whole units, case multiples, packs); costs are the shared order cost, the line cost, the purchase cost under any schedule (flat, tiers, packs), holding, stockout and focal quantities; decisions carry logit noise with scale sigma, so the output is the probability of every action. Include the buyer's expectation of future prices.
+**Check:** on simulated buyers it reproduces the theory (square-root sizes, weekly ordering for fast products, piling at tier breaks).
+**Outcome:** the reference solver, which is also the data generator for every recovery test.
+
+## Task 24: Surrogate network
+
+**Do:** solve the exact programme at thousands of sampled parameter and schedule settings and train a network to reproduce its action probabilities, smooth in its inputs so gradients pass through it. Record the training range; buyers later inferred outside it get flagged.
+**Gate (V1, part 1):** on held-out settings it matches the exact solver's action probabilities and simulated order sequences, not only average cost.
+
+## Task 25: Whole-trip basket policy (maximum-entropy RL)
+
+**Do:** extend to the whole weekly trip: whether to place an order at all, which products to include, how much of each, with a shared order cost. Train the policy by maximum-entropy reinforcement learning (its temperature is sigma, so its probabilities are the logit choice model, not exploration noise).
+**Gate (V1, part 2):** on baskets of two or three products it matches the exact soft programme. If it cannot, fall back to modelling the products given the weeks the store actually ordered, solved exactly, and record the change in the plan doc.
+
+## Task 26: Freeze and report
+
+**Do:** freeze the decoder, and write what it reproduces, its accuracy against the exact solver, and its training ranges. Update the plan doc.
+
+---
+
+# Phase 5: inference (model Steps 3-4) and validation
+
+## Task 27: Simulated worlds
+
+**Do:** with the exact solver (never the network), generate order histories from known parameters: buyer costs, sigma, consumption level and seasonality, shared basket shocks, starting stock, demand response epsilon. Shape them like Iowa and Online Retail II. Also build misspecified worlds: wrong price expectations, rule-of-thumb ordering, purchases from other suppliers.
+**Outcome:** the test beds for recovery.
+
+## Task 28: Encoder and demand
+
+**Do:** an encoder that reads a buyer's whole order history and outputs distributions over each product's consumption (a level, seasonality and a few shared shocks; it may not move freely week to week), starting stock, and the buyer's costs and sigma; and a demand equation in which consumption responds only to the posted price level, with seasonality. Train both through the frozen decoder by amortised variational inference, with explicit priors. Dollar purchase costs anchor the scale; where posted price variation is thin, report cost ratios.
+**Outcome:** a trained inference model.
+
+## Task 29: Recovery and misspecification (gate)
+
+**Gate (V2):** on simulated worlds, 90% intervals cover the true values in about 90% of datasets. Then V3: report how wrong the model is in the misspecified worlds.
+
+## Task 30: Fit the markets and validate
+
+**Do:** fit Iowa first, then Online Retail II, then Amazon (decoder only, pack choice given a schedule, no consumption inference). Then:
+- V4: refit under different priors on starting stock and consumption; report which conclusions survive.
+- V5: compare the model's estimates with Phase 3's.
+- V6: predict next year's order histories against last year's frequencies, a static per-purchase choice model and a gradient-boosted forecaster.
+- V8: each Iowa year, and Online Retail II year 1 against year 2.
+Uncertainty by a bootstrap over buyers.
+**Outcome:** fitted markets with every validation result reported, whichever way it falls. Update the plan doc.
+
+---
+
+# Phase 6: economics, designs and write-up (model Step 6)
+
+## Task 31: Decomposition and counterfactual schedules
+
+**Do:** hold inferred consumption fixed and change the schedule (repackaging: consolidation and timing); move consumption through epsilon (real demand). Counterfactuals: Iowa's flat price replaced by Online Retail II-style tiers; Online Retail II's menu flattened; Amazon without pack discounts. Report units over the horizon, orders per year, order size and stock held.
+**Outcome:** the headline split (Q2), labelled as conditional on the model's restriction that only the price level moves consumption.
+
+## Task 32: The fully optimising buyer (RL agent outside the model)
+
+**Do:** an RL agent that solves each store's ordering problem under the inferred costs with no decision noise and full foresight; compare its costs with the model's buyers.
+**Outcome:** the value of fully optimised ordering under the inferred costs, labelled model-dependent, not as evidence that stores are inefficient.
+
+## Task 33: Why the menu exists (Q6)
+
+**Do:** on Online Retail II, test whether tier discounts match the per-order savings implied by inferred buyer costs (cost-based pricing) or whether tier breaks sit where inferred buyer types separate (screening).
+**Outcome:** evidence on the seller's motive, stated as evidence, not proof.
+
+## Task 34: Research designs and ablations
+
+**Do:** run the seven designs in the plan doc (schedule ladder; static against dynamic; fully optimised buyer; why the menu exists; synthetic worlds; transfer across years and markets; natural experiments) and the six ablations (fixed tiers instead of the learned menu; paid instead of posted prices; products one at a time instead of baskets; myopic buyers; no buyer differences versus a mixture versus the encoder; attributes only versus full history), plus the free-decoder gap. Each is read as an economic finding.
+**Outcome:** a results table per design and ablation, each with a claim level.
+
+## Task 35: Welfare and who gains (Q5)
+
+**Do:** costs and benefits of each schedule by buyer size (Iowa, Online Retail II) and by household income and size (Amazon: inferred holding costs by income; foregone bulk discounts; who stockpiled in March 2020).
+**Outcome:** incidence results.
+
+## Task 36: Claims register and paper
+
+**Do:** a claims register (`results/claims_register.csv`): every number to be reported, its claim level, the script or run that produced it, and the checks it passed. Write the paper from the register only. Final update of the plan doc; a learning-log entry recording what was done and who did it.
+**Gate:** every number in the paper traces to the register.
+
+Quantity Schedules and How Buyers Respond: v2 Plan
+Dec 8, 2026 · @Tanishi
+The project is rebuilt from a blank slate around one economic question: when the cost of buying depends on how much is bought at once, do buyers change what they buy, or only how they place their orders? Four public transaction datasets, each with a different kind of quantity schedule, answer different parts of it.
+Primer: from first-time reader to domain expert
+Five layers, each building on the one before. A reader who stops after any layer has a correct picture, only a less detailed one.
+Layer 1: what a quantity schedule is. A quantity schedule is any rule under which the cost of buying depends on how much is bought at once. "Buy 12, pay less per unit" is the familiar one. A 24-pack of batteries priced below two 12-packs is another. So is a city rule that any purchase above $3,000 needs three written quotes: the order's cost jumps at $3,000 even though the price per item does not. A flat price, the same per unit at any quantity, is the special case with no schedule.
+Layer 2: why sellers (and rule-makers) create them. Four reasons, which the data must tell apart rather than assume:
+Cost: each order costs the seller something to pick, pack and invoice, so larger orders are cheaper to serve per unit.
+Screening (second-degree price discrimination): buyers who need a lot value each extra unit less, and a menu lets them sort themselves onto the tier meant for them, so the seller earns more than one price could (Maskin and Riley 1984; Wilson 1993).
+Inventory shifting: the seller moves stock, and the cost of holding it, onto the buyer.
+Rules: a public buyer's schedule may come from law (oversight above a threshold), not from any seller.
+Layer 3: how a buyer can respond. Here is the core of the project. A buyer facing a schedule can respond in four distinct ways:
+Buy more in total (expansion): the lower effective price raises how much the buyer uses or resells.
+Order differently, same total (consolidation): fewer, larger orders that land on a cheaper tier, with the same usage over a year. The buyer holds more stock between orders.
+Shift timing: buy ahead of a price rise or during a temporary cut (stockpiling, forward buying).
+Reshape orders around a threshold: trim the order to stay under it (shaving), split it into two (splitting), or buy through a channel the rule does not cover.
+Only expansion changes how much is consumed. The others change how purchases are packaged. They look identical in a single order record (a bigger order) and differ completely in their economic meaning.
+Layer 4: how an economist measures this. Four kinds of evidence, used together:
+Bunching: when a schedule has a step or a notch, buyers pile up at its edge. The size of the pile measures how strongly they react (Saez 2010 for kinks; Kleven and Waseem 2013 for notches).
+Event studies: when a posted price changes, compare quantities just before and after, against products whose price did not change.
+Order cycles: in a buyer's sequence of orders for one product, a larger order followed by a proportionally longer wait is consolidation; a larger order with no longer wait is extra demand.
+Structural models: write down the buyer's decision, estimate its parameters, and compute what would happen under a different schedule.
+Layer 5: what an expert worries about. The traps that decide whether a result is believable:
+Paid prices are not posted prices. Averaging what buyers paid mixes the schedule with which tiers were bought that month, so measured "price changes" can be order mix (the unit-value problem; Deaton 1988).
+Per-order versus per-period. A static demand model fitted to order data mistakes consolidation and stockpiling for demand response, and overstates elasticities (Hendel and Nevo 2006).
+Who faces which schedule is chosen, not random: large buyers register for trade prices; departments choose contracts.
+Prices set in response to demand bias any estimate built on them; supply-side or rule-based price changes are the clean ones.
+Discreteness: cases, packs and whole units restrict what can be bought, so some apparent bunching is packaging, not response.
+Who can use a discount: bulk savings need cash and storage, so the benefit of a schedule is not shared equally (Orhun and Palazzolo 2019).
+The problem from first principles
+A buyer who uses a product steadily faces a trade-off every time they order: order often in small amounts and pay the cost of ordering many times, or order rarely in large amounts and hold stock (cash tied up, space, spoilage). A quantity schedule changes the terms of that trade-off. The project asks how much of a buyer's response to a schedule shows up in units purchased over a fixed horizon, and how much only in how those purchases are packaged into orders.
+The outcome is always purchases, never consumption: no dataset observes use. Splitting a response into consolidation (same purchases, fewer larger orders) and expansion (more purchases over the horizon) is an interpretation that rests on a model and is labelled as such. A larger order with no longer wait before the next one is not, on its own, extra demand: stock building, purchases from other suppliers, seasonality and spells cut off by the data window produce the same pattern.
+Orders are placed jointly. Buyers order many products at once on a schedule. Iowa stores order a median of 24 products per order day, and 53% of the gaps between a store's orders are exactly 7 days (68% a multiple of 7): a weekly delivery cycle. An Online Retail II invoice carries a median of 15 products. So the cost of placing an order is shared across products (a joint-replenishment problem), and each product's decision is whether to include it in this week's order and how much, not when to place an order of its own.
+Three predictions from inventory theory, testable before any model is fitted:
+Square-root scaling. With a cost per order line and a holding cost, a buyer using four times as much orders about twice as much each time. Measured carelessly, this test is an accounting trap: usage computed as units over a spell equals order size times order frequency, so regressing order size on it builds in a slope between 0 and 1 and noise pushes it towards 1. On Online Retail II the same-period slope is 0.81 and the slope on the previous year's usage 0.55; on Iowa 0.54 and 0.38. The design therefore measures usage in an earlier period than the orders it explains, and corrects for noise in usage with a second earlier period as an instrument. On Iowa (orders in 2024, usage in 2023, instrumented by 2022, within product) the slope is 0.48 (CONSISTENT-WITH square-root scaling at the product level).
+Order size and the next gap. If a larger order only consolidates, the wait until the product's next order lengthens in proportion (elasticity near 1). A first look gives 0.13 on Online Retail II and 0.38 on Iowa. Under weekly joint ordering the gap is counted in order cycles, not days, and the alternative explanations above are tested before the slope is interpreted.
+Notches create holes, not just piles. A threshold that adds a fixed cost to the whole order should leave a pile just below it and a gap just above it (Kleven and Waseem 2013). The size of the gap relative to the pile measures the fixed cost.
+Why this matters beyond the data:
+Welfare: consolidation is not welfare-neutral. It moves storage, financing and logistics costs between seller and buyer, and those can be large; the project measures the reshaping and reports its cost consequences under the model, rather than assuming them small.
+Who benefits: consolidation needs cash and storage, so a schedule that rewards it favours buyers who can hold stock.
+Public money: a procurement threshold that leads departments to split or trim orders adds a distortion on top of the compliance cost it was meant to impose.
+Measurement: analyses of nonlinear pricing routinely use paid unit prices, which mix the schedule with the month's tier mix.
+The original study that started this project (UCI Online Retail II) reported that 94.14% of the price–quantity association comes from the tier schedule. That share is an accounting identity of how it was computed, so it is kept as the motivating example of the measurement problem, not as a finding.
+Research questions and contributions
+Six questions, each with the contribution it would make and the closest existing work it builds on or departs from. A contribution counts only if its evidence reaches at least CONSISTENT-WITH; otherwise it is reported as what was tried.
+#
+Question
+Contribution
+Closest work and what is new here
+Q1
+What schedule did the buyer actually face, and how wrong is the usual measure?
+A method to reconstruct posted schedules from transaction lines, and a measured bias of paid-price averages (mix bias) on real menus
+Unit-value bias in household surveys (Deaton 1988). New: the bias specific to quantity menus, where the mix of tiers moves the average, with its sign derived and measured
+Q2
+When a schedule rewards larger orders, how much is consolidation and how much is extra demand?
+A decomposition of the response into consolidation, timing and expansion, from a structural order model estimated on business-to-business order data
+Consumer stockpiling (Hendel and Nevo 2006); quantity-discount inventory models in operations research, rarely estimated on transaction data. New: estimated for business buyers across institutions, with frequency arising from the model rather than added to it
+Q3
+Does order size follow the square-root law of inventory theory?
+A direct test across buyers of how order size scales with usage measured out of period, in two wholesale markets with joint weekly ordering
+The square-root rule is a textbook result (Harris 1913; Baumol 1952 and Tobin 1956 for cash). New: tested on buyer-level wholesale order data, and used to identify the ordering-cost-to-holding-cost ratio
+Q4
+What does a procurement threshold cost, and how do buyers avoid it?
+A notch cost in dollars from Austin's three nested thresholds, and a split of the avoidance into shaving, splitting and channel switching
+Bunching below federal thresholds (Carril 2021); manipulation below thresholds in the Czech Republic (Palguta and Pertold 2017). New: a city with three thresholds in one dataset, line-level quantities to see what was cut, and the move between open-market purchases and contract orders observed directly
+Q5
+Who can use quantity discounts, and who gains from them?
+Pack-size choice by household income and size across every product line sold in several pack sizes; welfare effects of each schedule by buyer size
+Low-income households and bulk buying, toilet paper (Orhun and Palazzolo 2019). New: all product lines with pack variants, the same buyers observed over six years including the March 2020 stockpiling shock, and the business-to-business analogue
+Q6
+Why do sellers offer quantity schedules: cost savings or screening?
+A direct test of the seller's motive on Online Retail II: tier discounts against the per-order savings implied by inferred buyer costs, and tier breaks against where inferred buyer types separate
+Nonlinear pricing theory (Maskin and Riley 1984; Wilson 1993). New: buyer types inferred from order histories rather than assumed, so the menu can be compared with the types it would screen
+The through-line: the four questions after Q1 are one question asked of four institutions. How strongly do buyers reshape orders, and how much of that reshaping is a change in what they use? Q1 is the measurement step every other answer depends on. Q6 turns the question around: given how buyers respond, why did the seller set this schedule?
+Four markets
+Each market is chosen for the schedule it has and the part of the answer it can identify; none is assumed to be a clean control until its audit says so. Facts below were checked on the raw files on 8 December 2026 and are re-verified in Phase 0.
+Market
+Records
+Schedule
+Who sets it
+Variation it offers
+Main limits
+Online Retail II (UK gift wholesaler, Dec 2009–Dec 2011)
+About 1.07M invoice lines; about 5,900 registered buyers plus guests; median 15 products per invoice
+Posted quantity tiers per product; a registered (trade) list and a guest list
+The seller
+Tier breaks; posted price changes in 2.3% of product-months; a catalogue repricing from September 2011; large markdowns
+Two years; prices may follow demand; the seller's costs unknown
+Iowa liquor wholesale (2021–2025)
+About 15M lines (2.6M–3.1M a year); stores ordering weekly, median 24 products per order
+None: one posted price per bottle per month for every store; whole bottles, case packs
+The state (from supplier costs)
+Posted price changes and temporary cuts over five years
+Not demand-neutral by construction: price rises are rarer in November–December (0.7–1.0% of item-months against 1.3–2.2% earlier in the year); no bottle costs, so no margins
+City of Austin purchasing (2021–2026)
+68,546 lines; 37,655 purchase orders; 45 department codes; 2,133 vendors
+Written thresholds at $3,000, $5,000 and $50,000 on open-market purchases; volume pricing inside master contracts
+State law and city rules; contracts
+Thresholds fixed in advance; contract delivery orders as an alternative channel
+Thresholds apply to an expenditure, with rules against splitting, not necessarily to one purchase order; master agreements are themselves a route above $5,000, so contract orders are a channel buyers can choose, not an untreated control; dates and exemptions to verify
+Amazon purchases (US consumers, 2018–2022)
+1.81M purchases in 2018–2022 by about 5,000 households, plus a partial 2023 tail (39,923 purchases by 2,174 households); linked survey of 23 questions
+Pack sizes: the same product listed as 1, 2, 12, 24 items
+The seller, through product variants
+Within product line, price per item across pack sizes; income and household size; March 2020
+The published release covers 2018–2022, so 2023 is not used for testing; pack sizes parsed from titles; only purchases, not the options shown
+What each identifies:
+Iowa (flagship): the full model; order cycles under weekly joint ordering; square-root scaling with usage measured out of sample; ordering costs; the purchase response to posted price levels (with seasonality controlled, since price timing is not demand-neutral); behaviour around temporary cuts.
+Online Retail II: the full model on a business-to-business menu, with substitutes bought from other suppliers as a caveat; the mix-bias measurement problem; why the menu exists (Q6).
+Austin: the notch at each threshold and how departments avoid it, through the bunching detector and the model-free exhibits. It stays outside the order model: the thresholds bind on whole purchases, and most purchases are one-off.
+Amazon: pack choice given a schedule, through the decoder only (households also buy at other shops, so consumption is not inferred); who can use quantity discounts, by income and household size; consumer stockpiling in March 2020. Tested on 2022, the last full year.
+Data audit and exploratory analysis
+Nothing is modelled until each market has a data card and its exhibits are built. The audit decides what the records mean; the exhibits decide which questions the data can answer.
+Audit, per market (Phase 0). Each produces a data card with these entries:
+Provenance, licence, download date and checksum of every raw file.
+What one row is, and what an order, a buyer and a product are, as the institution defines them (not as convenient).
+A cleaning waterfall: every row dropped, why, and how many.
+Price fields: is the recorded price posted or paid; per unit, per case or per line; with or without fees and tax.
+Quantity fields: units, cases or packs; zero and missing quantities; returns.
+Time: the date of order, award or delivery; gaps and changes in coverage.
+Known institutional rules in force during the period (Austin thresholds by year; Iowa's pricing rules; Online Retail II's price lists).
+Exhibits (Phase 1). Twelve exhibits, each tied to a question; each must be readable on its own.
+#
+Exhibit
+Market
+Question
+What it must show
+X1
+Schedule maps: posted price per unit against quantity for typical products
+ORII, AMZ, AUS contracts
+Q1
+The steps buyers face, and how much they differ across products
+X2
+Posted versus paid: share of lines at the posted price; monthly price-level change measured both ways
+ORII, AMZ
+Q1
+How much measured price variation is posted change and how much is mix
+X3
+Order-size histograms with schedule breaks overlaid
+ORII, IA (cases), AMZ (packs)
+Q2
+Piles at breaks, and how much piling is packaging (cases, packs)
+X4
+Order size against usage measured in the previous year (instrumented by the year before), within product, log scales; split by the previous year's ordering frequency
+IA, ORII, AUS
+Q3
+The slope: 0.5 (square root), 1 (fixed calendar), 0 (fixed size)
+X5
+Order cycle: this order's size against the wait until the next one, within buyer-product pairs
+IA, ORII
+Q2
+The consolidation slope, by size of buyer
+X6
+Purchase-order totals around $3,000, $5,000 and $50,000; open market, and contract delivery orders as the alternative channel
+AUS
+Q4
+The pile below and the hole above for open-market orders only
+X7
+Bunched orders broken down: fewer units, two orders to one vendor, or a move to a contract
+AUS
+Q4
+Which avoidance channel carries the pile
+X8
+Event studies on posted price changes, with placebo
+IA, ORII, AMZ
+Q2
+Response by margin: units per order, orders, total units
+X9
+Temporary cuts: units in the cut month and the months after
+IA
+Q2
+A spike then a dip (forward buying), or no dip (extra demand)
+X10
+Price per item across pack sizes within product line
+AMZ
+Q5
+The consumer schedule's slope and its spread across categories
+X11
+Pack size chosen by household income and size, within product line
+AMZ
+Q5
+Whether lower-income households buy smaller packs and pay more per item
+X12
+Multi-unit and large-pack share by week around March 2020, by income
+AMZ
+Q2, Q5
+Stockpiling, and who could stockpile
+Each exhibit is built with a boring explanation in mind and a check against it: for X4, product mix (compare within product); for X6, round-number pricing (compare with $4,000, $10,000); for X10, wrong product-line matches (manual audit of a random 200).
+Pipeline
+Nine layers, each a stored table with a test suite; a layer reads only the layer below it. The same code runs every market, with one adapter per market at layer 1 and nothing market-specific above layer 3.
+Raw: the files as downloaded, never edited; checksums recorded.
+Verified lines: one row per transaction line in a common schema (date, buyer, product, quantity, unit price, price list or channel, pack or case size, order id), with the cleaning waterfall.
+Entities: orders (what the institution counts as one order), buyers (with recorded attributes: Amazon income and household size, Austin department, Iowa store), products and product lines (Amazon pack families; Austin contract items; Online Retail II stock codes).
+Schedules: for every product, period and price list, the posted schedule: the cost of every orderable quantity. Learned by the menu learner (Step 1 of the model) from transaction prices: posted schedules, not averages of paid prices. Austin's thresholds enter here as fixed costs on open-market orders.
+Order cycles: per buyer and product, the sequence of orders with size, gap to the next order, usage rate over the active spell (with left and right censoring handled), and the schedule faced at each order.
+Model-free evidence: the twelve exhibits and their statistics: bunching estimates, event studies, square-root slopes, consolidation slopes.
+Model: the order-shaping model of the next section, fitted per market.
+Economics: counterfactual schedules, elasticities, welfare and its incidence by buyer size or income.
+Claims register: every number reported anywhere, with its claim level, the exhibit or run that produced it, and the checks it passed. The paper and the design doc quote only from the register.
+Engineering rules: Parquet at every layer; one configuration file per market; a fixed random seed per run; the local GPU only for the learned components; every script runnable on a 200-product sample in minutes (smoke mode) before a full run.
+Model: purchases as a recording of consumption
+The model treats an order log as a compressed recording of a hidden consumption signal. Every buyer has a consumption signal nobody records: bottles sold off a store's shelf, goods sold on by a gift shop. Orders sample that signal only on order days and round it to orderable quantities (cases, tiers, packs). A quantity schedule changes the sampling and the rounding; only a change in the price level changes the signal itself. Consolidation and timing are therefore changes in the recording, and expansion is a change in the signal: exactly the distinction the research questions need.
+The model is built in six steps. Each step is trained, checked and frozen before the next starts, so no later step can absorb an earlier step's errors.
+STEP 1 SCHEDULE menu learner: transaction prices -> each product's posted schedule [frozen] STEP 2 ORDERING optimal buyer for the whole weekly trip, with decision noise; (decoder) trained in simulation only, never on real data [frozen] STEP 3 BUYER order history -> consumption level, seasonality, shared shocks, (encoder) starting stock, each buyer's costs and noise [trained on real data] STEP 4 DEMAND consumption responds to the posted price level (epsilon) Steps 3-4 are trained together: predicted orders <-> observed orders, passed through the frozen decoder STEP 5 MEASUREMENT the model must reproduce the model-free estimates STEP 6 ECONOMICS decomposition, counterfactual schedules, fully optimised buyer, why the menu exists
+Step 1: Schedule (menu learner). From transaction prices alone, learn each product's posted schedule for every month and price list: breakpoints, step sizes, and whether a discount applies to all units or only beyond the break. The schedule is a differentiable step function, sharpened during training into a readable price list, with breakpoints shared within product groups and a likelihood robust to outlying prices. On Iowa it should learn no steps, a built-in check; on Amazon it learns a price-per-item curve over pack sizes. It is frozen before any buyer behaviour is fitted, so the schedule cannot absorb behaviour.
+Austin's thresholds are compliance costs that never appear in a recorded price, so the menu learner cannot find them. Austin gets a separate bunching detector on the distribution of purchase-order totals: it searches for piles and holes without being told the law, and its finds are then compared with $3,000, $5,000 and $50,000.
+Step 2: Ordering (the optimal-buyer decoder, for the whole trip). Each week the buyer decides whether to place an order at all, which products to include, and how much of each. The state is the stock of every product, consumption rates, the posted schedules and the buyer's price expectations. The weekly cost of an action is:
+cost_t = K * 1[order placed] + sum over products j of { k_j * 1[q_jt > 0] + P_jt(q_jt) } order cost, line costs, purchase cost + h * sum_j pbar_j * s_jt + stockout cost * shortfall_jt holding and stockout - phi_j(q_jt) focal quantities (full cases, round numbers) s_j,t+1 = s_jt + q_jt - c_jt stock accounting Pr(action | state) proportional to exp{ -[ cost_t(action) + beta * E V(next state) ] / sigma }
+Choice is stochastic by design: buyers have random decision shocks with scale sigma, so the policy is the soft (maximum-entropy) optimum and sigma is a parameter the encoder infers. Without sigma, any order off the optimal plan would have zero likelihood. These probabilities are economic, not exploration noise from training: the maximum-entropy optimal policy equals the logit choice probabilities of a dynamic discrete-choice model (Rust 1987), with temperature sigma.
+The decoder is computed in two ways:
+Single product: exact. A soft dynamic programme on a stock grid is solved exactly at thousands of sampled parameter and schedule settings, and a network is trained (supervised) to reproduce those solutions, with smooth activations so gradients pass cleanly into Steps 3 and 4.
+Whole basket: maximum-entropy reinforcement learning. Ordering many products jointly is too large for exact methods. The basket policy is trained by maximum-entropy RL and trusted only where it matches the exact soft dynamic programme on small baskets of two or three products, where both can run.
+Before it is frozen it must reproduce the theory on simulated buyers: square-root order sizes, the switch to weekly ordering for fast-moving products, products bundled into shared orders, piling at tier breaks. Buyers whose inferred parameters fall outside the range it was trained on are flagged.
+Step 3: Buyer (encoder, amortised inference). Reads a buyer's full order history and outputs a distribution over:
+each product's consumption, restricted to a level, item seasonality and a few shocks shared across the buyer's basket. Week-to-week timing is the decoder's job, not consumption's: the data pin down consumption only at low frequency (purchases over months roughly equal consumption over months), and a freely moving weekly path could explain any order pattern;
+starting stock, as a hidden variable, with a burn-in period at the start of the window;
+the buyer's costs (K, k_j, h, stockout cost, storage limit) and sigma, as interpretable numbers, not an embedding.
+It attends over (product, week) entries so it reads whole baskets, and handles irregular dates in continuous time. Stock is never modelled separately: stock = starting stock + orders - consumption. Every hidden variable has an explicit prior, and the variational objective balances explaining the orders against those priors.
+Step 4: Demand. Consumption responds to the posted price level, never to the paid unit price, which depends on the quantity chosen:
+log c_bjt = mu_bj + epsilon * log Pbar_jt + s_j(month) + shared shocks
+epsilon is identified only from posted price changes, with item seasonality controlled because Iowa's price timing is not demand-neutral. That only the price level, and not the schedule's shape, moves consumption is an imposed restriction; the decomposition in Step 6 is stated as conditional on it.
+Training Steps 3 and 4. They are trained together on real order logs through the frozen decoder (amortised variational inference). The data can move only the hidden consumption, starting stock, costs, sigma and epsilon; they cannot change the economics in the decoder. Purchase costs enter in dollars with a fixed coefficient, which anchors the scale of the other costs and of sigma through responses to posted price changes. Where that variation is thin, costs are reported as ratios, not dollars.
+Step 5: Measurement check. The model-free estimates (bunching, event studies, the square-root and order-cycle slopes) are made separately, before the model, and the fitted model must reproduce them.
+Step 6: Economics.
+Decomposition. Hold inferred consumption fixed and change the schedule: the change in purchases is repackaging (consolidation and timing). Move consumption through epsilon: the change is real demand.
+Counterfactual schedules. Iowa's flat price replaced by Online Retail II-style tiers; Online Retail II's menu flattened; Amazon without pack discounts.
+The fully optimising buyer (reinforcement learning, outside the model). An RL agent solves each store's ordering problem under the inferred costs with no decision noise and full foresight. Its costs against the model's buyers give the value of fully optimised ordering under the inferred costs, labelled model-dependent. It is not evidence that stores are inefficient: the costs were inferred assuming near-optimal behaviour, and the agent may use freedoms or information real stores lack.
+Why the menu exists, tested directly. Under cost-based pricing, tier discounts should roughly equal the per-order savings implied by inferred buyer costs; under screening, tier breaks should sit where inferred buyer types separate. Checked on Online Retail II. Matching one pattern is evidence about the seller's motive, not proof.
+Free-decoder gap. An unconstrained neural decoder is fitted for comparison. The gap is an upper bound on what inventory economics misses, since a free decoder also absorbs non-economic regularities such as delivery days and accounting quirks.
+What identifies each parameter.
+Parameter
+Meaning
+Identified by
+K
+Cost of placing an order
+How often a buyer orders at all against how many products ride on each order
+k_j / h
+Cost of an order line relative to holding cost
+Square-root scaling among slow-moving products; the usage level where products switch to weekly ordering
+sigma
+Decision noise
+Spread of sizes and gaps around the optimal plan; its dollar scale anchored by responses to posted prices
+phi
+Focal quantities
+Piles at full cases and round numbers away from any price step
+Consumption level
+Long-run use
+Purchases over months, since stock can neither go negative nor grow without limit
+Starting stock
+Stock when the window opens
+The first orders after a burn-in
+epsilon
+Demand response to the price level
+Posted price changes, with item seasonality controlled
+Where the machine learning is, and where it is not. Learned: the menu learner, the decoder's surrogate network, the maximum-entropy RL basket policy, the amortised encoder, the free decoder and the fully optimising RL buyer. Not learned from data: the economics inside the decoder (trained in simulation and frozen) and epsilon (posted price changes only).
+Which markets enter the model.
+Iowa is the flagship. Iowa is a control state for spirits, so stores buy through the state and purchases should be close to complete (verified in Phase 0). The full model runs here.
+Online Retail II runs the full model, with a caveat: shops buy substitutes from other suppliers, so consumption of a stock code is inferred from this seller's sales only.
+Amazon uses the decoder only, as pack choice given a schedule. Households also buy at other shops, so consumption cannot be inferred from Amazon purchases.
+Austin stays outside the order model: most of its purchases are one-off, and its thresholds bind on whole purchases. It is analysed with the bunching detector and the model-free exhibits X6–X7.
+Known risk: price expectations. The decoder assumes a model of how buyers expect prices to move. If real expectations differ, the encoder may push the unexplained spike and dip around price changes into consumption, which would bias epsilon. The myopic-buyer ablation and the model-free event studies around temporary cuts are the checks.
+Research designs
+A design is a whole comparison that produces a finding; the tests that protect findings are in the next section.
+Design
+Comparison
+What it can show
+Schedule ladder
+One model across flat (Iowa), tiered (Online Retail II) and pack (Amazon) schedules, with Austin's notches alongside
+Whether buyer costs and types are institution-specific or general
+Static against dynamic
+The same data through a static per-purchase choice model and through this model
+How much ignoring stock overstates the price response of business buyers (Hendel and Nevo's result, for business buyers)
+Fully optimised buyer
+The model's buyers against the RL agent
+The value of fully optimised ordering under the inferred costs (model-dependent)
+Why the menu exists
+Tier discounts against per-order savings; tier breaks against where inferred buyer types separate
+Evidence on cost-based pricing against screening
+Synthetic worlds
+Estimators fitted where the truth is known, including worlds that break the model's assumptions
+What simpler methods get wrong, and how wrong this model is when its assumptions fail
+Transfer
+Iowa 2021–24 to 2025; Online Retail II year 1 to year 2; costs inferred on Iowa applied to Online Retail II buyers
+Whether the inferred costs are stable structure
+Natural experiments
+Austin's notches; Iowa's temporary cuts; the September 2011 repricing; March 2020; weeks where a holiday breaks the weekly cycle, if they exist
+Model-free anchors the model must match
+Ablations, each read as an economic finding:
+Fixed tiers instead of the learned menu: how much mis-measuring the schedule moves welfare.
+Paid instead of posted prices: the mix bias carried through to the elasticity.
+Products ordered one at a time instead of as a basket: what joint ordering is worth, and how badly gaps are mispredicted without it.
+Myopic buyers, with no price expectations: whether forward buying around cuts disappears, which measures anticipation.
+No buyer differences, a finite mixture of types, or the encoder: whether conclusions about who gains change.
+The encoder given recorded attributes only, or full order history: whether behaviour reveals costs that store size does not.
+Validation and experiments
+Two kinds of test. Gates protect the headline claims and must pass before work moves on; results are reported whichever way they fall.
+#
+Test
+Markets
+Role
+V1
+Decoder accuracy: the surrogate network against the exact soft dynamic programme at held-out parameter and schedule settings; the RL basket policy against the exact programme on baskets of two or three products. Action probabilities and simulated order sequences are compared, not only average cost
+Simulated
+Gate before the decoder is frozen
+V2
+Recovery: order histories simulated by the exact solver (never by the network, so its approximation error is tested) from known costs, sigma, consumption, starting stock and epsilon; Steps 3–4 fitted to them
+Simulated, shaped like Iowa and Online Retail II
+Gate: 90% intervals cover the true values in about 90% of simulated datasets
+V3
+Misspecified worlds: simulated buyers with wrong price expectations, rule-of-thumb ordering, or purchases from other suppliers
+Simulated
+Result: how wrong the model is when its assumptions fail
+V4
+Alternative explanations: refits under different priors on starting stock and consumption; do the counterfactual conclusions survive
+IA, ORII
+Result
+V5
+Model against model-free: the model's epsilon, square-root slope, order-cycle slope and bunching against Step 5's estimates
+IA, ORII, AMZ
+Result: agreement or disagreement, with the reason investigated
+V6
+Held-out prediction of next year's order histories against last year's frequencies, a static per-purchase choice model and a gradient-boosted forecaster; posterior predictive checks
+IA 2025, ORII 2011, AMZ 2022
+Result: a forecaster winning on raw fit is expected and reported
+V7
+Placebos: schedules shuffled across months; fake thresholds at $4,000 and $10,000; fake price-change dates
+All
+Gate for the model-free estimates
+V8
+Stability: each Iowa year separately; Online Retail II year 1 against year 2
+IA, ORII
+Result
+Uncertainty. Intervals from a bootstrap that resamples buyers and re-runs every stage, including the encoder fit (the frozen decoder is not re-trained).
+Claim levels. Every result carries one: ESTABLISHED (passes its checks and placebos), CONSISTENT-WITH (fits, with a named alternative not ruled out), PROMISING (direction seen, checks incomplete), NOT ESTABLISHED, WITHDRAWN. No causal language for associations; boring explanations are tested before interesting ones.
+Build plan
+Seven phases in order; each ends at a gate that must pass before the next starts. Work lives in a new folder, v2, beside the old project. Only the raw data files come across, re-verified by checksum; no v1 code, result or number is reused. Findings from v1 are treated as hypotheses to re-test, not facts.
+Phase 0, audit. Data cards for the four markets; whether Iowa stores buy all spirits through the state, and whether Iowa announces price changes in advance; Austin's thresholds by date, the expenditure they apply to, the rules against splitting, exemptions, and when master agreements may be used; Amazon pack-family matching with a manual check of 200 random families; a literature search on the model's novelty. Gate: every field's meaning documented; waterfall totals reconcile to the raw row counts.
+Phase 1, exhibits. X1–X12 with their boring-explanation checks. Gate: each exhibit has a one-sentence finding with a claim level; the research questions are re-ranked by what the exhibits support.
+Phase 2, schedules and order cycles. Step 1 (the menu learner) and Austin's bunching detector; pipeline layers 3–5 for all markets. Gate: the learned schedules explain at least 95% of lines in markets with posted prices, and Iowa's learned schedule is flat.
+Phase 3, model-free estimates. Bunching, event studies, square-root and order-cycle slopes, with intervals: the targets of Step 5. Gate: V7 placebos pass.
+Phase 4, decoder. The exact soft dynamic programme; the surrogate network; the maximum-entropy RL basket policy. Gate: V1 passes and the decoder reproduces the theory on simulated buyers; then it is frozen.
+Phase 5, inference. Steps 3–4: V2 recovery first, then Iowa, then Online Retail II, then Amazon (decoder only); then V3–V6 and V8. Gate: V2 passes before any market is fitted; market results are reported whether V5 agrees or not.
+Phase 6, economics and write-up. Step 6, the research designs and the ablations; the paper and the claims register. Gate: every number in the paper traces to the register.
+At each gate the design doc is updated before work moves on, so the plan never describes work that has not been done or hides work that changed direction.
+Risks and open decisions
+Risk
+Why it matters
+Fallback
+Usage rates are badly measured for short or seasonal spells
+Usage drives the whole model; errors bias the square-root slope towards zero
+Usage measured in an earlier period than the orders, with a second earlier period as an instrument for its noise; long, stable spells for the main estimates; in the model, consumption is a hidden variable restricted to low frequency, with out-of-period usage as its prior
+Online Retail II has little posted price variation (2.3% of product-months)
+ε may be imprecise there
+Iowa carries ε for business buyers; Online Retail II reports what its markdowns and September 2011 repricing allow
+Amazon pack families are matched from titles
+Wrong matches fake a pack-size schedule
+Stricter matching (same brand, same size words), the manual audit, and results reported on the audited subset
+Austin thresholds may have changed during 2021–2026
+A moved threshold mislabels bunching
+Phase 0 establishes the rule in force by date; a change, if found, becomes a second experiment (bunching should move with it)
+Prices that follow demand (Online Retail II)
+Biased ε
+Iowa's posted changes with item seasonality and calendar effects controlled, checked for drift before events; Online Retail II's estimates labelled as resting on seller-chosen prices
+Inventory is never observed
+Consolidation is inferred, not seen
+The order cycle (gap after an order) is the observable footprint; the model is tested on predicting gaps
+The RL basket policy may not reach the optimum
+A wrong decoder biases every inferred cost
+V1 against the exact solver on small baskets; if it fails, condition on the observed order weeks and solve product by product, exactly
+Several explanations fit the same orders
+Different starting stock, consumption and costs can produce the same order log
+Explicit priors; consumption restricted to low frequency; V4 refits under other priors; only conclusions that survive are reported
+Buyers' price expectations differ from the decoder's
+Unexplained buying ahead is pushed into consumption and biases epsilon
+Phase 0 checks whether Iowa announces price changes; myopic-buyer ablation; event studies around temporary cuts
+Dollar scale of costs
+Behaviour identifies costs relative to decision noise; dollar values need a price anchor
+Anchor through responses to posted prices; report cost ratios where that variation is thin
+Purchases from other sellers
+Consumption is understated where buyers also buy elsewhere
+Iowa is the flagship (stores buy through the state); Online Retail II caveated; Amazon uses the decoder only
+Open decisions, with the default taken unless changed:
+Model name: MenuChoice is a name we chose ourselves; the professor did not set it. The model is now about how buyers shape orders over time, not only which tier they pick, so the name is open and should be settled before Phase 4.
+Decoder scope (decided 8 December): the decoder plans the whole weekly trip (whether to order, which products, how much), using maximum-entropy RL checked against the exact solver on small baskets. Fallback if the RL policy fails V1: condition on the observed order weeks and solve product by product, exactly.
+Outside data: none added by default. Candidates if a question needs one: exchange rates as a cost shifter for Online Retail II; Austin purchasing policy documents by year.
+Market order: Iowa first (the flagship: largest, purchases close to complete, and it tests the core inventory logic with no menu), then Austin (sharpest natural experiment), then Online Retail II (the original setting), then Amazon (consumers).
+Sources
+Checked for this plan (pages opened on 8 December 2026):
+[Carril (2021), Rules versus discretion in public procurement](https://econ-papers.upf.edu/papers/1765.pdf)
+[Orhun and Palazzolo (2019), Frugality is hard to afford, Journal of Marketing Research](https://www.ama.org/2020/03/20/frugality-is-hard-to-afford/)
+[Texas Local Government Code, chapter 252 (sections 252.021 and 252.0215)](https://statutes.capitol.texas.gov/Docs/LG/pdf/LG.252.pdf)
+[City of Austin: how the City buys goods and services](https://austintexas.gov/node/93467)
+Standard references cited from memory, to be checked against the publications in Phase 0: Harris (1913) on the economic order quantity; Baumol (1952) and Tobin (1956) on the square-root rule for cash; Maskin and Riley (1984) and Wilson (1993) on nonlinear pricing; Deaton (1988) on unit values; Hendel and Nevo (2006) on stockpiling; Saez (2010) and Kleven and Waseem (2013) on bunching at kinks and notches; Palguta and Pertold (2017) on manipulation below procurement thresholds; Rust (1987) on dynamic discrete choice; Norets (2012) on neural-network approximation in dynamic discrete-choice estimation. Found in a search on 8 December, not yet read: Aguirregabiria and coauthors on inventory costs in a retail chain (arXiv 2307.05562); Bray and coauthors on a single-supplier, 73-store supply chain estimated as a dynamic choice problem.
+Data: UCI Machine Learning Repository, Online Retail II; State of Iowa, Iowa Liquor Sales yearly files 2021–2025 (Iowa Data Hub); City of Austin open data, purchase order lines (dataset 3ebq-e9iz); Open e-commerce 1.0 Amazon purchases and survey (Harvard Dataverse).
+
+help me build the project

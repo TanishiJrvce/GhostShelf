@@ -1,0 +1,40 @@
+{
+  "status": "FAILED",
+  "phase": 4,
+  "started_utc": "2026-12-08T12:24:05.097268+00:00",
+  "requested_stage": "single",
+  "real_purchase_rows_used": 0,
+  "stages": [
+    {
+      "name": "Exact CPU parity and gradient checks",
+      "status": "PASS",
+      "started_utc": "2026-12-08T12:24:05.124324+00:00",
+      "seconds": 5.1914890999905765
+    },
+    {
+      "name": "Reference economic behavior checks",
+      "status": "PASS",
+      "started_utc": "2026-12-08T12:24:10.324953+00:00",
+      "seconds": 0.6020163000212051
+    },
+    {
+      "name": "Train and validate the single-product surrogate",
+      "status": "RUNNING",
+      "started_utc": "2026-12-08T12:24:12.797660+00:00"
+    }
+  ],
+  "code_sha256": {
+    "scripts\\phase4_exact.py": "995ebb398cbf8ebcae3c3041b965c1834a03f1065415f864ce0f9fcdf112a497",
+    "scripts\\phase4_runtime.py": "b82749b2cd77c5c08087474127df6b2e344218b489931b20f11f83ebaa5b5a39",
+    "scripts\\phase4_scenarios.py": "5a41c6dd0c541434d262c6f6f54da5a9f351b442e6cd24f9fc14a8fe18e85ebf",
+    "scripts\\phase4_single.py": "52437905abb97a448bec8e44cffcd5f0323a2101365d8c3583ed6c0e9780aae7",
+    "scripts\\phase4_theory.py": "9a3af45cbf02739260c60940010de643f106d4bb11a70693d6557f7aa167362e",
+    "scripts\\phase4_train_single.py": "504124759c4dfd1e6db6ff1f4b4beae9078244142fc2669a51aa1fe292cf949d",
+    "scripts\\run_phase4.py": "93b5408873b36e13c3137c63ce1ae4577fb781e8accb57dd19c481c55f303bbf",
+    "tests\\test_phase4_exact.py": "d39c997f1105f36141666e9e5ad2a532316f588edc9a1fa2e7f02a54a40b815c",
+    "tests\\test_phase4_tensor.py": "4d1adf7936ea4f2f084e458bcd1f493b83731dffdcc3118d19686d03fbd0d23c"
+  },
+  "error": "Single-product V1 did not pass; decoder not frozen.",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\jtani\\Downloads\\POME_EL_v2\\v2\\scripts\\run_phase4.py\", line 48, in main\n    step('Train and validate the single-product surrogate',lambda:train(args.single_epochs,args.single_settings,args.resume))\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jtani\\Downloads\\POME_EL_v2\\v2\\scripts\\run_phase4.py\", line 29, in step\n    print(now(),name,flush=True);start=time.perf_counter();result=fn();stage.update(status='PASS',seconds=time.perf_counter()-start);journal();return result\n                                                                  ~~^^\n  File \"C:\\Users\\jtani\\Downloads\\POME_EL_v2\\v2\\scripts\\run_phase4.py\", line 48, in <lambda>\n    step('Train and validate the single-product surrogate',lambda:train(args.single_epochs,args.single_settings,args.resume))\n                                                                  ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\jtani\\Downloads\\POME_EL_v2\\v2\\scripts\\phase4_train_single.py\", line 143, in train\n    if not refined['passed']:raise RuntimeError('Single-product V1 did not pass; decoder not frozen.')\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Single-product V1 did not pass; decoder not frozen.\n",
+  "finished_utc": "2026-12-08T12:25:04.250304+00:00"
+}

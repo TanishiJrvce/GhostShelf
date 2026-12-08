@@ -1,0 +1,104 @@
+{
+  "status": "FROZEN_VALIDATED_DOMAIN",
+  "utc": "2026-12-08T13:10:08.042994+00:00",
+  "weights_sha256": {
+    "single_decoder.pt": "d1be946c999471e76b9fb4dfa2eede2966091daaad5e0bb18b95b4b4d9814080",
+    "basket_decoder.pt": "15cc6d855f85cdad5d933706ef217ca5ba9755e93e8aa9f8909049bae1098003"
+  },
+  "single_refinement_steps": 3,
+  "basket_refinement_steps": -1,
+  "single_probability_v1": {
+    "mean_tv": 0.012522603906535323,
+    "percentile95_tv": 0.08102990496996879,
+    "worst_setting_tv": 0.19211513575698735,
+    "by_schedule": {
+      "flat": {
+        "mean_tv": 0.010194070528302393,
+        "percentile95_tv": 0.06367609840067616,
+        "settings": 109
+      },
+      "case": {
+        "mean_tv": 0.01462952017287564,
+        "percentile95_tv": 0.09788598005010182,
+        "settings": 102
+      },
+      "all_units": {
+        "mean_tv": 0.013924002363720846,
+        "percentile95_tv": 0.07598476922367593,
+        "settings": 107
+      },
+      "incremental": {
+        "mean_tv": 0.012439366135523048,
+        "percentile95_tv": 0.08065152462199703,
+        "settings": 98
+      },
+      "pack": {
+        "mean_tv": 0.011450857507587711,
+        "percentile95_tv": 0.06800301175333401,
+        "settings": 96
+      }
+    },
+    "passed": true
+  },
+  "basket_probability_v1": {
+    "passed": true,
+    "by_products": {
+      "2": {
+        "settings": 32,
+        "mean_tv": 3.9635876864913335e-08,
+        "percentile95_tv": 1.2105174821710802e-07,
+        "worst_tv": 1.861232139533792e-07
+      },
+      "3": {
+        "settings": 32,
+        "mean_tv": 8.93113586970272e-08,
+        "percentile95_tv": 1.5670498869598488e-07,
+        "worst_tv": 4.6112317868709156e-07
+      }
+    }
+  },
+  "sequence_v1": "PASS",
+  "real_purchase_rows_used": 0,
+  "trained_in_simulation_only": true,
+  "validated_domain": {
+    "single_products": 1,
+    "single_capacity": [
+      4,
+      12
+    ],
+    "basket_products": [
+      2,
+      3
+    ],
+    "basket_capacity": [
+      2,
+      4
+    ]
+  },
+  "raw_basket_actor_passed": false,
+  "limitation": "Scalable raw actor fails V1. Joint small-basket refinement passes; larger-basket accuracy is unestablished. Do not use raw actor for full-market inference as validated.",
+  "architecture": "Frozen neural economic value/policy warm starts plus differentiable model-based soft policy evaluation and improvement.",
+  "environment": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+    "torch": "2.14.1+cu130",
+    "cuda": "13.0",
+    "device": "NVIDIA GeForce RTX 4050 Laptop GPU"
+  },
+  "phase3_manifest_sha256": "6810f38e520178f9d690c7f7655ef888ff0a113562a33d0bdaba290fd2cfac9a",
+  "code_sha256": {
+    "phase4_runtime.py": "b82749b2cd77c5c08087474127df6b2e344218b489931b20f11f83ebaa5b5a39",
+    "phase4_exact.py": "995ebb398cbf8ebcae3c3041b965c1834a03f1065415f864ce0f9fcdf112a497",
+    "phase4_scenarios.py": "5a41c6dd0c541434d262c6f6f54da5a9f351b442e6cd24f9fc14a8fe18e85ebf",
+    "phase4_single.py": "400f7c718cb04ffc8a328045971953974396a26a47a38ca3c5799d51ea07820e",
+    "phase4_basket.py": "0183fab7638c623fe2c52a2d10d94cb242366d602d412078804f2d6074f4531d",
+    "phase4_joint.py": "2fdf85e179b7288f3d9c4e934a6f22bee8e90876e77e0857e43693a44776f54a",
+    "phase4_worlds.py": "229c0c263ed4b045d0f42d42cdd9e3886fdae62d240128a7f7b9cdd5db763c74",
+    "phase4_decoder.py": "fadf773e62ced99e329978e681337c0335f02999d9b979446c123f8a276c069e"
+  },
+  "evidence_sha256": {
+    "reference_theory.json": "59e294fae4ca2d13ef9cdab5ccbe5969ece2f981edfee40951a00d62b87909cd",
+    "single_v1.json": "880a3cf521040f9c7f42263c8519f0cd6cde31f08aeb62b93e7b41974aad472d",
+    "basket_v1.json": "6dc170252d397b0f2f681584eee3154b942dbe5f17fc0e72ba234e09a1d8db8c",
+    "sequence_v1.json": "68afbe9aa63202b901c5cb080e900aa5ba0360fe8c43b796a58fcf4480213cc5"
+  }
+}

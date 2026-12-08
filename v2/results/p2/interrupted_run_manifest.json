@@ -1,0 +1,215 @@
+{
+  "status": "FAILED",
+  "phase": 2,
+  "started_utc": "2026-12-08T07:26:50.498565+00:00",
+  "device": "CPU",
+  "stages": [
+    {
+      "name": "Representative CPU dry run",
+      "status": "PASS",
+      "started_utc": "2026-12-08T07:26:50.507868+00:00",
+      "seconds": 0.79,
+      "parent_peak_working_set_mb": 37.5
+    },
+    {
+      "name": "Build linked entity tables",
+      "status": "PASS",
+      "started_utc": "2026-12-08T07:26:51.363043+00:00",
+      "seconds": 212.418,
+      "parent_peak_working_set_mb": 3300.9
+    },
+    {
+      "name": "Attach recorded buyer attributes",
+      "status": "PASS",
+      "started_utc": "2026-12-08T07:30:23.787256+00:00",
+      "seconds": 2.055,
+      "parent_peak_working_set_mb": 3300.9
+    },
+    {
+      "name": "Build menu sufficient statistics",
+      "status": "PASS",
+      "started_utc": "2026-12-08T07:30:25.847230+00:00",
+      "seconds": 14.53,
+      "parent_peak_working_set_mb": 3300.9
+    },
+    {
+      "name": "Build buyer-product sequences",
+      "status": "RUNNING",
+      "started_utc": "2026-12-08T07:30:40.383113+00:00"
+    }
+  ],
+  "code_sha256": {
+    "scripts\\phase2_data.py": "68408692da42f0470998f60423a233c9c4a25fba305fbe160f5451687d87c0f5",
+    "scripts\\phase2_detector.py": "a534c72dfff1c4703c8868774e0730e907c7a7dd8cdb53d5dd1c853ba552717f",
+    "scripts\\phase2_menu.py": "dd9499e8373ad0309a4867e441631f67d40925d649669bea4b40a297a8ba87a4",
+    "scripts\\run_phase2.py": "5a40f049589bc9e93aa9e1b47db262618819c0f35f72e4a8e02c021881384bf8"
+  },
+  "inputs": [
+    {
+      "path": "results\\p0\\restart\\run_manifest.json",
+      "bytes": 3488,
+      "mtime_ns": 1796710982091997600
+    },
+    {
+      "path": "results\\p1\\run_manifest.json",
+      "bytes": 4733,
+      "mtime_ns": 1796713283212915900
+    },
+    {
+      "path": "results\\p0\\restart\\amazon_pack_families_audited.csv",
+      "bytes": 108211,
+      "mtime_ns": 1796710942919844300
+    },
+    {
+      "path": "data\\lines\\restart\\iowa\\verified.parquet",
+      "bytes": 178225202,
+      "mtime_ns": 1796710649334614500
+    },
+    {
+      "path": "data\\lines\\restart\\online_retail_ii\\verified.parquet",
+      "bytes": 15268670,
+      "mtime_ns": 1796710670538307600
+    },
+    {
+      "path": "data\\lines\\restart\\amazon\\verified.parquet",
+      "bytes": 89922236,
+      "mtime_ns": 1796710691595587900
+    },
+    {
+      "path": "data\\lines\\restart\\austin\\verified.parquet",
+      "bytes": 4008279,
+      "mtime_ns": 1796710664591816900
+    },
+    {
+      "path": "data\\interim\\restart\\amazon\\survey.parquet",
+      "bytes": 104404,
+      "mtime_ns": 1796705342513282100
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2021_1258_rows_part_0001.parquet",
+      "bytes": 10462546,
+      "mtime_ns": 1796705231902621800
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2021_1258_rows_part_0002.parquet",
+      "bytes": 10930157,
+      "mtime_ns": 1796705236218940000
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2021_1258_rows_part_0003.parquet",
+      "bytes": 11906773,
+      "mtime_ns": 1796705240826167500
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2021_1258_rows_part_0004.parquet",
+      "bytes": 8632977,
+      "mtime_ns": 1796705245482042900
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2021_1258_rows_part_0005.parquet",
+      "bytes": 8521493,
+      "mtime_ns": 1796705249844038900
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2022_1259_rows_part_0001.parquet",
+      "bytes": 10406758,
+      "mtime_ns": 1796705255917060900
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2022_1259_rows_part_0002.parquet",
+      "bytes": 10938573,
+      "mtime_ns": 1796705261874847200
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2022_1259_rows_part_0003.parquet",
+      "bytes": 8383864,
+      "mtime_ns": 1796705266917236800
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2022_1259_rows_part_0004.parquet",
+      "bytes": 11394538,
+      "mtime_ns": 1796705274335552100
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2022_1259_rows_part_0005.parquet",
+      "bytes": 7051647,
+      "mtime_ns": 1796705278571475300
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2023_1260_rows_part_0001.parquet",
+      "bytes": 10089698,
+      "mtime_ns": 1796705284641213500
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2023_1260_rows_part_0002.parquet",
+      "bytes": 7638187,
+      "mtime_ns": 1796705288818714100
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2023_1260_rows_part_0003.parquet",
+      "bytes": 6728839,
+      "mtime_ns": 1796705292621999700
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2023_1260_rows_part_0004.parquet",
+      "bytes": 9417988,
+      "mtime_ns": 1796705298602456100
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2023_1260_rows_part_0005.parquet",
+      "bytes": 9057197,
+      "mtime_ns": 1796705303253341400
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2024_1261_rows_part_0001.parquet",
+      "bytes": 7981253,
+      "mtime_ns": 1796705307538662600
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2024_1261_rows_part_0002.parquet",
+      "bytes": 7074178,
+      "mtime_ns": 1796705310982683400
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2024_1261_rows_part_0003.parquet",
+      "bytes": 8973480,
+      "mtime_ns": 1796705314962337800
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2024_1261_rows_part_0004.parquet",
+      "bytes": 8037306,
+      "mtime_ns": 1796705318492663700
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2024_1261_rows_part_0005.parquet",
+      "bytes": 10157772,
+      "mtime_ns": 1796705323057874400
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2025_1262_rows_part_0001.parquet",
+      "bytes": 9481450,
+      "mtime_ns": 1796705328021589300
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2025_1262_rows_part_0002.parquet",
+      "bytes": 11796104,
+      "mtime_ns": 1796705331206034400
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2025_1262_rows_part_0003.parquet",
+      "bytes": 9658414,
+      "mtime_ns": 1796705333666506500
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2025_1262_rows_part_0004.parquet",
+      "bytes": 10096694,
+      "mtime_ns": 1796705336534603900
+    },
+    {
+      "path": "data\\interim\\restart\\iowa\\iowa_liquor_sales_2025_1262_rows_part_0005.parquet",
+      "bytes": 8498562,
+      "mtime_ns": 1796705338887813500
+    }
+  ],
+  "error": "Stopped own process: global sequence window exceeded 8 GB while only 0.49 GB physical RAM remained. Rebuilding windows in independent buyer partitions."
+}

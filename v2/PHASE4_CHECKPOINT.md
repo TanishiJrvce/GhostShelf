@@ -1,0 +1,29 @@
+# Phase 4 checkpoint
+
+Saved 8 December 2026. The [manifest](results/p4/run_manifest.json) is **PASS_VALIDATED_DOMAIN**, and the [frozen decoder](results/p4/frozen_decoder.json) is **FROZEN_VALIDATED_DOMAIN**. This status applies to the hybrid decoder on single products and small baskets. The raw scalable actor still fails V1, so scalable full-market basket inference is an unresolved part of the intended decoder.
+
+The exact soft reference, supervised single-product network, shared-trip maximum-entropy RL actor, differentiable policy refinements, sequence simulator, frozen API and results gallery are built. No real orders trained them. Raw data and prior frozen market schedules are unchanged. The owner authorized GPU use and the isolated PyTorch installation after CPU dry runs.
+
+Open the [gallery](results/p4/index.html), [report](docs/phase4_report.md), [methods](docs/phase4_methods.md), [probability evidence](results/p4/basket_v1.json), [sequence evidence](results/p4/sequence_v1.json), and [claims register](results/p4/claims_register.csv).
+
+Eighteen CPU checks pass: seven exact inventory tests, four single-product tensor/gradient tests and seven basket/sequence tests. The exact economic cases reproduce square-root order-size scaling, weekly fast-product ordering, discounted-tier piles and shared-cost bundling. The frozen API verifies code/weight hashes, retains finite continuous-stock and economic-input gradients, and freezes neural parameters.
+
+The single-product model trains on 4,096 exact synthetic settings and uses 512 separate validation settings. Three differentiable policy-evaluation layers are selected on validation; the 512-setting untouched test has mean action TV 0.01252 and setting p95 0.08103. Every menu class passes 0.03/0.10 tolerances. The raw network's mean TV is 0.10998 and does not pass.
+
+The shared-trip actor trains on 512 synthetic worlds using its own simulator's maximum-entropy planning replay, without independent joint-oracle training labels. It charges K once, retains per-product line costs and pack compositions, and uses economic joint action entropy. Normalizing each latent plan prevents arbitrary score offsets from changing mixture weights. Original online training and the failed fixed-depth replay test are preserved in `results/p4/revisions`.
+
+Joint small-basket refinements stop when maximum per-state policy TV change is at most 1e-7; failure to converge within 100 iterations raises an error. On 32 new two-product and 32 new three-product worlds, mean TV versus the independent NumPy reference is 3.96e-8 and 8.93e-8. Exact tests cover capacity 2–4, not arbitrary storage dimensions. The raw actor's corresponding mean errors remain 0.13882 and 0.20152. Do not cite refined errors as evidence that the neural actor generalizes to large baskets.
+
+Sequence V1 uses 512 paths per setting for 156 weeks, discards 52 burn-in weeks and compares common-random-number purchase histories. The single-product mean joint-pattern/gap/quantity TV errors are 0.000068/0.000344/0.000113; the refined small-basket simulations match under those random draws. Identity and deliberately wrong-policy controls pass. This is finite simulation evidence, not proof of exact equality for every possible history.
+
+The final validation/freeze run took about 44 seconds; sequence validation took about 30 seconds. Basket training used about 627 MB peak GPU tensor memory, with representative probes recorded. The final 6,000-update replay fit took about 323 seconds, excluding simulated planning replay and validation. The unexplained earlier Phase 3 wall-clock gap is not counted as active CPU training time.
+
+Reproduce the saved build from the repository root:
+
+```powershell
+& 'C:\Users\jtani\miniconda3\python.exe' v2/scripts/run_phase4.py --resume
+```
+
+`--stage reference` runs CPU tests/theory only; `--stage finalize --resume` repeats sequence validation and freezing using saved weights. These commands require the project-isolated `.deps-phase4` environment, which `phase4_runtime.py` loads automatically under the available CPython3.13 interpreter.
+
+The public API is `scripts/phase4_decoder.py`. Preserve its range/accuracy flags. `single_tensor` is differentiable; `basket_grid` provides the validated small-basket hybrid; `scalable_distribution` returns the raw actor with an explicit failed-accuracy flag. Inference must not silently clamp parameters into the training range or substitute the raw actor for the validated hybrid. The core whole-trip architecture has not been replaced by conditioning on observed trip weeks. Phase 5 and real-data inference have not started.

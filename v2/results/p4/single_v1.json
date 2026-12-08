@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "gate": {
+    "mean_tv": 0.03,
+    "percentile95_tv": 0.1,
+    "refinement_steps": 3,
+    "meaning": "Average action-distribution TV <=3 percentage points and 95th-percentile <=10; every schedule class must pass."
+  },
+  "pure_neural": {
+    "mean_tv": 0.10997988181974279,
+    "percentile95_tv": 0.26749586551363497,
+    "worst_setting_tv": 0.43589624625776424,
+    "by_schedule": {
+      "flat": {
+        "mean_tv": 0.1114191618783748,
+        "percentile95_tv": 0.25367653964651365,
+        "settings": 109
+      },
+      "case": {
+        "mean_tv": 0.10799357197019599,
+        "percentile95_tv": 0.28028531667686235,
+        "settings": 102
+      },
+      "all_units": {
+        "mean_tv": 0.10537765418773172,
+        "percentile95_tv": 0.22085056753454654,
+        "settings": 107
+      },
+      "incremental": {
+        "mean_tv": 0.11062656332907465,
+        "percentile95_tv": 0.27487219421474895,
+        "settings": 98
+      },
+      "pack": {
+        "mean_tv": 0.11492556564238392,
+        "percentile95_tv": 0.2848952782992458,
+        "settings": 96
+      }
+    },
+    "passed": false
+  },
+  "refined": {
+    "mean_tv": 0.012522603906529262,
+    "percentile95_tv": 0.08102990496996879,
+    "worst_setting_tv": 0.19211513575698735,
+    "by_schedule": {
+      "flat": {
+        "mean_tv": 0.010194070528302393,
+        "percentile95_tv": 0.06367609840067616,
+        "settings": 109
+      },
+      "case": {
+        "mean_tv": 0.01462952017287564,
+        "percentile95_tv": 0.09788598005010182,
+        "settings": 102
+      },
+      "all_units": {
+        "mean_tv": 0.013924002363720846,
+        "percentile95_tv": 0.07598476922367593,
+        "settings": 107
+      },
+      "incremental": {
+        "mean_tv": 0.012439366135523048,
+        "percentile95_tv": 0.08065152462199703,
+        "settings": 98
+      },
+      "pack": {
+        "mean_tv": 0.011450857507555387,
+        "percentile95_tv": 0.06800301175336092,
+        "settings": 96
+      }
+    },
+    "passed": true
+  },
+  "architecture": "EOQ/price-expectation neural warm start with differentiable soft policy-evaluation layers",
+  "refinement_selection": "Validation-only calibration; a new untouched test seed is used after selection.",
+  "training_settings": 4096,
+  "validation_settings": 512,
+  "test_settings": 512,
+  "real_purchase_rows_used": 0,
+  "peak_gpu_mb": 34.40087890625
+}

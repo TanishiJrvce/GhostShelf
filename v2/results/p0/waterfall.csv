@@ -1,0 +1,18 @@
+market,step,rule,rows_removed,rows_remaining,reason
+online_retail_ii,raw rows,,0,1067371,as read
+online_retail_ii,set aside: sheet_overlap,sheet_overlap,22523,1044848,"The two yearly sheets were cut with an overlap; every one of the 22,523 lines in the overlap window matches a line in the other sheet exactly, so the second copy is an extraction artifact."
+online_retail_ii,set aside: bad_debt_adjustment,bad_debt_adjustment,6,1044842,"They are accounting write-offs ('Adjust bad debt', amounts up to 53,594 GBP), not purchases."
+online_retail_ii,set aside: cancellation,cancellation,19165,1025677,"A cancellation reverses an earlier sale; it is not a purchase decision. Only 7,573 of 18,744 cancellations with a customer match an earlier sale of the same customer, product and quantity, so they are not netted."
+online_retail_ii,set aside: stock_adjustment_negative_qty,stock_adjustment_negative_qty,3393,1022284,"Negative quantity on an ordinary invoice with price 0 is an internal stock write-off, not a sale."
+online_retail_ii,set aside: non_product_code,non_product_code,4632,1017652,"Postage, carriage, bank charges, discounts, samples, manual entries, Amazon/CRUK fees, test products and vouchers are charges, not goods bought under a quantity schedule (explicit list in the script)."
+online_retail_ii,set aside: zero_price,zero_price,2581,1015071,"A zero price on a positive quantity is free stock, a correction or an unpriced entry: 71% of them have no description and 99% no customer; they carry no schedule information."
+online_retail_ii,verified lines,,0,1015071,kept
+austin,raw rows,,0,68546,as read
+austin,verified lines,,0,68546,kept
+amazon,raw rows,,0,1850717,as read
+amazon,set aside: no_product_id,no_product_id,973,1849744,Without a product code a purchase cannot be placed in a product line or a pack family.
+amazon,verified lines,,0,1849744,kept
+iowa,raw rows,,0,14421134,as read
+iowa,set aside: repeat_overlap,repeat_overlap,1512705,12908429,"The state's yearly export is split in parts; in 2021, 2022 and 2025 part 5 is a verbatim copy of the last rows of part 4 (contiguous block starting at part-5 row 1). The copy is an export artifact, not a second sale."
+iowa,set aside: return_or_reversal,return_or_reversal,10165,12898264,"Returns and reversals are not purchases. RINV and negative bottles describe the same event (11,043 rows each, 11,021 in both); the rest are reversal pairs with the sign on one side only. A return carries no id that links it to the original sale, so it is kept apart, not netted."
+iowa,verified lines,,0,12898264,kept

@@ -1,0 +1,209 @@
+{
+  "phase4_train_single": {
+    "phase4_train_single": {
+      "imports": [
+        "phase4_runtime",
+        "phase4_scenarios",
+        "phase4_single"
+      ],
+      "data_literals": [
+        "single_training.pt",
+        ".npz",
+        "single_best.pt",
+        "single_decoder.pt",
+        "single_best.pt"
+      ]
+    },
+    "phase4_single": {
+      "imports": [
+        "phase4_runtime"
+      ],
+      "data_literals": []
+    },
+    "phase4_runtime": {
+      "imports": [],
+      "data_literals": [
+        "results/p4",
+        "data/simulated/phase4",
+        "results/p3/run_manifest.json",
+        "results/p3/placebo_gate.json"
+      ]
+    },
+    "phase4_scenarios": {
+      "imports": [
+        "phase4_exact"
+      ],
+      "data_literals": []
+    },
+    "phase4_exact": {
+      "imports": [],
+      "data_literals": []
+    }
+  },
+  "phase4_train_basket": {
+    "phase4_train_basket": {
+      "imports": [
+        "phase4_runtime",
+        "phase4_worlds",
+        "phase4_basket",
+        "phase4_joint",
+        "phase4_exact"
+      ],
+      "data_literals": [
+        "basket_training.pt",
+        "basket_decoder.pt"
+      ]
+    },
+    "phase4_exact": {
+      "imports": [],
+      "data_literals": []
+    },
+    "phase4_joint": {
+      "imports": [
+        "phase4_basket",
+        "phase4_exact"
+      ],
+      "data_literals": []
+    },
+    "phase4_basket": {
+      "imports": [
+        "phase4_runtime",
+        "phase4_single"
+      ],
+      "data_literals": []
+    },
+    "phase4_single": {
+      "imports": [
+        "phase4_runtime"
+      ],
+      "data_literals": []
+    },
+    "phase4_runtime": {
+      "imports": [],
+      "data_literals": [
+        "results/p4",
+        "data/simulated/phase4",
+        "results/p3/run_manifest.json",
+        "results/p3/placebo_gate.json"
+      ]
+    },
+    "phase4_worlds": {
+      "imports": [
+        "phase4_exact",
+        "phase4_scenarios",
+        "phase4_single",
+        "phase4_runtime"
+      ],
+      "data_literals": [
+        "single_decoder.pt"
+      ]
+    },
+    "phase4_scenarios": {
+      "imports": [
+        "phase4_exact"
+      ],
+      "data_literals": []
+    }
+  },
+  "phase4_train_joint_value": {
+    "phase4_train_joint_value": {
+      "imports": [
+        "phase4_runtime",
+        "phase4_worlds",
+        "phase4_basket",
+        "phase4_joint",
+        "phase4_joint_value",
+        "phase4_value_actor",
+        "phase4_value_worlds"
+      ],
+      "data_literals": [
+        "dataset.pt",
+        "critic_training.pt",
+        "cpu_control_fixture_2.pt",
+        "critic_best.pt",
+        ".pt",
+        "critic_best.pt",
+        "critic_best.pt",
+        "critic_best.pt",
+        "critic_best.pt",
+        "single_decoder.pt"
+      ]
+    },
+    "phase4_value_worlds": {
+      "imports": [
+        "phase4_runtime",
+        "phase4_single",
+        "phase4_worlds"
+      ],
+      "data_literals": []
+    },
+    "phase4_worlds": {
+      "imports": [
+        "phase4_exact",
+        "phase4_scenarios",
+        "phase4_single",
+        "phase4_runtime"
+      ],
+      "data_literals": [
+        "single_decoder.pt"
+      ]
+    },
+    "phase4_runtime": {
+      "imports": [],
+      "data_literals": [
+        "results/p4",
+        "data/simulated/phase4",
+        "results/p3/run_manifest.json",
+        "results/p3/placebo_gate.json"
+      ]
+    },
+    "phase4_single": {
+      "imports": [
+        "phase4_runtime"
+      ],
+      "data_literals": []
+    },
+    "phase4_scenarios": {
+      "imports": [
+        "phase4_exact"
+      ],
+      "data_literals": []
+    },
+    "phase4_exact": {
+      "imports": [],
+      "data_literals": []
+    },
+    "phase4_value_actor": {
+      "imports": [
+        "phase4_runtime",
+        "phase4_basket",
+        "phase4_joint_value"
+      ],
+      "data_literals": []
+    },
+    "phase4_joint_value": {
+      "imports": [
+        "phase4_runtime",
+        "phase4_single",
+        "phase4_basket",
+        "phase4_basket",
+        "phase4_basket"
+      ],
+      "data_literals": []
+    },
+    "phase4_basket": {
+      "imports": [
+        "phase4_runtime",
+        "phase4_single"
+      ],
+      "data_literals": []
+    },
+    "phase4_joint": {
+      "imports": [
+        "phase4_basket",
+        "phase4_exact"
+      ],
+      "data_literals": []
+    }
+  }
+}

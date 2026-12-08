@@ -1,0 +1,19 @@
+{
+  "version": 3,
+  "folds": 2,
+  "buyer_fold_seed": 17031,
+  "measurement": "Train on one registered-buyer fold; evaluate on the other, reversing the roles.",
+  "outcome": "Same buyer/product/exact quantity probability, active minus adjacent inactive month.",
+  "persistent_heaping_control": "Same exact quantity and stable observed product description in both months.",
+  "placebo": "Future active-menu break relocated to consecutive observed pre-activation inactive months; later minus earlier.",
+  "inactive_definition": "No positive local break; replicated training-price support on each side and no unexplained local price gradient.",
+  "eligibility": "Resolved training menus, at least two independent training buyers, one unchanged normalized description.",
+  "windows": [
+    0.3,
+    0.5,
+    0.7
+  ],
+  "primary_window": 0.5,
+  "limitations": "Inference conditions on training-fold menu measurements and recurring purchasers; no independently observed retail posted catalogue.",
+  "legacy_shuffle": "Raw shuffled-month mass does not have a zero null when real breaks survive; it is descriptive only."
+}
