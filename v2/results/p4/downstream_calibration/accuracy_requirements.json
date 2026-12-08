@@ -1,0 +1,19 @@
+{
+  "status": "PROVISIONAL_DOWNSTREAM_REQUIREMENTS",
+  "old_tv_thresholds_reclassified": "Diagnostic targets; no empirical proof that 0.03/0.10 are necessary or sufficient.",
+  "error_budget": {
+    "max_additional_parameter_mse_fraction": 0.1,
+    "nominal_interval_coverage": 0.9,
+    "max_coverage_shortfall_from_nominal": 0.05
+  },
+  "justification": "Explicit practical budgets: at most 10% extra mean squared parameter error compared with exact inference, and nominal 90% intervals covering at least 85% of truths. Do not require matching conservative overcoverage caused by a discrete grid. These budgets are chosen provisional scientific precision requirements, not universal constants inferred from bootstrap noise.",
+  "uncertainty": "Validate on new independent worlds. World-cluster bootstrap quantifies variation across settings; 16 worlds remain a pilot, not a precise coverage certification.",
+  "required_before_full_freeze": [
+    "Full joint encoder V2 with unknown costs, sigma and consumption, continuous parameter/prior sensitivity, and starting-stock uncertainty.",
+    "Inferred-parameter decomposition and counterfactual uncertainty; the current experiment compares policies at known parameters.",
+    "Complete-menu and basket-domain validation; no inference for larger baskets justified by these fixtures."
+  ],
+  "economic_requirement": "Apply the same added-MSE and nominal-coverage budgets to the inferred expansion/repackaging and counterfactual quantities; known-parameter comparisons alone cannot certify that requirement.",
+  "no_global_tv_cutoff_inferred": true,
+  "final_decoder_frozen": false
+}
