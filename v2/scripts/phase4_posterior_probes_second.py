@@ -16,6 +16,61 @@ from phase4_posterior_supervision import history_posterior_loss
 OUT=rt.OUT/'posterior_kl_second_runout'
 
 
+@torch.no_grad()
+def verified_warm_baseline(actor, device, chunk=32):
+    """Reuse the checkpoint200 baseline only after four pinned-world checks.
+
+    Check all recorded numerical metrics, not just aggregate K displacement.
+    The original baseline is immutable; later probes still evaluate all40 worlds.
+    """
+    start=time.perf_counter()
+    identity=json.loads((OUT/'warm_identity.json').read_text())
+    source=rt.OUT/'posterior_kl_history/probes/step_000200.json'
+    reference=json.loads(source.read_text());checks=[]
+    atol,rtol=1e-7,1e-6
+    def compare(a,b,path=''):
+        if isinstance(b,dict):
+            return [v for k in b for v in compare(a[k],b[k],path+'.'+k)]
+        if isinstance(b,list):
+            if len(a)!=len(b):return [dict(metric=path,reason='length mismatch')]
+            return [v for i,(x,y) in enumerate(zip(a,b)) for v in compare(x,y,path+f'[{i}]')]
+        if isinstance(b,(float,int)) and not isinstance(b,bool):
+            if not np.isclose(a,b,atol=atol,rtol=rtol,equal_nan=False):
+                return [dict(metric=path,actual=a,reference=b,absolute_error=abs(a-b))]
+            return []
+        return [] if a==b else [dict(metric=path,actual=a,reference=b)]
+    eligible=identity['status']=='PASS' and identity['max_log_probability_difference']<1e-12
+    if eligible:
+        for j in (2,3):
+            for mode in ('original156','heldout156'):
+                row=next(r for r in reference['worlds'] if r['products']==j and r['cohort']==mode)
+                g=cohort(row['seed'],j,4 if mode=='original156' else 8,'cpu',
+                         'training_history' if mode=='original156' else 'selection')
+                _,detail=history_posterior_loss(actor,g,device,chunk=chunk,metrics=True)
+                expected={k:v for k,v in row.items() if k not in ('products','cohort','seed')}
+                differences=compare(detail,expected)
+                checks.append(dict(products=j,cohort=mode,seed=row['seed'],histories=g['histories'],
+                                   passed=not differences,differences=differences,metrics=detail))
+                rt.dump(OUT/'baseline_reuse_progress.json',dict(worlds_done=len(checks),worlds_total=4))
+    reused=eligible and len(checks)==4 and all(c['passed'] for c in checks)
+    audit=dict(reused=reused,source=str(source),source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+               warm_identity=identity,absolute_tolerance=atol,relative_tolerance=rtol,checks=checks,
+               check_seconds=time.perf_counter()-start,
+               reason='Four pinned worlds match saved checkpoint200 metrics' if reused else
+                      'Warm identity or four-world metric equivalence failed; full baseline required')
+    rt.dump(OUT/'baseline_reuse.json',audit)
+    if not reused:
+        print('Baseline reuse failed: '+json.dumps(audit),flush=True)
+        result=evaluate(actor,device,200,chunk)
+    else:
+        result=dict(reference,baseline_reuse=audit)
+        rt.dump(OUT/'probes/step_000200.json',result)
+    # Subsequent probes still have40 worlds. Never project their cost using
+    # just the four-world check duration. This is a labelled conservative estimate.
+    result['full_probe_estimate_seconds']=max(reference['seconds'],audit['check_seconds']*10) if reused else result['seconds']
+    return result
+
+
 def probe_groups():
     for j in (2,3):
         for i in range(8):

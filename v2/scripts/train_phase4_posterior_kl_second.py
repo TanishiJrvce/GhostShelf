@@ -15,7 +15,7 @@ from phase4_runout_second import RunoutSecondPolicy as RunoutProductPolicy
 from phase4_runout_supervision import policy_loss as old_policy_loss
 from phase4_posterior_policy import policy_loss_logged
 from phase4_posterior_supervision import posterior_kl,history_posterior_loss,subset_histories
-from phase4_posterior_probes_second import evaluate
+from phase4_posterior_probes_second import evaluate,verified_warm_baseline
 from phase4_stream_pool import paths_for
 from build_phase4_full_history_cache import cache_path
 from phase4_runout_monotone import monotone_loss
@@ -126,6 +126,7 @@ def main():
         if device=='cuda':torch.cuda.set_rng_state_all([v.cpu() for v in state['cuda_rng_states']])
     manifest=dict(status='RUNNING',source=source,configuration=config,initial_step=step,warm_start_sha256=hashlib.sha256(WARM.read_bytes()).hexdigest(),
         final_worlds_used=False,sequential_training=False,decoder_frozen=False,optimizer_reset_at_warm_start=True,optimizer_note='optimizer reset at warm start',optimizer_state_entries_at_start=len(opt.state))
+    if args.stage=='train':manifest['baseline_reuse']=json.loads((OUT/'baseline_reuse.json').read_text())
     rt.dump(OUT/(args.stage+'_manifest.json'),manifest)
     try:
         if args.stage in ('cpu','probe'):
@@ -176,9 +177,11 @@ def main():
             if any(not torch.equal(actor.state_dict()[key],value) for key,value in restore.items()):raise RuntimeError('Baseline warm restoration changed checkpoint200.')
             result['baseline_restore_checked']=True
             if device=='cuda':
-                baseline=evaluate(actor,device,200,args.chunk)
-                result['baseline_probe_seconds']=baseline['seconds']
-                result['projected_hours_to400']+=(8*baseline['seconds']+4*baseline['seconds'])/3600
+                baseline=verified_warm_baseline(actor,device,args.chunk)
+                result['baseline_probe_seconds']=baseline['full_probe_estimate_seconds']
+                result['baseline_reuse']=json.loads((OUT/'baseline_reuse.json').read_text())
+                manifest['baseline_reuse']=result['baseline_reuse']
+                result['projected_hours_to400']+=12*result['baseline_probe_seconds']/3600
             rt.dump(OUT/(args.stage+'.json'),result);manifest.update(status='COMPLETE');print(json.dumps(result),flush=True);return
         if not args.resume and (OUT/'latest.pt').exists():raise RuntimeError('Use --resume; preserve existing posterior run.')
         initial=save(actor,opt,rng,step,config,best,exposures)

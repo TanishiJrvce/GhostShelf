@@ -1,5 +1,7 @@
 # Current continuation
 
+2026-12-10 04:38 IST — Owner-approved second-run baseline shortcut: CPU warm-function identity PASS (max log-probability difference 1.4210854715202004e-14). Second preflight alone restarted to check one original156 and one heldout156 world per basket size against the immutable current-run checkpoint200 baseline. Reuse all40 saved baseline rows only if every recorded metric matches (atol1e-7, rtol1e-6); otherwise compute the full baseline and record/report the discrepancy. Record source SHA256 and checks in baseline_reuse.json and preflight/train manifests. Future probes still evaluate all40 worlds; their ETA uses a labelled conservative full-probe estimate, not the four-world check time. CPU source-hash recheck PASS; reuse/fallback CPU fixture PASS. Current run untouched; no objective, gate, data-mix or hyperparameter change.
+
 2026-12-09T22:32:25.575175+00:00 — Pre300 stopping amendment: Held-out is the decision-relevant signal; the seen probe (8 worlds x 4 histories) is small. Stopping rule only; no evaluation or gate is affected. Resume saved275 with optimizer/RNG; updates since275 must replay.
 
 Posterior-only step275 fixed40-world probes measured; see results/p4/posterior_kl_history/probe_reports/step_000275.report.json. Same baseline200; no final gate claim.
