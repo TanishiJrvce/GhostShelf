@@ -1,5 +1,7 @@
 # Phase 4 checkpoint
 
+Posterior-only step225 fixed40-world probes measured; see results/p4/posterior_kl_history/probe_reports/step_000225.report.json. Same baseline200; no final gate claim.
+
 Full156/fresh-Adam CPU recheck PASS (100.28s,peak1281MB), optimizer state entries at start0, pushed code-backup58276a7. GPU preflight plus40-world baseline underway; no training updates yet. Full cache >=64worlds/size; RAM guard pauses only cache below2GiB.
 
 Old run STOPPED at completed update383; durable latest375 and350 archived/load-verified with Adam/RNG. No selection400. New run: actor200 with FRESH Adam (optimizer reset at warm start),100% full156, >=64worlds/size before start; fixed seen156 and heldout156 probes every25updates or60minutes. CPU recheck and GPU preflight pending. Phase5: score real histories only in validated156-week spans with the same uniform stock prior, or first pass recovery at actual history length (Iowa~260,ORII~104). No unvalidated longer-history scoring.
