@@ -104,7 +104,10 @@ def main():
         identity=json.loads((OUT/'warm_identity.json').read_text())
         if identity['status']!='PASS' or identity['max_log_probability_difference']>=1e-12:raise RuntimeError('CPU warm identity required.')
         check=json.loads((OUT/'cpu.json').read_text())
-        if check['status']!='PASS' or check['source']!=source or check['configuration']!=config:raise RuntimeError('Current representative CPU checks required.')
+        changed={k for k in set(check['source'])|set(source) if check['source'].get(k)!=source.get(k)}
+        approved=json.loads((OUT/'owner_minimal_preflight.json').read_text()) if (OUT/'owner_minimal_preflight.json').exists() else {}
+        permitted=changed=={'train_phase4_posterior_kl_second.py'} and approved.get('previous_trainer_sha256')==check['source'].get('train_phase4_posterior_kl_second.py') and approved.get('trainer_sha256')==source.get('train_phase4_posterior_kl_second.py')
+        if check['status']!='PASS' or (changed and not permitted) or check['configuration']!=config:raise RuntimeError('Current representative CPU checks required.')
         if not (rt.OUT/'runout_history_v2/owner_stop_record.json').exists():raise RuntimeError('Do not touch GPU until previous owner stop is recorded.')
         torch.cuda.reset_peak_memory_stats()
     if args.stage=='train':
@@ -126,6 +129,7 @@ def main():
         if device=='cuda':torch.cuda.set_rng_state_all([v.cpu() for v in state['cuda_rng_states']])
     manifest=dict(status='RUNNING',source=source,configuration=config,initial_step=step,warm_start_sha256=hashlib.sha256(WARM.read_bytes()).hexdigest(),
         final_worlds_used=False,sequential_training=False,decoder_frozen=False,optimizer_reset_at_warm_start=True,optimizer_note='optimizer reset at warm start',optimizer_state_entries_at_start=len(opt.state))
+    manifest['owner_minimal_preflight']=json.loads((OUT/'owner_minimal_preflight.json').read_text())
     if args.stage=='train':manifest['baseline_reuse']=json.loads((OUT/'baseline_reuse.json').read_text())
     rt.dump(OUT/(args.stage+'_manifest.json'),manifest)
     try:
@@ -139,7 +143,7 @@ def main():
                 error=max(float((p.grad-q.grad).abs().max()) for p,q in zip(actor.parameters(),other.parameters()))
                 if error>1e-10 or old['policy_kl']!=new['policy_kl']:raise RuntimeError('Telemetry changed policy gradients.')
                 analytic['policy_gradient_max_error']=error;del other
-            for j in (2,3,2,3):
+            for j in ((2,3) if args.stage=='probe' else (2,3,2,3)):
                 full=True
                 tick=time.perf_counter();opt.zero_grad()
                 pol=policy_loss_logged(actor,data,np.random.default_rng(732),device,states=8 if device=='cpu' else 32,chunk=args.chunk)
@@ -177,7 +181,12 @@ def main():
             if any(not torch.equal(actor.state_dict()[key],value) for key,value in restore.items()):raise RuntimeError('Baseline warm restoration changed checkpoint200.')
             result['baseline_restore_checked']=True
             if device=='cuda':
-                baseline=verified_warm_baseline(actor,device,args.chunk)
+                reference=rt.OUT/'posterior_kl_history/probes/step_000200.json'
+                baseline=json.loads(reference.read_text())
+                audit=dict(reused=True,source=str(reference),source_sha256=hashlib.sha256(reference.read_bytes()).hexdigest(),warm_identity=json.loads((OUT/'warm_identity.json').read_text()),four_world_comparison_completed=False,reason='Owner explicitly authorized baseline reuse after CPU warm identity; interrupted four-world check was not completed.')
+                rt.dump(OUT/'baseline_reuse.json',audit)
+                baseline['baseline_reuse']=audit;baseline['full_probe_estimate_seconds']=baseline['seconds']
+                rt.dump(OUT/'probes/step_000200.json',baseline)
                 result['baseline_probe_seconds']=baseline['full_probe_estimate_seconds']
                 result['baseline_reuse']=json.loads((OUT/'baseline_reuse.json').read_text())
                 manifest['baseline_reuse']=result['baseline_reuse']
