@@ -1,5 +1,7 @@
 # Current continuation
 
+Posterior-only step250 fixed40-world probes measured; see results/p4/posterior_kl_history/probe_reports/step_000250.report.json. Same baseline200; no final gate claim.
+
 Posterior-only step225 fixed40-world probes measured; see results/p4/posterior_kl_history/probe_reports/step_000225.report.json. Same baseline200; no final gate claim.
 
 Full156/fresh-Adam CPU recheck PASS (100.28s,peak1281MB), optimizer state entries at start0, pushed code-backup58276a7. GPU preflight plus40-world baseline underway; no training updates yet. Full cache >=64worlds/size; RAM guard pauses only cache below2GiB.
