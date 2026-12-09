@@ -21,7 +21,7 @@ def report(path):
             K_displacement_change=row['mean_K_rms_displacement']-before['mean_K_rms_displacement'],
             baseline_posterior_kl=before['posterior_kl'],posterior_kl_change=row['posterior_kl']-before['posterior_kl']))
     checkpoint=OUT/f'checkpoints/step_{step:06d}.pt'
-    report=dict(step=step,rows=rows,checkpoint_sha256=hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
+    report=dict(step=step,rows=rows,canary_bias=data['canary_bias'],full_pool_sizes=data['full_pool_sizes'],exposures=data['exposures'],checkpoint_sha256=hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
         scope='Fixed probe comparison only; not32-world selection, final calibration or decoder freeze.',final_worlds_used=False)
     # Write completion marker only AFTER successful commit, so a failure can
     # be retried without silently losing the required preservation step.
