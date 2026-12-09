@@ -17,8 +17,15 @@ def launch(stage,cap):
  log=(OUT/f'{stage}_console.log').open('a');return subprocess.Popen([PY,'-c',script],env={**os.environ,'CUDA_LAUNCH_BLOCKING':'1'},stdout=log,stderr=subprocess.STDOUT)
 def supervise(p,stage):
  peak=0.
+ rows=[json.loads(v) for v in (CURRENT/'training_losses.jsonl').read_text().splitlines()]
+ initial=len(rows);recent=rows[-24:]
+ baseline={j:statistics.median(r['update_seconds'] for r in recent if r['history_products']==j) for j in (2,3)}
  while p.poll() is None:
   free,total,used=gpu();peak=max(peak,used)
+  new=[json.loads(v) for v in (CURRENT/'training_losses.jsonl').read_text().splitlines()[initial:]]
+  slow=any(len(times)>=2 and statistics.median(times[-4:])>1.5*baseline[j] for j in (2,3) for times in [[r['update_seconds'] for r in new if r['history_products']==j]])
+  if slow:
+   p.terminate();p.wait();rt.dump(OUT/'parallel_status.json',dict(status='PAUSED_SECOND_ORIGINAL_SLOWDOWN',stage=stage,baseline_seconds=baseline,current_untouched=True));return None
   if free_ram()<2 or free<384:
    # Stop only this reversible second process; saved checkpoints remain.
    p.terminate();p.wait();rt.dump(OUT/'parallel_status.json',dict(status='PAUSED_SECOND_RESOURCE_PRESSURE',stage=stage,free_RAM_GiB=free_ram(),free_GPU_MiB=free,current_untouched=True));return None
@@ -33,7 +40,8 @@ def main():
   time.sleep(10)
  while not (CURRENT/'stop_amendment_resume_verified.json').exists() or read(CURRENT/'train_manifest.json').get('status')!='RUNNING':time.sleep(10)
  free,total,used=gpu();cap=min(.5,max(0,(free-1024)/total))
- if cap*total<768 or free_ram()<3:
+ measured_peak=max(read(OUT/'cpu.json')['peak_cpu_mb']/1024,2001375232/1024**3)
+ if cap*total<768 or free_ram()<measured_peak+2:
   rt.dump(OUT/'parallel_status.json',dict(status='HELD_INSUFFICIENT_PREFLIGHT_HEADROOM',current_untouched=True));return
  logpath=CURRENT/'training_losses.jsonl';initial_lines=len(logpath.read_text().splitlines());p=launch('probe',cap);rt.dump(OUT/'parallel_status.json',dict(status='PARALLEL_GPU_PREFLIGHT',pid=p.pid,current_untouched=True));peak=supervise(p,'probe')
  if peak is None:return
