@@ -1,6 +1,7 @@
 """Paired downstream risks and explicit provisional scientific-error budgets."""
 import argparse
 import hashlib
+from pathlib import Path
 import json
 import phase4_runtime as rt
 import numpy as np
@@ -15,7 +16,10 @@ def interval(values, rng):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--stage', default='full'); args = ap.parse_args()
+    global OUT
+    ap = argparse.ArgumentParser(); ap.add_argument('--stage', default='full')
+    ap.add_argument('--directory'); ap.add_argument('--document',default='phase4_downstream_accuracy.md');args = ap.parse_args()
+    if args.directory: OUT=Path(args.directory)
     folder = OUT/args.stage; manifest = json.loads((folder/'manifest.json').read_text())
     if manifest['status'] != 'COMPLETE': raise RuntimeError('Do not report a running or failed calibration as complete.')
     rng = np.random.default_rng(1030901); summary = {}
@@ -94,7 +98,7 @@ def main():
         'Counterfactual comparisons here hold parameters known, flatten menus and then increase desired usage within the declared training domain. They measure policy propagation errors, not fitted price elasticity. Expected outcomes are integrated deterministically, excluding Monte Carlo noise. Per-row normalization error and its measured finite-horizon mass drift are retained with a horizon-dependent numerical bound; the saved neural weights are unchanged.', '',
         f'Compute: {manifest["seconds"]:.1f} seconds, CPU peak {manifest["peak_cpu_mb"]:.1f} MB; GPU tensor peak {manifest.get("peak_gpu_mb",0):.1f} MB. Full filter versus quantity-compatible filter control difference: {manifest["filter_control_max_difference"]:.3g}.', '',
         'Scripts: `calibrate_phase4_downstream.py`, `measure_phase4_data_resolution.py`, `report_phase4_downstream.py`. Detailed evidence: `results/p4/downstream_calibration`.']
-    (rt.ROOT/'docs/phase4_downstream_accuracy.md').write_text('\n'.join(text)+'\n', encoding='utf-8')
+    (rt.ROOT/'docs'/args.document).write_text('\n'.join(text)+'\n', encoding='utf-8')
     print(json.dumps(summary, indent=2), flush=True)
 
 

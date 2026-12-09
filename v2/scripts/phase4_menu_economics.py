@@ -12,6 +12,28 @@ from phase2_schedule import total_cost
 from phase4_joint_value import baseline_at
 
 
+def context_from_menus(world,menus):
+    """Truthful primary-regime descriptors; full cash tensors stay authoritative.
+
+    The compact fields describe the first tier and first two listings only.
+    All additional tiers/compositions remain in the full menu encoding. Never
+    leave stale descriptors from a scenario whose menu has been replaced.
+    """
+    c=world['context'].clone();kinds={'flat':27,'case':28,'all_units':29,'incremental':30,'pack':31}
+    if len(menus)!=c.shape[1]:raise ValueError('Supply menus for every product.')
+    for item,regimes in enumerate(menus):
+        menu=regimes[0];kind=menu['model']
+        if kind=='flat' and float(c[0,item,10])>1:kind='case'
+        if kind not in kinds:raise ValueError('Unresolved menu cannot supply decoder features.')
+        c[0,item,8:10]=0;c[0,item,11:15]=0;c[0,item,27:32]=0;c[0,item,kinds[kind]]=1
+        if menu.get('breaks'):
+            c[0,item,8]=menu['breaks'][0];c[0,item,9]=menu['discounts'][0]/menu['base_price']
+        if kind=='pack':
+            for slot,listing in enumerate(sorted(menu['packs'],key=lambda p:p['quantity'])[:2]):
+                c[0,item,11+2*slot]=listing['quantity'];c[0,item,12+2*slot]=listing['cost']/world['money'][0,item]
+    return c
+
+
 def compile_menu(menus, capacity, order_multiple=1.):
     if len(menus) != 3 or capacity <= 0 or order_multiple <= 0:
         raise ValueError('Specify three price-state menus and positive physical capacity/order unit.')

@@ -18,6 +18,8 @@ def main():
     tiers=dict(model='incremental',base_price=1.,breaks=[1.,3.],discounts=[.1,.2])
     packs=dict(model='pack',packs=[dict(quantity=1,cost=1),dict(quantity=2,cost=1.7),dict(quantity=3,cost=2.1)])
     w,meta=complete_world(scenario,[[tiers]*3,[packs]*3]);m=prepare_complete(w)
+    if abs(float(w['context'][0,0,8])-1.)>1e-7 or abs(float(w['context'][0,0,9])-.1)>1e-7:
+        raise RuntimeError('Compact tier descriptors contradict the actual full menu.')
     value,_=control_target(m);teacher,_,_=soft_policy_from_table(m,value)
     actor=SequentialTripPolicy();ids=torch.tensor([0,4,9,12]);part=take_world(m['expanded'],ids)
     d=actor.distribution(part,m['stocks'][ids],m['prices'][ids]);actions=m['actions'][None].expand(len(ids),-1,-1)

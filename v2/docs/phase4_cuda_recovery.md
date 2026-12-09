@@ -1,0 +1,9 @@
+# CUDA recovery, 9 December 2026
+
+The corrected-menu sequential run stopped after checkpoint 1000 with CUDA error 700 (illegal memory access), at the next-shard generation boundary. Best and latest checkpoints were preserved under `results/p4/matched_conditional_corrected/cuda_diagnosis`, load-verified on CPU and checked for finite weights. Latest checkpoint SHA-256: `78835ac0a82dd09974480444e11e40772cade57eb093d2ca546e35b8bcb79cb5`.
+
+`diagnose_phase4_cuda.py` exercises seed 566091 on CPU, then regenerates all 512 worlds in that shard on CUDA with `CUDA_LAUNCH_BLOCKING=1` and explicit operation-boundary synchronization. The CPU fixture passed; full synchronous GPU generation passed in 91.93 seconds. Detailed operations and the failing-phase evidence are retained in the diagnosis folder. The original asynchronous fault has not been reproduced, so a deterministic root cause is not established. Do not claim a proven driver or indexing defect.
+
+Training was resumed from the exact latest checkpoint, preserving optimizer and NumPy sampler state, with synchronous CUDA error reporting enabled. It successfully reached and saved step 1100 beyond the previous fault boundary. This is an operational recovery, not evidence that downstream accuracy or all future execution is certified. An error will be reported rather than silently retried.
+
+`finish_phase4_recovery.py` waits for a genuinely COMPLETE training manifest. It then snapshots the selected candidate, runs its CPU recovery fixture, runs the 16-world/1024-history recovery study, and writes a separate comparison report. If training fails again, the workflow records FAILED and does not present stale recovery results as new ones. Historical models and calibration artifacts remain unchanged. No new scientific accuracy pass or Phase 4 completion is claimed by this note.

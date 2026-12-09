@@ -2,14 +2,20 @@
 import phase4_runtime
 import torch
 from phase4_value_worlds import value_world
-from phase4_menu_economics import compile_menu,independent_values,local_economics
+from phase4_menu_economics import compile_menu,independent_values,local_economics,context_from_menus
 from phase4_joint import prepare
 
 
 def complete_world(scenario,menus,device='cpu'):
     if len(menus)!=len(scenario.items):raise ValueError('Supply each product menu in all three price regimes.')
+    for item,regimes in zip(scenario.items,menus):
+        if len(regimes)!=3:raise ValueError('Supply three posted price regimes per product.')
+        for price,menu in zip(item.prices,regimes):
+            if menu['model']!='pack' and abs(float(menu['base_price'])-price)>1e-8*max(1.,abs(price)):
+                raise ValueError('Menu base prices must match the scenario posted-price vector used for holding costs and price anchoring.')
     w=value_world([scenario],device,baseline='exact')
-    compiled=[compile_menu(m,it.capacity,it.order_multiple if it.schedule=='case' else 1.) for it,m in zip(scenario.items,menus)]
+    w['context']=context_from_menus(w,menus)
+    compiled=[compile_menu(m,it.capacity,it.order_multiple) for it,m in zip(scenario.items,menus)]
     count=max(len(m['quantities']) for m in compiled);j=len(compiled);grid=w['base_values'].shape[-1]
     q=torch.zeros((1,j,count),device=device);cash=torch.zeros((1,j,3,count),device=device,dtype=torch.float64)
     valid=torch.zeros((1,j,3,count),device=device,dtype=torch.bool)

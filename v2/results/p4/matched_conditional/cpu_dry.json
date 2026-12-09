@@ -1,0 +1,104 @@
+{
+  "status": "PASS",
+  "code_sha256": {
+    "train_phase4_matched.py": "b0d8f202b63b8faefcf74a19ea4308a156a26f726f3d5293574e3dab278b8c27",
+    "phase4_sequential_actor.py": "6fe1777e96fdc89f0cdb6af890b328e10577f24668b2193adca5f4f1e6d483ad",
+    "phase4_likelihood_agreement.py": "0e5766cc939c7ce266f11539013279c5e0b259c2670eefb4d1a958cdb0aa6069",
+    "phase4_sigma_replay.py": "858c2ad75fc33a85b0d3066ca0fdae0ac0e59eaa94aa571dd102ecb50a192917",
+    "phase4_complete_replay.py": "a3e2cfcf5b9419231ecbdc6f195bd1ed5a930f1ffec7a5caa5840c374e4bc9b0",
+    "phase4_complete_world.py": "d1e0ef1b026e12ceea02ff33b8f29fbec150b83869e1034cb93a08a818adaa47",
+    "train_phase4_matched_conditional.py": "1d79fc4246c2452f8fbb3ac511e5bf2bbc9af57f4759d3f6fbcb94968fd42611"
+  },
+  "controls": {
+    "identity_loss": 4.4408920985006264e-17,
+    "swapped_parameter_loss": 1.6635532333438685,
+    "wrong_parameter_posterior_kl": 0.8317766166719343
+  },
+  "losses": [
+    {
+      "loss": 1.6810487070700288,
+      "policy_crossentropy": 1.5689760087083817,
+      "parameter_posterior_kl": 0.11207269836164721,
+      "worlds_per_update": 32,
+      "states_per_world": 64
+    },
+    {
+      "loss": 1.9914714825568052,
+      "policy_crossentropy": 1.864292832323755,
+      "parameter_posterior_kl": 0.12717865023305014,
+      "worlds_per_update": 32,
+      "states_per_world": 64
+    },
+    {
+      "loss": 1.9001250464048416,
+      "policy_crossentropy": 1.7725490951718526,
+      "parameter_posterior_kl": 0.127575951232989,
+      "worlds_per_update": 32,
+      "states_per_world": 64
+    }
+  ],
+  "seconds": 20.465218400000595,
+  "peak_cpu_mb": 1082.46484375,
+  "worlds_per_update": 32,
+  "selection": {
+    "passed": false,
+    "by_products": {
+      "2": {
+        "settings": 4,
+        "mean_tv": 0.01608346171599139,
+        "percentile95_tv": 0.03147060555419865,
+        "worst_tv": 0.031858284868166456
+      },
+      "3": {
+        "settings": 4,
+        "mean_tv": 0.12080076989884825,
+        "percentile95_tv": 0.1831583087050411,
+        "worst_tv": 0.18316454372785787
+      }
+    },
+    "records": [
+      {
+        "products": 2,
+        "setting": 0,
+        "mean_tv": 8.77842392727541e-09
+      },
+      {
+        "products": 2,
+        "setting": 1,
+        "mean_tv": 0.031858284868166456
+      },
+      {
+        "products": 2,
+        "setting": 2,
+        "mean_tv": 0.003201797108994097
+      },
+      {
+        "products": 2,
+        "setting": 3,
+        "mean_tv": 0.029273756108381087
+      },
+      {
+        "products": 3,
+        "setting": 0,
+        "mean_tv": 8.139790782307364e-09
+      },
+      {
+        "products": 3,
+        "setting": 1,
+        "mean_tv": 0.11691555081866487
+      },
+      {
+        "products": 3,
+        "setting": 2,
+        "mean_tv": 0.18316454372785787
+      },
+      {
+        "products": 3,
+        "setting": 3,
+        "mean_tv": 0.1831229769090795
+      }
+    ],
+    "matched_selection_loss": 0.2020840312195738,
+    "parameter_posterior_kl": 0.013911417610415724
+  }
+}
