@@ -20,8 +20,16 @@ def report(path):
         rows.append(dict(row,baseline_K_displacement=before['mean_K_rms_displacement'],
             K_displacement_change=row['mean_K_rms_displacement']-before['mean_K_rms_displacement'],
             baseline_posterior_kl=before['posterior_kl'],posterior_kl_change=row['posterior_kl']-before['posterior_kl']))
+    per_world=[]
+    prior=[json.loads(p.read_text()) for p in sorted((OUT/'probes').glob('step_*.json')) if int(p.stem.split('_')[-1])<step]
+    for item in data['worlds']:
+        if item['cohort']=='revised52':continue
+        bias=item['recovery']['signed_neural_minus_exact'][1]
+        history=[x['recovery']['signed_neural_minus_exact'][1] for old in prior for x in old['worlds'] if x['seed']==item['seed'] and x['cohort']==item['cohort']]+[bias]
+        per_world.append(dict(seed=item['seed'],products=item['products'],cohort=item['cohort'],posterior_kl=item['posterior_kl'],K_bias=bias,bias_range_across_checkpoints=max(history)-min(history),constant_bias_flag=len(history)>=3 and max(history)-min(history)<=1e-6,constant_flag_tolerance=1e-6))
+    per_world.sort(key=lambda x:(x['products'],x['cohort'],x['K_bias']))
     checkpoint=OUT/f'checkpoints/step_{step:06d}.pt'
-    report=dict(step=step,rows=rows,canary_bias=data['canary_bias'],full_pool_sizes=data['full_pool_sizes'],exposures=data['exposures'],checkpoint_sha256=hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
+    report=dict(step=step,rows=rows,per_world_sorted_by_bias=per_world,per_world_sorted_by_KL=sorted(per_world,key=lambda x:x['posterior_kl'],reverse=True),canary_bias=data['canary_bias'],full_pool_sizes=data['full_pool_sizes'],exposures=data['exposures'],checkpoint_sha256=hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
         scope='Fixed probe comparison only; not32-world selection, final calibration or decoder freeze.',final_worlds_used=False)
     # Write completion marker only AFTER successful commit, so a failure can
     # be retried without silently losing the required preservation step.

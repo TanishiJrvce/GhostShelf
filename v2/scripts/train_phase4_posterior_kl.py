@@ -212,7 +212,7 @@ def main():
                         b=next(r for r in original['summary'] if r['products']==size and r['cohort']=='heldout156')
                         a=next(r for r in probe['summary'] if r['products']==size and r['cohort']=='heldout156')
                         heldout.append(a['mean_K_rms_displacement']<b['mean_K_rms_displacement'])
-                    stop=not all(r['improved'] for r in comparison) if current==300 else not(all(r['improved'] for r in comparison) or all(heldout))
+                    stop=not(all(r['improved'] for r in comparison) or all(heldout))
                     rt.dump(OUT/'stop_rule_100_updates.json',dict(comparison=comparison,heldout_improved=heldout,stop=stop))
                     if time.perf_counter()-training_started>=21600:six_hour_checked=True
                     if stop:manifest.update(status='STOPPED_NO_FULL_HISTORY_IMPROVEMENT',step=current);break

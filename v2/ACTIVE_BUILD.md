@@ -1,5 +1,7 @@
 # Current continuation
 
+2026-12-09T22:32:25.575175+00:00 — Pre300 stopping amendment: Held-out is the decision-relevant signal; the seen probe (8 worlds x 4 histories) is small. Stopping rule only; no evaluation or gate is affected. Resume saved275 with optimizer/RNG; updates since275 must replay.
+
 Posterior-only step275 fixed40-world probes measured; see results/p4/posterior_kl_history/probe_reports/step_000275.report.json. Same baseline200; no final gate claim.
 
 Posterior-only step250 fixed40-world probes measured; see results/p4/posterior_kl_history/probe_reports/step_000250.report.json. Same baseline200; no final gate claim.
