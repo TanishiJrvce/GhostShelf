@@ -27,15 +27,13 @@ def probe_groups():
             if r['history_products']!=j:continue
             for seed in r['history_diagnostics'].get('history_seeds',[r['history_seed']]):
                 if seed not in seeds:seeds.append(seed)
-        loaded={}
-        for path in paths_for(j):
-            # Load exactly the first8 cached worlds actually seen previously.
-            g=torch.load(path,weights_only=True,map_location='cpu')
-            if g['seed'] in seeds:loaded[g['seed']]=g
-            if all(s in loaded for s in seeds[:8]):break
-        chosen=[s for s in seeds if s in loaded][:8]
-        if len(chosen)!=8:raise RuntimeError('Eight previously seen52 worlds unavailable; do not change the probe silently.')
-        for seed in chosen:yield j,'revised52',loaded[seed]
+        # Read small manifests to locate the fixed worlds; never retain the
+        # entire set of previously seen tensor caches while searching.
+        available={json.loads(path.with_name('manifest.json').read_text())['spec']['seed']:path for path in paths_for(j)}
+        chosen=[seed for seed in seeds if seed in available][:8]
+        if len(chosen)!=8:raise RuntimeError('Eight previously seen52 worlds unavailable.')
+        for seed in chosen:
+            yield j,'revised52',torch.load(available[seed],weights_only=True,map_location='cpu')
         for index in (0,1,2,15):
             yield j,'heldout156',cohort(SELECTION_SEED+j*100+index,j,8,'cpu','selection')
 
