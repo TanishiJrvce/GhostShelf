@@ -1,5 +1,7 @@
 # Current continuation
 
+Posterior-only step325 fixed40-world probes measured; see results/p4/posterior_kl_history/probe_reports/step_000325.report.json. Same baseline200; no final gate claim.
+
 Posterior-only step300 fixed40-world probes measured; see results/p4/posterior_kl_history/probe_reports/step_000300.report.json. Same baseline200; no final gate claim.
 
 2026-12-10 04:41 IST — Second GPU preflight paused by its resource guard before completion: free system RAM crossed the2GiB floor; only the second child was terminated. Current run remains active at step300 probe (34/40 worlds at04:41). The recorded3.683GiB free RAM is measured AFTER second-process termination, not the triggering low-water value. GPU free memory at the guard sample was4905MiB, so this was system RAM pressure. No complete timing/precision/baseline-reuse result exists; second training has not started. Keep second paused to prioritize current run. CPU warm identity and CPU source checks remain PASS. No training, objective, gate or hyperparameter changes.

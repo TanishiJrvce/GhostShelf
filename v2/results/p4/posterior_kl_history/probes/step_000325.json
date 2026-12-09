@@ -1,0 +1,3375 @@
+{
+  "step": 325,
+  "canary_bias": -2.3026646350216566,
+  "summary": [
+    {
+      "products": 2,
+      "cohort": "original156",
+      "worlds": 8,
+      "history_loss": 0.5192292087758037,
+      "posterior_kl": 0.5192292087758037,
+      "mean_K_rms_displacement": 0.25769814622302367,
+      "signed_K_displacement": -0.011491363322746306,
+      "signed_K_min": -0.4256938379515609,
+      "signed_K_max": 0.2673704014838144,
+      "coverage90": 0.84375
+    },
+    {
+      "products": 2,
+      "cohort": "revised52",
+      "worlds": 8,
+      "history_loss": 0.5478382431833181,
+      "posterior_kl": 0.5478382431833181,
+      "mean_K_rms_displacement": 0.32596095412549253,
+      "signed_K_displacement": 0.1439840709641408,
+      "signed_K_min": -0.19501387927943026,
+      "signed_K_max": 0.9802545756072822,
+      "coverage90": 0.8645833333333333
+    },
+    {
+      "products": 2,
+      "cohort": "heldout156",
+      "worlds": 4,
+      "history_loss": 0.889936913268166,
+      "posterior_kl": 0.889936913268166,
+      "mean_K_rms_displacement": 0.48138020549628757,
+      "signed_K_displacement": -0.34781057336654303,
+      "signed_K_min": -1.0777612738109696,
+      "signed_K_max": 0.00012360300502625558,
+      "coverage90": 0.96875
+    },
+    {
+      "products": 3,
+      "cohort": "original156",
+      "worlds": 8,
+      "history_loss": 1.01384532796673,
+      "posterior_kl": 1.01384532796673,
+      "mean_K_rms_displacement": 0.42831482080064,
+      "signed_K_displacement": 0.16969730764723004,
+      "signed_K_min": -0.31960544246384176,
+      "signed_K_max": 1.0337943420623887,
+      "coverage90": 0.90625
+    },
+    {
+      "products": 3,
+      "cohort": "revised52",
+      "worlds": 8,
+      "history_loss": 0.25032006947728735,
+      "posterior_kl": 0.25032006947728735,
+      "mean_K_rms_displacement": 0.23738313883681345,
+      "signed_K_displacement": 0.08672166784137553,
+      "signed_K_min": -0.10070099513595489,
+      "signed_K_max": 0.5899437445064787,
+      "coverage90": 0.9166666666666666
+    },
+    {
+      "products": 3,
+      "cohort": "heldout156",
+      "worlds": 4,
+      "history_loss": 25.24425871693725,
+      "posterior_kl": 25.24425871693725,
+      "mean_K_rms_displacement": 1.0168742912641568,
+      "signed_K_displacement": -0.3795381844417002,
+      "signed_K_min": -2.3026646350216566,
+      "signed_K_max": 1.1029328433234322,
+      "coverage90": 0.53125
+    }
+  ],
+  "worlds": [
+    {
+      "products": 2,
+      "cohort": "original156",
+      "seed": 1550831,
+      "history_loss": 0.18067534314705364,
+      "posterior_kl": 0.18067534314705364,
+      "weeks": 156,
+      "histories": 4,
+      "per_history_kl": [
+        0.636008643254361,
+        0.03238491482065397,
+        0.022270732444883697,
+        0.03203708206831596
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1550831,
+        "products": 2,
+        "histories": 4,
+        "truth": [
+          0.5,
+          1.5
+        ],
+        "exact_mse": [
+          0.0,
+          1.5535356174919426
+        ],
+        "neural_mse": [
+          0.0,
+          1.9835774211979191
+        ],
+        "absolute_added_mse": [
+          0.0,
+          0.43004180370597656
+        ],
+        "fractional_added_mse": [
+          null,
+          0.2768148981355472
+        ],
+        "signed_neural_minus_exact": [
+          0.0,
+          0.24619937437344452
+        ],
+        "rms_displacement": [
+          0.0,
+          0.31850958043078453
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          0.25
+        ],
+        "exact_interval_width": [
+          0.0,
+          2.0
+        ],
+        "neural_interval_width": [
+          0.0,
+          2.0
+        ],
+        "displacement_score": 0.03981369755384807,
+        "posterior_hellinger": 0.04838514831219862,
+        "interval_width_score": 0.09375,
+        "fidelity_score": 0.06064961528868223
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "original156",
+      "seed": 1550832,
+      "history_loss": 0.5786968664978492,
+      "posterior_kl": 0.5786968664978492,
+      "weeks": 156,
+      "histories": 4,
+      "per_history_kl": [
+        2.2437567652064265,
+        0.03614594373161333,
+        0.01908814008267777,
+        0.015796616970679106
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1550832,
+        "products": 2,
+        "histories": 4,
+        "truth": [
+          0.5,
+          4.0
+        ],
+        "exact_mse": [
+          3.0814879110195774e-33,
+          1.6216743690992563
+        ],
+        "neural_mse": [
+          7.703719777548943e-34,
+          1.3439097380989273
+        ],
+        "absolute_added_mse": [
+          -2.311115933264683e-33,
+          -0.277764631000329
+        ],
+        "fractional_added_mse": [
+          null,
+          -0.17128261770247422
+        ],
+        "signed_neural_minus_exact": [
+          -4.163336342344337e-17,
+          0.1353344304788281
+        ],
+        "rms_displacement": [
+          8.326672684688674e-17,
+          0.14184974784200194
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          2.625
+        ],
+        "neural_interval_width": [
+          0.0,
+          2.375
+        ],
+        "displacement_score": 0.017731218480250326,
+        "posterior_hellinger": 0.05777947240201805,
+        "interval_width_score": 0.03125,
+        "fidelity_score": 0.03558689696075613
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "original156",
+      "seed": 1550833,
+      "history_loss": 0.6909054702930879,
+      "posterior_kl": 0.6909054702930879,
+      "weeks": 156,
+      "histories": 4,
+      "per_history_kl": [
+        0.024482220834660354,
+        0.4716610342071855,
+        0.7511214601452922,
+        1.5163571659852133
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1550833,
+        "products": 2,
+        "histories": 4,
+        "truth": [
+          0.5,
+          2.0
+        ],
+        "exact_mse": [
+          7.703719777548943e-34,
+          0.2782055285586419
+        ],
+        "neural_mse": [
+          0.0,
+          0.892399975805641
+        ],
+        "absolute_added_mse": [
+          -7.703719777548943e-34,
+          0.6141944472469991
+        ],
+        "fractional_added_mse": [
+          null,
+          2.2077003660893655
+        ],
+        "signed_neural_minus_exact": [
+          1.3877787807814457e-17,
+          0.2673704014838144
+        ],
+        "rms_displacement": [
+          2.7755575615628914e-17,
+          0.7242649140370577
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          2.125
+        ],
+        "neural_interval_width": [
+          0.0,
+          2.0
+        ],
+        "displacement_score": 0.09053311425463223,
+        "posterior_hellinger": 0.1417164867706446,
+        "interval_width_score": 0.078125,
+        "fidelity_score": 0.10345820034175894
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "original156",
+      "seed": 1550834,
+      "history_loss": 0.006469351468860483,
+      "posterior_kl": 0.006469351468860483,
+      "weeks": 156,
+      "histories": 4,
+      "per_history_kl": [
+        0.01589471147318276,
+        0.0019942198257326656,
+        0.005998037475319278,
+        0.0019904371012072295
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1550834,
+        "products": 2,
+        "histories": 4,
+        "truth": [
+          0.5,
+          1.0
+        ],
+        "exact_mse": [
+          7.703719777548943e-34,
+          1.1622461537298858
+        ],
+        "neural_mse": [
+          3.0814879110195774e-33,
+          1.015527506372776
+        ],
+        "absolute_added_mse": [
+          2.311115933264683e-33,
+          -0.14671864735710982
+        ],
+        "fractional_added_mse": [
+          null,
+          -0.12623715457027726
+        ],
+        "signed_neural_minus_exact": [
+          -1.3877787807814457e-17,
+          -0.0699553708539149
+        ],
+        "rms_displacement": [
+          6.206335383118183e-17,
+          0.07565939925894587
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          4.0
+        ],
+        "neural_interval_width": [
+          0.0,
+          4.0
+        ],
+        "displacement_score": 0.009457424907368296,
+        "posterior_hellinger": 0.0017422086939706623,
+        "interval_width_score": 0.0,
+        "fidelity_score": 0.0037332112004463194
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "original156",
+      "seed": 1551831,
+      "history_loss": 0.17209436028815697,
+      "posterior_kl": 0.17209436028815697,
+      "weeks": 156,
+      "histories": 4,
+      "per_history_kl": [
+        0.16211726348596933,
+        0.12201760019534166,
+        0.12834123332745806,
+        0.27590134414385886
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1551831,
+        "products": 2,
+        "histories": 4,
+        "truth": [
+          1.0,
+          3.0
+        ],
+        "exact_mse": [
+          0.0,
+          0.15753041567347195
+        ],
+        "neural_mse": [
+          6.162975822039155e-33,
+          0.7015426697425453
+        ],
+        "absolute_added_mse": [
+          6.162975822039155e-33,
+          0.5440122540690734
+        ],
+        "fractional_added_mse": [
+          null,
+          3.453379156928644
+        ],
+        "signed_neural_minus_exact": [
+          -5.551115123125783e-17,
+          -0.4256938379515609
+        ],
+        "rms_displacement": [
+          7.850462293418876e-17,
+          0.4541962768413232
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          3.0
+        ],
+        "neural_interval_width": [
+          0.0,
+          3.5
+        ],
+        "displacement_score": 0.056774534605165426,
+        "posterior_hellinger": 0.07276889094855664,
+        "interval_width_score": 0.0625,
+        "fidelity_score": 0.06401447518457402
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "original156",
+      "seed": 1551832,
+      "history_loss": 1.7069003255231857e-07,
+      "posterior_kl": 1.7069003255231857e-07,
+      "weeks": 156,
+      "histories": 4,
+      "per_history_kl": [
+        5.533274431907843e-14,
+        6.827415054693134e-07,
+        2.222291344513233e-14,
+        1.8547184303077577e-11
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1551832,
+        "products": 2,
+        "histories": 4,
+        "truth": [
+          0.5,
+          0.0
+        ],
+        "exact_mse": [
+          7.703719777548943e-34,
+          1.4931981294309248e-16
+        ],
+        "neural_mse": [
+          0.0,
+          4.757723954180759e-14
+        ],
+        "absolute_added_mse": [
+          -7.703719777548943e-34,
+          4.7427919728864495e-14
+        ],
+        "fractional_added_mse": [
+          null,
+          null
+        ],
+        "signed_neural_minus_exact": [
+          1.3877787807814457e-17,
+          1.0294767808217671e-07
+        ],
+        "rms_displacement": [
+          2.7755575615628914e-17,
+          2.059024309091846e-07
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          0.0
+        ],
+        "neural_interval_width": [
+          0.0,
+          0.0
+        ],
+        "displacement_score": 2.5737803877525864e-08,
+        "posterior_hellinger": 6.354458351430119e-08,
+        "interval_width_score": 0.0,
+        "fidelity_score": 2.9760795797275686e-08
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "original156",
+      "seed": 1551833,
+      "history_loss": 0.003854862422795913,
+      "posterior_kl": 0.003854862422795913,
+      "weeks": 156,
+      "histories": 4,
+      "per_history_kl": [
+        0.014924340508936455,
+        1.663182368883785e-07,
+        1.253051311208537e-06,
+        0.0004936898126990999
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1551833,
+        "products": 2,
+        "histories": 4,
+        "truth": [
+          1.5,
+          0.0
+        ],
+        "exact_mse": [
+          3.697785493223493e-32,
+          1.392430922100951e-06
+        ],
+        "neural_mse": [
+          3.697785493223493e-32,
+          2.0760905515180205e-09
+        ],
+        "absolute_added_mse": [
+          0.0,
+          -1.390354831549433e-06
+        ],
+        "fractional_added_mse": [
+          null,
+          -0.9985090172025298
+        ],
+        "signed_neural_minus_exact": [
+          -1.1102230246251565e-16,
+          -0.0006304066970154046
+        ],
+        "rms_displacement": [
+          2.220446049250313e-16,
+          0.0011590441059625139
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          0.0
+        ],
+        "neural_interval_width": [
+          0.0,
+          0.0
+        ],
+        "displacement_score": 0.00014488051324542525,
+        "posterior_hellinger": 0.0004725692203767308,
+        "interval_width_score": 0.0,
+        "fidelity_score": 0.00020581657787405202
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "original156",
+      "seed": 1551834,
+      "history_loss": 2.521137245398593,
+      "posterior_kl": 2.521137245398593,
+      "weeks": 156,
+      "histories": 4,
+      "per_history_kl": [
+        0.002097068328751561,
+        3.1584256440376013,
+        6.922006929283242,
+        0.0020193399447765432
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1551834,
+        "products": 2,
+        "histories": 4,
+        "truth": [
+          2.0,
+          1.0
+        ],
+        "exact_mse": [
+          2.465190328815662e-32,
+          3.0814879110195774e-33
+        ],
+        "neural_mse": [
+          7.395570986446986e-32,
+          0.11967863586090516
+        ],
+        "absolute_added_mse": [
+          4.930380657631324e-32,
+          0.11967863586090516
+        ],
+        "fractional_added_mse": [
+          null,
+          null
+        ],
+        "signed_neural_minus_exact": [
+          1.1102230246251565e-16,
+          -0.2445556003632443
+        ],
+        "rms_displacement": [
+          2.7194799110210365e-16,
+          0.345946001365683
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          0.5
+        ],
+        "exact_interval_width": [
+          0.0,
+          0.0
+        ],
+        "neural_interval_width": [
+          0.0,
+          0.0
+        ],
+        "displacement_score": 0.043243250170710464,
+        "posterior_hellinger": 0.4411303982023032,
+        "interval_width_score": 0.0,
+        "fidelity_score": 0.16145788279100456
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "revised52",
+      "seed": 4540631,
+      "history_loss": 0.9614405164949098,
+      "posterior_kl": 0.9614405164949098,
+      "weeks": 52,
+      "histories": 24,
+      "per_history_kl": [
+        0.21954139194164707,
+        2.0838814885610644,
+        0.09746192414740334,
+        2.3317852672527386,
+        0.17457175428339944,
+        0.1493683025844193,
+        0.06739588700770986,
+        0.23477846622519405,
+        2.5895813305162116,
+        2.239033916132671,
+        0.48959392212229613,
+        0.11480939636396942,
+        1.3205440093828207,
+        0.1405889178393598,
+        0.16942152996054544,
+        0.43424611204276625,
+        3.6523466670011726,
+        2.63183525300822,
+        0.2284005547354685,
+        0.09627042692418826,
+        0.374424588605647,
+        2.6791963354905817,
+        0.35032648011267764,
+        0.20516847363566507
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Exact candidate stationary stock conditional on observed initial price",
+      "recovery": {
+        "seed": 4540631,
+        "products": 2,
+        "histories": 24,
+        "truth": [
+          1.0,
+          1.0
+        ],
+        "exact_mse": [
+          1.1812370325575047e-32,
+          0.08304787215478013
+        ],
+        "neural_mse": [
+          1.6434602192104412e-32,
+          0.16386654790984992
+        ],
+        "absolute_added_mse": [
+          4.622231866529365e-33,
+          0.08081867575506979
+        ],
+        "fractional_added_mse": [
+          null,
+          0.9731576939676951
+        ],
+        "signed_neural_minus_exact": [
+          -4.625929269271485e-18,
+          -0.19501387927943026
+        ],
+        "rms_displacement": [
+          1.3784958753881249e-16,
+          0.26462897975347643
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          0.7916666666666666
+        ],
+        "exact_interval_width": [
+          0.0,
+          0.6041666666666666
+        ],
+        "neural_interval_width": [
+          0.0,
+          0.9583333333333334
+        ],
+        "displacement_score": 0.0330786224691846,
+        "posterior_hellinger": 0.19054767783118162,
+        "interval_width_score": 0.059895833333333336,
+        "fidelity_score": 0.09450737787789985
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "revised52",
+      "seed": 4540721,
+      "history_loss": 0.007047562921663979,
+      "posterior_kl": 0.007047562921663979,
+      "weeks": 52,
+      "histories": 24,
+      "per_history_kl": [
+        0.01495730746749957,
+        0.01161399594787841,
+        0.002533884753481341,
+        0.007372850763909301,
+        0.009474667362654482,
+        0.008964053620284147,
+        0.004658968571127135,
+        0.002064195190048931,
+        0.01994597063513853,
+        0.003058998236795278,
+        0.007211214125032234,
+        0.008330772685647329,
+        0.0034667271704691104,
+        0.010821101719589098,
+        0.002383924374545778,
+        0.0046071765825628636,
+        0.009844197432624777,
+        0.003253947789074523,
+        0.0029032686273676575,
+        0.0043293994584192395,
+        0.007310344049446646,
+        0.004591053803213606,
+        0.012102259724809158,
+        0.003341230028316383
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Exact candidate stationary stock conditional on observed initial price",
+      "recovery": {
+        "seed": 4540721,
+        "products": 2,
+        "histories": 24,
+        "truth": [
+          1.0,
+          1.5
+        ],
+        "exact_mse": [
+          7.190138459045681e-33,
+          1.0987060333548206
+        ],
+        "neural_mse": [
+          7.703719777548943e-33,
+          1.2658028853577952
+        ],
+        "absolute_added_mse": [
+          5.135813185032624e-34,
+          0.16709685200297453
+        ],
+        "fractional_added_mse": [
+          null,
+          0.1520851319008017
+        ],
+        "signed_neural_minus_exact": [
+          -4.163336342344337e-17,
+          0.07671672754594773
+        ],
+        "rms_displacement": [
+          1.1775693440128312e-16,
+          0.07941861012604004
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          3.0
+        ],
+        "neural_interval_width": [
+          0.0,
+          3.0
+        ],
+        "displacement_score": 0.009927326265755123,
+        "posterior_hellinger": 0.0016534058566782105,
+        "interval_width_score": 0.0,
+        "fidelity_score": 0.0038602440408111115
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "revised52",
+      "seed": 4540757,
+      "history_loss": 0.04468425053623779,
+      "posterior_kl": 0.04468425053623779,
+      "weeks": 52,
+      "histories": 24,
+      "per_history_kl": [
+        0.025545227103474195,
+        0.0319062598542062,
+        0.007043713033725004,
+        0.0106746658558067,
+        0.008650088327806966,
+        0.02547981337736318,
+        0.010438210700428427,
+        0.02464009748908616,
+        0.01590464024080477,
+        0.05637116749666906,
+        0.025995209580240427,
+        0.04335690758897974,
+        0.523353195679402,
+        0.03519369550580788,
+        0.009717722986834815,
+        0.02823860146620048,
+        0.01034279864211499,
+        0.04638768125346608,
+        0.009905393642041904,
+        0.010546969929691674,
+        0.06314376356252131,
+        0.014322115630537974,
+        0.01913041584827508,
+        0.016133658074221895
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Exact candidate stationary stock conditional on observed initial price",
+      "recovery": {
+        "seed": 4540757,
+        "products": 2,
+        "histories": 24,
+        "truth": [
+          0.5,
+          1.5
+        ],
+        "exact_mse": [
+          7.703719777548943e-34,
+          1.2034836544000211
+        ],
+        "neural_mse": [
+          1.6691392851356043e-33,
+          1.5683262157404432
+        ],
+        "absolute_added_mse": [
+          8.9876730738071e-34,
+          0.36484256134042203
+        ],
+        "fractional_added_mse": [
+          null,
+          0.30315539393205043
+        ],
+        "signed_neural_minus_exact": [
+          -1.61907524424502e-17,
+          0.17590707163879196
+        ],
+        "rms_displacement": [
+          4.3885418357208765e-17,
+          0.2462552692258621
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          2.9375
+        ],
+        "neural_interval_width": [
+          0.0,
+          2.9375
+        ],
+        "displacement_score": 0.030781908653232784,
+        "posterior_hellinger": 0.011999089763577503,
+        "interval_width_score": 0.015625,
+        "fidelity_score": 0.019468666138936764
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "revised52",
+      "seed": 4540758,
+      "history_loss": 0.001558148017923174,
+      "posterior_kl": 0.001558148017923174,
+      "weeks": 52,
+      "histories": 24,
+      "per_history_kl": [
+        0.0017681561058775358,
+        0.0015390280461349132,
+        0.0015390280461349132,
+        0.0014790895371863382,
+        0.0014790895371863382,
+        0.0015827367785955296,
+        0.0015390280461349132,
+        0.0015390280461349132,
+        0.0017681561058775358,
+        0.0015390280461349132,
+        0.0015390280461349132,
+        0.0014790895371863382,
+        0.0014790895371863382,
+        0.0015827367785955296,
+        0.0015390280461349132,
+        0.0015390280461349132,
+        0.0017681561058775358,
+        0.0015390280461349132,
+        0.0015390280461349132,
+        0.0014790895371863382,
+        0.0014790895371863382,
+        0.0015827367785955296,
+        0.0015390280461349132,
+        0.0015390280461349132
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Exact candidate stationary stock conditional on observed initial price",
+      "recovery": {
+        "seed": 4540758,
+        "products": 2,
+        "histories": 24,
+        "truth": [
+          1.0,
+          1.0
+        ],
+        "exact_mse": [
+          0.0,
+          1.639856252472503
+        ],
+        "neural_mse": [
+          0.0,
+          1.6676168156996534
+        ],
+        "absolute_added_mse": [
+          0.0,
+          0.02776056322715026
+        ],
+        "fractional_added_mse": [
+          null,
+          0.0169286565119925
+        ],
+        "signed_neural_minus_exact": [
+          0.0,
+          0.010793615326885997
+        ],
+        "rms_displacement": [
+          0.0,
+          0.010795586162855007
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          3.5
+        ],
+        "neural_interval_width": [
+          0.0,
+          3.5
+        ],
+        "displacement_score": 0.0013494482703568758,
+        "posterior_hellinger": 0.0005231626906467914,
+        "interval_width_score": 0.0,
+        "fidelity_score": 0.0006242036536678891
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "revised52",
+      "seed": 4540656,
+      "history_loss": 1.4242866717054539,
+      "posterior_kl": 1.4242866717054539,
+      "weeks": 52,
+      "histories": 24,
+      "per_history_kl": [
+        2.3651715449898836,
+        2.759822256935543,
+        2.11325050602008,
+        3.825425756816575,
+        3.3538941602688515,
+        3.5171408627845695,
+        0.17020297530809603,
+        0.17964682603117554,
+        0.3618145201745075,
+        2.1753332717802456,
+        0.1608410552485423,
+        0.3825260927925238,
+        0.2647624283866541,
+        0.46208544950935293,
+        0.40266560597891055,
+        3.8185419023301206,
+        0.09422390109276799,
+        0.2116202949714615,
+        2.005440452803117,
+        0.19408540178285227,
+        0.423049470344982,
+        2.065191500154553,
+        2.367389188500603,
+        0.50875469592493
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Exact candidate stationary stock conditional on observed initial price",
+      "recovery": {
+        "seed": 4540656,
+        "products": 2,
+        "histories": 24,
+        "truth": [
+          1.0,
+          1.0
+        ],
+        "exact_mse": [
+          7.703719777548943e-33,
+          0.7978986012382637
+        ],
+        "neural_mse": [
+          8.73088241455547e-33,
+          3.2123587707215706
+        ],
+        "absolute_added_mse": [
+          1.0271626370065262e-33,
+          2.414460169483307
+        ],
+        "fractional_added_mse": [
+          null,
+          3.026023815227012
+        ],
+        "signed_neural_minus_exact": [
+          0.0,
+          0.9802545756072822
+        ],
+        "rms_displacement": [
+          1.2819751242557092e-16,
+          1.2490599504258761
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          0.375
+        ],
+        "exact_interval_width": [
+          0.0,
+          1.6041666666666667
+        ],
+        "neural_interval_width": [
+          0.0,
+          1.9375
+        ],
+        "displacement_score": 0.15613249380323457,
+        "posterior_hellinger": 0.31078645907859564,
+        "interval_width_score": 0.125,
+        "fidelity_score": 0.19730631762727677
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "revised52",
+      "seed": 4540739,
+      "history_loss": 0.14789502613060324,
+      "posterior_kl": 0.14789502613060324,
+      "weeks": 52,
+      "histories": 24,
+      "per_history_kl": [
+        0.011680249950688821,
+        0.012089401992411618,
+        0.47481581534194384,
+        0.01944678791634489,
+        0.6732155486252086,
+        0.015761370896221358,
+        0.3590450298631394,
+        0.717409156948019,
+        0.013725071736166165,
+        0.0002539309051985202,
+        0.010596608810977484,
+        0.010583017179472212,
+        0.04793777523811864,
+        0.14794716170045102,
+        0.44773146814215936,
+        0.020268924517439703,
+        0.013268628071145412,
+        0.025555592778374825,
+        0.009458727225659207,
+        0.4634073087685602,
+        0.013761743306222362,
+        0.012983172768994664,
+        0.011848746994057016,
+        0.016689387457503625
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Exact candidate stationary stock conditional on observed initial price",
+      "recovery": {
+        "seed": 4540739,
+        "products": 2,
+        "histories": 24,
+        "truth": [
+          1.0,
+          2.0
+        ],
+        "exact_mse": [
+          3.5950692295228405e-33,
+          0.5966593680532812
+        ],
+        "neural_mse": [
+          5.6493945035358916e-33,
+          0.6193400025052634
+        ],
+        "absolute_added_mse": [
+          2.054325274013051e-33,
+          0.022680634451982207
+        ],
+        "fractional_added_mse": [
+          null,
+          0.03801270149496227
+        ],
+        "signed_neural_minus_exact": [
+          9.25185853854297e-18,
+          -0.010871555075855771
+        ],
+        "rms_displacement": [
+          9.614813431917819e-17,
+          0.3021426268158323
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          0.9583333333333334
+        ],
+        "exact_interval_width": [
+          0.0,
+          2.1875
+        ],
+        "neural_interval_width": [
+          0.0,
+          2.2708333333333335
+        ],
+        "displacement_score": 0.037767828351979074,
+        "posterior_hellinger": 0.03655459340272119,
+        "interval_width_score": 0.026041666666666668,
+        "fidelity_score": 0.033454696140455646
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "revised52",
+      "seed": 4540697,
+      "history_loss": 1.5523421169410576,
+      "posterior_kl": 1.5523421169410576,
+      "weeks": 52,
+      "histories": 24,
+      "per_history_kl": [
+        6.948432826796981,
+        3.351244438512914e-05,
+        0.0003218408829883208,
+        0.0028492697317248385,
+        0.2235154435214139,
+        0.13257462847548396,
+        2.445986944344673e-05,
+        0.01122022627856898,
+        6.1616841357798995,
+        0.08843727507704967,
+        9.487711755885957e-06,
+        9.566107271931186,
+        0.001788835390011092,
+        0.004995175165484465,
+        0.0023896363004483217,
+        6.042771299213958e-05,
+        0.00882748318453045,
+        10.822615435197354,
+        0.00031252292633777426,
+        0.0010745480820976779,
+        0.000520815959785793,
+        0.0011130917491890399,
+        0.00012013086559851171,
+        3.277182325550678
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Exact candidate stationary stock conditional on observed initial price",
+      "recovery": {
+        "seed": 4540697,
+        "products": 2,
+        "histories": 24,
+        "truth": [
+          1.5,
+          0.5
+        ],
+        "exact_mse": [
+          3.903218020624798e-32,
+          0.0058879721577354
+        ],
+        "neural_mse": [
+          2.0543252740130517e-32,
+          0.05428962236828349
+        ],
+        "absolute_added_mse": [
+          -1.8488927466117461e-32,
+          0.04840165021054809
+        ],
+        "fractional_added_mse": [
+          null,
+          8.22042783387822
+        ],
+        "signed_neural_minus_exact": [
+          8.326672684688674e-17,
+          -0.09207516946251683
+        ],
+        "rms_displacement": [
+          2.523570555669181e-16,
+          0.19630370747779471
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          0.7916666666666666
+        ],
+        "exact_interval_width": [
+          0.0,
+          0.08333333333333333
+        ],
+        "neural_interval_width": [
+          0.0,
+          0.08333333333333333
+        ],
+        "displacement_score": 0.024537963434724464,
+        "posterior_hellinger": 0.14567990930602598,
+        "interval_width_score": 0.015625,
+        "fidelity_score": 0.06194762424691682
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "revised52",
+      "seed": 4540695,
+      "history_loss": 0.24345165271869543,
+      "posterior_kl": 0.24345165271869543,
+      "weeks": 52,
+      "histories": 24,
+      "per_history_kl": [
+        0.1831348375109089,
+        0.2633597513304431,
+        0.1220319076216968,
+        0.32728940621268854,
+        0.4272960077986706,
+        0.38974333935049343,
+        0.2391994801631544,
+        0.5070063193373153,
+        0.13242465676798093,
+        0.1129104962834636,
+        0.15571002854388788,
+        0.0485394462267382,
+        0.03184544630237131,
+        0.10410019911711349,
+        0.2173749387150316,
+        0.08461902054891737,
+        0.11727550543003565,
+        0.24173391130566196,
+        0.37706058758514815,
+        0.4828216967807889,
+        0.39158033442274665,
+        0.3482672530142651,
+        0.4172602912262387,
+        0.1202548036529299
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Exact candidate stationary stock conditional on observed initial price",
+      "recovery": {
+        "seed": 4540695,
+        "products": 2,
+        "histories": 24,
+        "truth": [
+          0.5,
+          4.0
+        ],
+        "exact_mse": [
+          3.209883240645393e-33,
+          0.5439061939663641
+        ],
+        "neural_mse": [
+          2.6963019221421302e-33,
+          0.29765782492022297
+        ],
+        "absolute_added_mse": [
+          -5.135813185032631e-34,
+          -0.2462483690461411
+        ],
+        "fractional_added_mse": [
+          null,
+          -0.4527405125696536
+        ],
+        "signed_neural_minus_exact": [
+          1.3877787807814457e-17,
+          0.20616118141202122
+        ],
+        "rms_displacement": [
+          7.343435057440258e-17,
+          0.25908290301620385
+        ],
+        "exact_coverage90": [
+          1.0,
+          0.9166666666666666
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          1.2916666666666667
+        ],
+        "neural_interval_width": [
+          0.0,
+          1.1875
+        ],
+        "displacement_score": 0.032385362877025516,
+        "posterior_hellinger": 0.05307915348154135,
+        "interval_width_score": 0.06510416666666667,
+        "fidelity_score": 0.050189561008411175
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "heldout156",
+      "seed": 1740831,
+      "history_loss": 0.0002498012615629544,
+      "posterior_kl": 0.0002498012615629544,
+      "weeks": 156,
+      "histories": 8,
+      "per_history_kl": [
+        1.7253879710607832e-05,
+        4.7393629290784854e-11,
+        6.100080425601666e-12,
+        0.001856134958717932,
+        1.0916713864718437e-14,
+        1.9894956754273775e-13,
+        0.0001238849229157875,
+        1.1362774557318054e-06
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1740831,
+        "products": 2,
+        "histories": 8,
+        "truth": [
+          0.5,
+          0.0
+        ],
+        "exact_mse": [
+          7.703719777548943e-34,
+          1.4680293338782363e-14
+        ],
+        "neural_mse": [
+          0.0,
+          1.0795234123565143e-07
+        ],
+        "absolute_added_mse": [
+          -7.703719777548943e-34,
+          1.0795232655535808e-07
+        ],
+        "fractional_added_mse": [
+          null,
+          null
+        ],
+        "signed_neural_minus_exact": [
+          1.3877787807814457e-17,
+          0.00012360300502625558
+        ],
+        "rms_displacement": [
+          2.7755575615628914e-17,
+          0.00032856070390135396
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          0.0
+        ],
+        "neural_interval_width": [
+          0.0,
+          0.0
+        ],
+        "displacement_score": 4.1070087987678495e-05,
+        "posterior_hellinger": 0.00012349763542844134,
+        "interval_width_score": 0.0,
+        "fidelity_score": 5.4855907805373275e-05
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "heldout156",
+      "seed": 1740832,
+      "history_loss": 0.0067073317050930815,
+      "posterior_kl": 0.0067073317050930815,
+      "weeks": 156,
+      "histories": 8,
+      "per_history_kl": [
+        0.006456443189541462,
+        0.006778737637577212,
+        0.006214279532695217,
+        0.006936721733728238,
+        0.0072111945143919125,
+        0.006688356602435087,
+        0.006732383611267669,
+        0.006640536819107852
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1740832,
+        "products": 2,
+        "histories": 8,
+        "truth": [
+          1.0,
+          4.0
+        ],
+        "exact_mse": [
+          3.0814879110195774e-33,
+          0.7742733089156902
+        ],
+        "neural_mse": [
+          1.5407439555097887e-33,
+          0.8591089360213082
+        ],
+        "absolute_added_mse": [
+          -1.5407439555097887e-33,
+          0.08483562710561798
+        ],
+        "fractional_added_mse": [
+          null,
+          0.10956806353614812
+        ],
+        "signed_neural_minus_exact": [
+          1.3877787807814457e-17,
+          -0.046948932802061694
+        ],
+        "rms_displacement": [
+          6.798699777552591e-17,
+          0.04700467826984371
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          2.0
+        ],
+        "neural_interval_width": [
+          0.0,
+          2.0
+        ],
+        "displacement_score": 0.0058755847837305315,
+        "posterior_hellinger": 0.0018353395673766865,
+        "interval_width_score": 0.0,
+        "fidelity_score": 0.0025703081170357395
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "heldout156",
+      "seed": 1740833,
+      "history_loss": 3.371910752432502,
+      "posterior_kl": 3.371910752432502,
+      "weeks": 156,
+      "histories": 8,
+      "per_history_kl": [
+        0.12524806927861248,
+        5.532003804171932,
+        4.935264052422882,
+        2.4505166352539294,
+        0.7906762130423779,
+        6.761207261857547,
+        6.218435163262555,
+        0.1619348201701773
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1740833,
+        "products": 2,
+        "histories": 8,
+        "truth": [
+          1.0,
+          1.0
+        ],
+        "exact_mse": [
+          2.1570415377137042e-32,
+          1.2128554773175597
+        ],
+        "neural_mse": [
+          1.3866695599588098e-32,
+          0.24567198731032786
+        ],
+        "absolute_added_mse": [
+          -7.703719777548943e-33,
+          -0.9671834900072318
+        ],
+        "fractional_added_mse": [
+          null,
+          -0.7974433129875671
+        ],
+        "signed_neural_minus_exact": [
+          -1.3877787807814457e-17,
+          -1.0777612738109696
+        ],
+        "rms_displacement": [
+          1.1775693440128312e-16,
+          1.3479523654835146
+        ],
+        "exact_coverage90": [
+          1.0,
+          0.875
+        ],
+        "neural_coverage90": [
+          1.0,
+          0.875
+        ],
+        "exact_interval_width": [
+          0.0,
+          1.875
+        ],
+        "neural_interval_width": [
+          0.0,
+          0.625
+        ],
+        "displacement_score": 0.16849404568543944,
+        "posterior_hellinger": 0.43755421789396787,
+        "interval_width_score": 0.171875,
+        "fidelity_score": 0.2593077545264691
+      }
+    },
+    {
+      "products": 2,
+      "cohort": "heldout156",
+      "seed": 1740846,
+      "history_loss": 0.18087976767350622,
+      "posterior_kl": 0.18087976767350622,
+      "weeks": 156,
+      "histories": 8,
+      "per_history_kl": [
+        0.415127454565308,
+        0.417817885652194,
+        0.008356755513006221,
+        0.00811446788736978,
+        0.00915381656194689,
+        0.00968311529283946,
+        0.008861089001821833,
+        0.5699235569135637
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1740846,
+        "products": 2,
+        "histories": 8,
+        "truth": [
+          1.0,
+          1.5
+        ],
+        "exact_mse": [
+          6.162975822039155e-33,
+          1.0930760450710524
+        ],
+        "neural_mse": [
+          1.6948183510607676e-32,
+          0.8198042102249014
+        ],
+        "absolute_added_mse": [
+          1.0785207688568521e-32,
+          -0.27327183484615103
+        ],
+        "fractional_added_mse": [
+          null,
+          -0.2500025831490871
+        ],
+        "signed_neural_minus_exact": [
+          -1.249000902703301e-16,
+          -0.2666556898581671
+        ],
+        "rms_displacement": [
+          1.7109685898544713e-16,
+          0.5302352175278907
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          3.0
+        ],
+        "neural_interval_width": [
+          0.0,
+          2.75
+        ],
+        "displacement_score": 0.0662794021909865,
+        "posterior_hellinger": 0.041402247752935696,
+        "interval_width_score": 0.03125,
+        "fidelity_score": 0.0463105499813074
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "original156",
+      "seed": 1550931,
+      "history_loss": 0.08671741837228486,
+      "posterior_kl": 0.08671741837228486,
+      "weeks": 156,
+      "histories": 4,
+      "per_history_kl": [
+        0.024103508629435437,
+        0.15983761836296093,
+        0.09815495887560269,
+        0.06477358762114034
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1550931,
+        "products": 3,
+        "histories": 4,
+        "truth": [
+          0.5,
+          4.0
+        ],
+        "exact_mse": [
+          0.0,
+          1.5291821249481061
+        ],
+        "neural_mse": [
+          3.851859888774472e-33,
+          1.362666684702348
+        ],
+        "absolute_added_mse": [
+          3.851859888774472e-33,
+          -0.16651544024575804
+        ],
+        "fractional_added_mse": [
+          null,
+          -0.10889183016797875
+        ],
+        "signed_neural_minus_exact": [
+          1.3877787807814457e-17,
+          0.09426857520599552
+        ],
+        "rms_displacement": [
+          6.206335383118183e-17,
+          0.25718417799826737
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          2.5
+        ],
+        "neural_interval_width": [
+          0.0,
+          2.25
+        ],
+        "displacement_score": 0.032148022249783484,
+        "posterior_hellinger": 0.0192115940300273,
+        "interval_width_score": 0.03125,
+        "fidelity_score": 0.02753653875993693
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "original156",
+      "seed": 1550932,
+      "history_loss": 2.475586307172792,
+      "posterior_kl": 2.475586307172792,
+      "weeks": 156,
+      "histories": 4,
+      "per_history_kl": [
+        9.790857763505494,
+        0.016353067054333464,
+        0.006953545345030854,
+        0.08818085278630901
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1550932,
+        "products": 3,
+        "histories": 4,
+        "truth": [
+          0.5,
+          3.0
+        ],
+        "exact_mse": [
+          7.703719777548943e-34,
+          0.5277173213580238
+        ],
+        "neural_mse": [
+          3.0814879110195774e-33,
+          0.5847793142785467
+        ],
+        "absolute_added_mse": [
+          2.311115933264683e-33,
+          0.05706199292052283
+        ],
+        "fractional_added_mse": [
+          null,
+          0.10812984643687631
+        ],
+        "signed_neural_minus_exact": [
+          4.163336342344337e-17,
+          0.49437954059064326
+        ],
+        "rms_displacement": [
+          6.206335383118183e-17,
+          0.8731174694241123
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          0.75
+        ],
+        "exact_interval_width": [
+          0.0,
+          3.5
+        ],
+        "neural_interval_width": [
+          0.0,
+          2.5
+        ],
+        "displacement_score": 0.10913968367801409,
+        "posterior_hellinger": 0.14919960533024848,
+        "interval_width_score": 0.125,
+        "fidelity_score": 0.1277797630027542
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "original156",
+      "seed": 1550933,
+      "history_loss": 0.0022558718316307404,
+      "posterior_kl": 0.0022558718316307404,
+      "weeks": 156,
+      "histories": 4,
+      "per_history_kl": [
+        0.0023390077434757824,
+        8.889094828867534e-06,
+        2.1027065914522013e-06,
+        0.006673487781626859
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1550933,
+        "products": 3,
+        "histories": 4,
+        "truth": [
+          0.5,
+          1.0
+        ],
+        "exact_mse": [
+          3.0814879110195774e-33,
+          1.5864659937130335e-13
+        ],
+        "neural_mse": [
+          6.162975822039155e-33,
+          3.1117183537067954e-06
+        ],
+        "absolute_added_mse": [
+          3.0814879110195774e-33,
+          3.111718195060196e-06
+        ],
+        "fractional_added_mse": [
+          null,
+          null
+        ],
+        "signed_neural_minus_exact": [
+          2.7755575615628914e-17,
+          0.0011237952935179985
+        ],
+        "rms_displacement": [
+          9.614813431917819e-17,
+          0.0017638358686037456
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          0.0
+        ],
+        "neural_interval_width": [
+          0.0,
+          0.0
+        ],
+        "displacement_score": 0.00022047948357550024,
+        "posterior_hellinger": 0.0011043361423828662,
+        "interval_width_score": 0.0,
+        "fidelity_score": 0.00044160520865278876
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "original156",
+      "seed": 1550934,
+      "history_loss": 0.5169331844587545,
+      "posterior_kl": 0.5169331844587545,
+      "weeks": 156,
+      "histories": 4,
+      "per_history_kl": [
+        0.005237640755831146,
+        0.000969047434944555,
+        2.053501051574203,
+        0.008024998070039348
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1550934,
+        "products": 3,
+        "histories": 4,
+        "truth": [
+          0.5,
+          2.0
+        ],
+        "exact_mse": [
+          1.5407439555097887e-33,
+          0.6731805895797716
+        ],
+        "neural_mse": [
+          0.0,
+          0.5213896810354162
+        ],
+        "absolute_added_mse": [
+          -1.5407439555097887e-33,
+          -0.1517909085443554
+        ],
+        "fractional_added_mse": [
+          null,
+          -0.22548319261419858
+        ],
+        "signed_neural_minus_exact": [
+          2.7755575615628914e-17,
+          -0.31960544246384176
+        ],
+        "rms_displacement": [
+          3.925231146709438e-17,
+          0.6083478379662806
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          2.5
+        ],
+        "neural_interval_width": [
+          0.0,
+          2.25
+        ],
+        "displacement_score": 0.07604347974578508,
+        "posterior_hellinger": 0.08390540392235425,
+        "interval_width_score": 0.03125,
+        "fidelity_score": 0.06373296122271312
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "original156",
+      "seed": 1551931,
+      "history_loss": 5.010769257024629,
+      "posterior_kl": 5.010769257024629,
+      "weeks": 156,
+      "histories": 4,
+      "per_history_kl": [
+        0.0029426418288652475,
+        0.005057192558712248,
+        13.116397936102818,
+        6.918679257608121
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1551931,
+        "products": 3,
+        "histories": 4,
+        "truth": [
+          0.5,
+          1.5
+        ],
+        "exact_mse": [
+          0.0,
+          0.8644227525254532
+        ],
+        "neural_mse": [
+          0.0,
+          3.407964726245739
+        ],
+        "absolute_added_mse": [
+          0.0,
+          2.5435419737202856
+        ],
+        "fractional_added_mse": [
+          null,
+          2.9424745777331793
+        ],
+        "signed_neural_minus_exact": [
+          0.0,
+          1.0337943420623887
+        ],
+        "rms_displacement": [
+          0.0,
+          1.5926368005739706
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          0.5
+        ],
+        "exact_interval_width": [
+          0.0,
+          2.75
+        ],
+        "neural_interval_width": [
+          0.0,
+          1.875
+        ],
+        "displacement_score": 0.19907960007174633,
+        "posterior_hellinger": 0.3723795283472209,
+        "interval_width_score": 0.109375,
+        "fidelity_score": 0.22694470947298906
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "original156",
+      "seed": 1551932,
+      "history_loss": 1.1748957138122178e-07,
+      "posterior_kl": 1.1748957138122178e-07,
+      "weeks": 156,
+      "histories": 4,
+      "per_history_kl": [
+        3.379503385337801e-08,
+        9.319519655093636e-11,
+        4.360699444733028e-07,
+        1.1200165536700926e-13
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1551932,
+        "products": 3,
+        "histories": 4,
+        "truth": [
+          1.0,
+          0.0
+        ],
+        "exact_mse": [
+          0.0,
+          1.6730078459379137e-16
+        ],
+        "neural_mse": [
+          0.0,
+          1.3867261166514672e-24
+        ],
+        "absolute_added_mse": [
+          0.0,
+          -1.6730078320706526e-16
+        ],
+        "fractional_added_mse": [
+          null,
+          null
+        ],
+        "signed_neural_minus_exact": [
+          0.0,
+          -7.076588693072901e-09
+        ],
+        "rms_displacement": [
+          0.0,
+          1.2933430008033201e-08
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          0.0
+        ],
+        "neural_interval_width": [
+          0.0,
+          0.0
+        ],
+        "displacement_score": 1.6166787510041502e-09,
+        "posterior_hellinger": 6.936247130302509e-09,
+        "interval_width_score": 0.0,
+        "fidelity_score": 2.8509752937688867e-09
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "original156",
+      "seed": 1551933,
+      "history_loss": 1.9346617088536744e-07,
+      "posterior_kl": 1.9346617088536744e-07,
+      "weeks": 156,
+      "histories": 4,
+      "per_history_kl": [
+        1.335801263220278e-12,
+        7.958067693613956e-13,
+        7.738625519334372e-07,
+        -5.193150133816707e-26
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1551933,
+        "products": 3,
+        "histories": 4,
+        "truth": [
+          0.5,
+          0.5
+        ],
+        "exact_mse": [
+          0.0,
+          0.0
+        ],
+        "neural_mse": [
+          0.0,
+          3.742892439475595e-14
+        ],
+        "absolute_added_mse": [
+          0.0,
+          3.742892439475595e-14
+        ],
+        "fractional_added_mse": [
+          null,
+          null
+        ],
+        "signed_neural_minus_exact": [
+          0.0,
+          9.673304796065096e-08
+        ],
+        "rms_displacement": [
+          0.0,
+          1.934655638473058e-07
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          0.0
+        ],
+        "neural_interval_width": [
+          0.0,
+          0.0
+        ],
+        "displacement_score": 2.4183195480913224e-08,
+        "posterior_hellinger": 9.67318162603159e-08,
+        "interval_width_score": 0.0,
+        "fidelity_score": 4.030500391374304e-08
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "original156",
+      "seed": 1551934,
+      "history_loss": 0.01850027391800832,
+      "posterior_kl": 0.01850027391800832,
+      "weeks": 156,
+      "histories": 4,
+      "per_history_kl": [
+        0.00786704374259196,
+        0.03651082431655252,
+        0.008127360571546675,
+        0.021495867041342133
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1551934,
+        "products": 3,
+        "histories": 4,
+        "truth": [
+          2.0,
+          1.0
+        ],
+        "exact_mse": [
+          4.930380657631324e-32,
+          1.8276888639131847
+        ],
+        "neural_mse": [
+          0.0,
+          1.9714152183834317
+        ],
+        "absolute_added_mse": [
+          -4.930380657631324e-32,
+          0.14372635447024695
+        ],
+        "fractional_added_mse": [
+          null,
+          0.07863830507919206
+        ],
+        "signed_neural_minus_exact": [
+          -1.1102230246251565e-16,
+          0.0536175608326773
+        ],
+        "rms_displacement": [
+          2.220446049250313e-16,
+          0.09346823817489135
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          2.375
+        ],
+        "neural_interval_width": [
+          0.0,
+          2.5
+        ],
+        "displacement_score": 0.011683529771861493,
+        "posterior_hellinger": 0.005142480303102202,
+        "interval_width_score": 0.015625,
+        "fidelity_score": 0.01081700335832123
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "revised52",
+      "seed": 3540655,
+      "history_loss": 0.00022739081572333946,
+      "posterior_kl": 0.00022739081572333946,
+      "weeks": 52,
+      "histories": 24,
+      "per_history_kl": [
+        0.0002464617462432934,
+        0.0001817088118005823,
+        0.00020897251100711984,
+        0.00022831739787865235,
+        0.00024355433277781593,
+        0.00023758227317989544,
+        0.00025364160092829343,
+        0.0002261996497312658,
+        0.0002222666412530494,
+        0.0002519137876731037,
+        0.00022384130568578963,
+        0.0002630527426657856,
+        0.0002496467519676347,
+        0.00025256760537347204,
+        0.00019459590081625394,
+        0.00019688058918858266,
+        0.00021799580899489138,
+        0.000281606211282663,
+        0.0002091644837123965,
+        0.0002831023192334768,
+        0.00010594788087287064,
+        0.00023783748803502458,
+        0.00023611115716870058,
+        0.00020441057988953367
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Exact candidate stationary stock conditional on observed initial price",
+      "recovery": {
+        "seed": 3540655,
+        "products": 3,
+        "histories": 24,
+        "truth": [
+          2.0,
+          2.5
+        ],
+        "exact_mse": [
+          3.697785493223493e-32,
+          0.08695846488100949
+        ],
+        "neural_mse": [
+          3.2869204384208823e-32,
+          0.0911432944848294
+        ],
+        "absolute_added_mse": [
+          -4.108650548026105e-33,
+          0.004184829603819912
+        ],
+        "fractional_added_mse": [
+          null,
+          0.0481244650482994
+        ],
+        "signed_neural_minus_exact": [
+          -3.700743415417188e-17,
+          -0.007012065828444362
+        ],
+        "rms_displacement": [
+          3.074068356504136e-16,
+          0.0070526294359107055
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          3.5
+        ],
+        "neural_interval_width": [
+          0.0,
+          3.5
+        ],
+        "displacement_score": 0.0008815786794889406,
+        "posterior_hellinger": 5.821964993225733e-05,
+        "interval_width_score": 0.0,
+        "fidelity_score": 0.000313266109807066
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "revised52",
+      "seed": 3540696,
+      "history_loss": 0.019335130888841843,
+      "posterior_kl": 0.019335130888841843,
+      "weeks": 52,
+      "histories": 24,
+      "per_history_kl": [
+        0.2344466797885984,
+        0.005731927185026712,
+        0.003696321053340829,
+        0.0028668776502925137,
+        0.0010126262785362132,
+        0.0033208344548128765,
+        0.0019358401765453568,
+        0.002404703165933237,
+        0.004352611033296627,
+        0.004043597068335423,
+        0.0015368282156998283,
+        0.0048492053465812885,
+        0.0028351843491839822,
+        0.003314460670693572,
+        0.06679225363207392,
+        0.004555364566785216,
+        0.00343854985536738,
+        0.0053812112313978405,
+        0.0046276945019222485,
+        0.08174529365614974,
+        0.004545014130052098,
+        0.005045606929444706,
+        0.010196833532159683,
+        0.0013676228599745696
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Exact candidate stationary stock conditional on observed initial price",
+      "recovery": {
+        "seed": 3540696,
+        "products": 3,
+        "histories": 24,
+        "truth": [
+          1.0,
+          1.0
+        ],
+        "exact_mse": [
+          2.5679065925163146e-33,
+          1.9914780167661486
+        ],
+        "neural_mse": [
+          8.217301096052206e-33,
+          2.0137875313492506
+        ],
+        "absolute_added_mse": [
+          5.649394503535891e-33,
+          0.02230951458310204
+        ],
+        "fractional_added_mse": [
+          null,
+          0.011202491011841162
+        ],
+        "signed_neural_minus_exact": [
+          1.3877787807814457e-17,
+          -0.0012897843557695965
+        ],
+        "rms_displacement": [
+          8.777083671441753e-17,
+          0.03725204795542168
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          2.6875
+        ],
+        "neural_interval_width": [
+          0.0,
+          2.7083333333333335
+        ],
+        "displacement_score": 0.00465650599442774,
+        "posterior_hellinger": 0.0049927196265743545,
+        "interval_width_score": 0.0026041666666666665,
+        "fidelity_score": 0.0040844640958895865
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "revised52",
+      "seed": 3540672,
+      "history_loss": 0.7067979251382496,
+      "posterior_kl": 0.7067979251382496,
+      "weeks": 52,
+      "histories": 24,
+      "per_history_kl": [
+        1.3277995799202373,
+        0.6969005573187306,
+        0.17645595632903358,
+        0.1673802204819796,
+        1.2955670744695424,
+        0.16775620436516642,
+        0.24259696606073863,
+        0.10429690034255214,
+        0.2379474983330682,
+        1.554001948288487,
+        0.16255219426015494,
+        0.13724925950345296,
+        0.14944418610790053,
+        1.6852862962999136,
+        0.1802715973153491,
+        1.7124711576041611,
+        1.7125264878457251,
+        0.18505289203151395,
+        0.14646385850899435,
+        1.2651264493439114,
+        0.18509649863352434,
+        0.17833218983284196,
+        0.24257376209728118,
+        3.0500004680237294
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Exact candidate stationary stock conditional on observed initial price",
+      "recovery": {
+        "seed": 3540672,
+        "products": 3,
+        "histories": 24,
+        "truth": [
+          1.0,
+          1.0
+        ],
+        "exact_mse": [
+          1.6434602192104412e-32,
+          1.496034137461101
+        ],
+        "neural_mse": [
+          8.217301096052206e-33,
+          2.6775818955003365
+        ],
+        "absolute_added_mse": [
+          -8.217301096052206e-33,
+          1.1815477580392355
+        ],
+        "fractional_added_mse": [
+          null,
+          0.7897866288294891
+        ],
+        "signed_neural_minus_exact": [
+          -1.850371707708594e-17,
+          0.5899437445064787
+        ],
+        "rms_displacement": [
+          1.7554167342883506e-16,
+          0.6690509527075936
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          0.3333333333333333
+        ],
+        "exact_interval_width": [
+          0.0,
+          2.0625
+        ],
+        "neural_interval_width": [
+          0.0,
+          2.3958333333333335
+        ],
+        "displacement_score": 0.08363136908844938,
+        "posterior_hellinger": 0.1803195829515665,
+        "interval_width_score": 0.11979166666666667,
+        "fidelity_score": 0.12791420623556085
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "revised52",
+      "seed": 3540656,
+      "history_loss": 0.5034896571023999,
+      "posterior_kl": 0.5034896571023999,
+      "weeks": 52,
+      "histories": 24,
+      "per_history_kl": [
+        0.18112018731296528,
+        0.10226170099918941,
+        1.676851523888226,
+        0.04094945824499573,
+        0.753166801345946,
+        0.19115492941282822,
+        0.4598142868906874,
+        1.8384684227094468,
+        0.11035627607133694,
+        0.24148339257771867,
+        0.1572870396275378,
+        0.5039924289571391,
+        0.21763799983874607,
+        0.38428293421338455,
+        0.14559588690390587,
+        0.19558317013407275,
+        0.018009844734434035,
+        0.8262350375760522,
+        2.086165152843379,
+        0.4820696043830788,
+        0.15083186949503177,
+        0.05739059249331394,
+        0.5859599740035838,
+        0.6770832558005991
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Exact candidate stationary stock conditional on observed initial price",
+      "recovery": {
+        "seed": 3540656,
+        "products": 3,
+        "histories": 24,
+        "truth": [
+          1.0,
+          1.0
+        ],
+        "exact_mse": [
+          1.8488927466117464e-32,
+          0.005350185854509338
+        ],
+        "neural_mse": [
+          2.0543252740130517e-32,
+          0.04435332085253951
+        ],
+        "absolute_added_mse": [
+          2.0543252740130525e-33,
+          0.039003134998030174
+        ],
+        "fractional_added_mse": [
+          null,
+          7.290052356808664
+        ],
+        "signed_neural_minus_exact": [
+          9.25185853854297e-18,
+          -0.10070099513595489
+        ],
+        "rms_displacement": [
+          2.1259152388627147e-16,
+          0.20248430056518107
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          0.020833333333333332
+        ],
+        "neural_interval_width": [
+          0.0,
+          0.5
+        ],
+        "displacement_score": 0.025310537570647742,
+        "posterior_hellinger": 0.17390910215329256,
+        "interval_width_score": 0.059895833333333336,
+        "fidelity_score": 0.08637182435242453
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "revised52",
+      "seed": 3540692,
+      "history_loss": 2.7090551467568323e-05,
+      "posterior_kl": 2.7090551467568323e-05,
+      "weeks": 52,
+      "histories": 24,
+      "per_history_kl": [
+        0.0003640453356522332,
+        8.437041175939934e-10,
+        9.569697575240776e-13,
+        5.904413989787226e-07,
+        4.5697073323155605e-08,
+        4.1238310482029844e-14,
+        2.7388968710641096e-09,
+        5.3416518820752903e-11,
+        1.3165774925680794e-10,
+        5.408043821561916e-08,
+        1.6189982497410484e-06,
+        3.3171401031336446e-11,
+        1.1614448265450742e-08,
+        2.08173410942711e-12,
+        0.00022127323477809122,
+        -8.943804726315296e-16,
+        2.7925462178035958e-15,
+        4.532766783408671e-05,
+        1.590609561511246e-05,
+        5.331063035239807e-13,
+        1.0356510973804684e-06,
+        3.398660063785781e-08,
+        2.188597893934924e-07,
+        7.767784576041211e-09
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Exact candidate stationary stock conditional on observed initial price",
+      "recovery": {
+        "seed": 3540692,
+        "products": 3,
+        "histories": 24,
+        "truth": [
+          2.0,
+          0.0
+        ],
+        "exact_mse": [
+          1.232595164407831e-32,
+          1.188708979246844e-10
+        ],
+        "neural_mse": [
+          2.0543252740130517e-32,
+          4.720046959807441e-09
+        ],
+        "absolute_added_mse": [
+          8.217301096052207e-33,
+          4.601176061882756e-09
+        ],
+        "fractional_added_mse": [
+          null,
+          38.7073383158763
+        ],
+        "signed_neural_minus_exact": [
+          1.850371707708594e-17,
+          1.9234438091140468e-05
+        ],
+        "rms_displacement": [
+          2.026980648162706e-16,
+          5.999633808400141e-05
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          0.0
+        ],
+        "neural_interval_width": [
+          0.0,
+          0.0
+        ],
+        "displacement_score": 7.499542260567742e-06,
+        "posterior_hellinger": 9.368690352154144e-06,
+        "interval_width_score": 0.0,
+        "fidelity_score": 5.622744204240629e-06
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "revised52",
+      "seed": 3540668,
+      "history_loss": 0.17356943120241203,
+      "posterior_kl": 0.17356943120241203,
+      "weeks": 52,
+      "histories": 24,
+      "per_history_kl": [
+        0.7921375011213235,
+        0.0014469312941837445,
+        0.006668971731909112,
+        0.005955030302699662,
+        0.01624656321724208,
+        0.005225134277670617,
+        0.4874235305353787,
+        0.0029846057269151665,
+        0.6459717067654551,
+        0.004514834389267311,
+        0.0010867224568826593,
+        0.7293442889088493,
+        0.004039827761988558,
+        5.9065040986173485e-06,
+        0.00012285948443976558,
+        0.0008246949044075913,
+        0.005315297491954458,
+        0.0017028889852171145,
+        0.002153640365212665,
+        0.00582129324806838,
+        1.680127667641918e-05,
+        0.7926446780167063,
+        0.6501766848543274,
+        0.0038359552370149947
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Exact candidate stationary stock conditional on observed initial price",
+      "recovery": {
+        "seed": 3540668,
+        "products": 3,
+        "histories": 24,
+        "truth": [
+          0.5,
+          0.5
+        ],
+        "exact_mse": [
+          1.0271626370065257e-33,
+          1.5691225028545057
+        ],
+        "neural_mse": [
+          3.4666738998970245e-33,
+          1.7789485850990294
+        ],
+        "absolute_added_mse": [
+          2.439511262890499e-33,
+          0.2098260822445237
+        ],
+        "fractional_added_mse": [
+          null,
+          0.13372192538365468
+        ],
+        "signed_neural_minus_exact": [
+          -6.938893903907228e-18,
+          0.17014177751588175
+        ],
+        "rms_displacement": [
+          6.308926389172953e-17,
+          0.27658833302701247
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          1.6041666666666667
+        ],
+        "neural_interval_width": [
+          0.0,
+          2.125
+        ],
+        "displacement_score": 0.03457354162837659,
+        "posterior_hellinger": 0.06137614480027087,
+        "interval_width_score": 0.06510416666666667,
+        "fidelity_score": 0.05368461769843804
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "revised52",
+      "seed": 3540674,
+      "history_loss": 6.006567421036935e-09,
+      "posterior_kl": 6.006567421036935e-09,
+      "weeks": 52,
+      "histories": 24,
+      "per_history_kl": [
+        -4.6197740240528473e-94,
+        -6.032968327188948e-62,
+        -6.8886902366502035e-96,
+        -3.9148502879764553e-66,
+        1.0045615971181503e-07,
+        -2.756561380576962e-64,
+        -9.621861289035116e-65,
+        -1.0505997351427831e-64,
+        -7.683210844752984e-96,
+        -2.7378922060810717e-69,
+        -4.018272994818222e-94,
+        -1.9370762282637807e-62,
+        7.745642678746301e-12,
+        -5.522121621729833e-62,
+        -9.566132335530641e-63,
+        -1.216996794201148e-64,
+        -6.380990910299883e-94,
+        -1.47444588953982e-69,
+        -7.0198195918943464e-96,
+        -2.2128478079485394e-62,
+        4.369371275039268e-08,
+        -4.059600114825987e-66,
+        -1.2471998502726819e-64,
+        -9.519435698851702e-63
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Exact candidate stationary stock conditional on observed initial price",
+      "recovery": {
+        "seed": 3540674,
+        "products": 3,
+        "histories": 24,
+        "truth": [
+          1.5,
+          0.0
+        ],
+        "exact_mse": [
+          2.0543252740130515e-33,
+          3.0042505901377363e-19
+        ],
+        "neural_mse": [
+          2.0543252740130515e-33,
+          1.2586609739193732e-30
+        ],
+        "absolute_added_mse": [
+          0.0,
+          -3.00425059012515e-19
+        ],
+        "fractional_added_mse": [
+          null,
+          null
+        ],
+        "signed_neural_minus_exact": [
+          -1.850371707708594e-17,
+          -1.582071776231215e-10
+        ],
+        "rms_displacement": [
+          6.409875621278546e-17,
+          5.481096662161931e-10
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          0.0
+        ],
+        "neural_interval_width": [
+          0.0,
+          0.0
+        ],
+        "displacement_score": 6.851372964327621e-11,
+        "posterior_hellinger": 1.5794081847553747e-10,
+        "interval_width_score": 0.0,
+        "fidelity_score": 7.548484937293789e-11
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "revised52",
+      "seed": 3540661,
+      "history_loss": 0.5991139241126371,
+      "posterior_kl": 0.5991139241126371,
+      "weeks": 52,
+      "histories": 24,
+      "per_history_kl": [
+        0.14227262999897258,
+        0.12182860052290694,
+        0.11011653169681988,
+        0.17645001399055266,
+        0.3554162939605824,
+        0.8752819017493515,
+        0.9222613485736127,
+        0.1361075868290164,
+        1.0795305326726803,
+        0.963239912593332,
+        1.2256042881351485,
+        0.1425128342416121,
+        0.09478417284631452,
+        0.7941694728550537,
+        0.10822279629376502,
+        1.1376323680169849,
+        0.9469305022703006,
+        1.5187449558376747,
+        0.14526222851982262,
+        1.632497465300585,
+        0.845719039878563,
+        0.5209915519309372,
+        0.2235724747551814,
+        0.15958467523352024
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Exact candidate stationary stock conditional on observed initial price",
+      "recovery": {
+        "seed": 3540661,
+        "products": 3,
+        "histories": 24,
+        "truth": [
+          0.5,
+          1.5
+        ],
+        "exact_mse": [
+          2.5679065925163146e-33,
+          0.7813873879932564
+        ],
+        "neural_mse": [
+          1.7975346147614202e-33,
+          0.7174823188813325
+        ],
+        "absolute_added_mse": [
+          -7.703719777548943e-34,
+          -0.06390506911192384
+        ],
+        "fractional_added_mse": [
+          null,
+          -0.08178410618584922
+        ],
+        "signed_neural_minus_exact": [
+          1.850371707708594e-17,
+          0.04267143174892871
+        ],
+        "rms_displacement": [
+          5.551115123125783e-17,
+          0.7065768501171945
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          1.5416666666666667
+        ],
+        "neural_interval_width": [
+          0.0,
+          2.4166666666666665
+        ],
+        "displacement_score": 0.08832210626464937,
+        "posterior_hellinger": 0.18304328995867358,
+        "interval_width_score": 0.109375,
+        "fidelity_score": 0.12691346540777432
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "heldout156",
+      "seed": 1740931,
+      "history_loss": 3.889159321813352,
+      "posterior_kl": 3.889159321813352,
+      "weeks": 156,
+      "histories": 8,
+      "per_history_kl": [
+        4.2891723567299485,
+        3.737077808931184,
+        3.5271258270609174,
+        4.589418052782813,
+        3.738360488437204,
+        3.155382418072655,
+        3.783797889155374,
+        4.29293973333672
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1740931,
+        "products": 3,
+        "histories": 8,
+        "truth": [
+          1.5,
+          3.0
+        ],
+        "exact_mse": [
+          1.232595164407831e-32,
+          0.06263535346837365
+        ],
+        "neural_mse": [
+          1.232595164407831e-32,
+          0.7278939991764336
+        ],
+        "absolute_added_mse": [
+          0.0,
+          0.6652586457080599
+        ],
+        "fractional_added_mse": [
+          null,
+          10.621136608480509
+        ],
+        "signed_neural_minus_exact": [
+          0.0,
+          1.1029328433234322
+        ],
+        "rms_displacement": [
+          2.220446049250313e-16,
+          1.1030936052309541
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          0.25
+        ],
+        "exact_interval_width": [
+          0.0,
+          2.5
+        ],
+        "neural_interval_width": [
+          0.0,
+          0.625
+        ],
+        "displacement_score": 0.13788670065386935,
+        "posterior_hellinger": 0.3509227182726949,
+        "interval_width_score": 0.234375,
+        "fidelity_score": 0.2410614729755214
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "heldout156",
+      "seed": 1740932,
+      "history_loss": 1.8077663099214728e-33,
+      "posterior_kl": 1.8077663099214728e-33,
+      "weeks": 156,
+      "histories": 8,
+      "per_history_kl": [
+        1.3853959279107402e-32,
+        7.244009382098842e-39,
+        3.3323632326805376e-36,
+        8.450313643769578e-40,
+        1.2607027483392297e-51,
+        1.9097575170963058e-42,
+        6.048307460811971e-34,
+        2.2828366460447365e-53
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1740932,
+        "products": 3,
+        "histories": 8,
+        "truth": [
+          1.0,
+          0.0
+        ],
+        "exact_mse": [
+          0.0,
+          6.95451417162802e-69
+        ],
+        "neural_mse": [
+          0.0,
+          2.0811341610918851e-94
+        ],
+        "absolute_added_mse": [
+          0.0,
+          -6.95451417162802e-69
+        ],
+        "fractional_added_mse": [
+          null,
+          null
+        ],
+        "signed_neural_minus_exact": [
+          0.0,
+          -3.0490714057194244e-35
+        ],
+        "rms_displacement": [
+          0.0,
+          8.339372981001399e-35
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          1.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          0.0
+        ],
+        "neural_interval_width": [
+          0.0,
+          0.0
+        ],
+        "displacement_score": 1.0424216226251749e-35,
+        "posterior_hellinger": 3.049068952057399e-35,
+        "interval_width_score": 0.0,
+        "fidelity_score": 1.363830191560858e-35
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "heldout156",
+      "seed": 1740933,
+      "history_loss": 0.8131837177903813,
+      "posterior_kl": 0.8131837177903813,
+      "weeks": 156,
+      "histories": 8,
+      "per_history_kl": [
+        5.803241596544646,
+        0.11758428764642094,
+        0.04709723071936562,
+        0.03703329386472929,
+        0.37798819374055576,
+        0.04118344989516856,
+        0.04542952550116838,
+        0.03591216441099667
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1740933,
+        "products": 3,
+        "histories": 8,
+        "truth": [
+          1.0,
+          3.0
+        ],
+        "exact_mse": [
+          1.232595164407831e-32,
+          0.03243034777910217
+        ],
+        "neural_mse": [
+          9.244463733058732e-33,
+          0.5750397030927912
+        ],
+        "absolute_added_mse": [
+          -3.0814879110195774e-33,
+          0.542609355313689
+        ],
+        "fractional_added_mse": [
+          null,
+          16.731530571600643
+        ],
+        "signed_neural_minus_exact": [
+          0.0,
+          -0.31842094606857635
+        ],
+        "rms_displacement": [
+          1.4686870114880517e-16,
+          0.6532616867648761
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          0.875
+        ],
+        "exact_interval_width": [
+          0.0,
+          2.5
+        ],
+        "neural_interval_width": [
+          0.0,
+          2.375
+        ],
+        "displacement_score": 0.08165771084560966,
+        "posterior_hellinger": 0.11923598464170448,
+        "interval_width_score": 0.046875,
+        "fidelity_score": 0.08258956516243805
+      }
+    },
+    {
+      "products": 3,
+      "cohort": "heldout156",
+      "seed": 1740946,
+      "history_loss": 96.27469182814527,
+      "posterior_kl": 96.27469182814527,
+      "weeks": 156,
+      "histories": 8,
+      "per_history_kl": [
+        136.34629613003474,
+        64.88426810172115,
+        119.45892556963652,
+        103.01678517696124,
+        75.32513991369616,
+        93.11709285193632,
+        111.70330310404742,
+        66.34572377712853
+      ],
+      "objective": "KL(exact joint posterior || neural joint posterior), terminal only",
+      "initial_stock_prior": "Uniform over candidate stock grid, identical to selection inference",
+      "recovery": {
+        "seed": 1740946,
+        "products": 3,
+        "histories": 8,
+        "truth": [
+          0.5,
+          4.0
+        ],
+        "exact_mse": [
+          0.0,
+          2.92005780120714
+        ],
+        "neural_mse": [
+          0.0,
+          15.99999395815222
+        ],
+        "absolute_added_mse": [
+          0.0,
+          13.079936156945081
+        ],
+        "fractional_added_mse": [
+          null,
+          4.479341522465031
+        ],
+        "signed_neural_minus_exact": [
+          0.0,
+          -2.3026646350216566
+        ],
+        "rms_displacement": [
+          0.0,
+          2.311141873060797
+        ],
+        "exact_coverage90": [
+          1.0,
+          1.0
+        ],
+        "neural_coverage90": [
+          1.0,
+          0.0
+        ],
+        "exact_interval_width": [
+          0.0,
+          3.375
+        ],
+        "neural_interval_width": [
+          0.0,
+          0.0
+        ],
+        "displacement_score": 0.28889273413259964,
+        "posterior_hellinger": 0.9987019052521477,
+        "interval_width_score": 0.421875,
+        "fidelity_score": 0.5698232131282491
+      }
+    }
+  ],
+  "seconds": 837.4302475000004,
+  "scope": "Fixed original156 previously seen before200; revised52 seen by previous run; exposure in new run logged separately. No final worlds.",
+  "loss_definition": "Terminal joint posterior KL, uniform parameter prior;156 uniform stock prior;52 candidate stationary stock prior.",
+  "full_pool_sizes": {
+    "2": 128,
+    "3": 128
+  },
+  "exposures": {
+    "2": {
+      "4540724": 1,
+      "4540666": 1,
+      "4540742": 1,
+      "4540697": 1,
+      "4540711": 2,
+      "4540658": 1,
+      "4540749": 1,
+      "4540681": 1,
+      "4540722": 2,
+      "4540740": 1,
+      "4540727": 1,
+      "4540729": 2,
+      "4540739": 1,
+      "4540664": 2,
+      "4540659": 2,
+      "4540691": 1,
+      "4540632": 2,
+      "4540672": 1,
+      "4540694": 1,
+      "4540753": 1,
+      "4540656": 1,
+      "4540678": 2,
+      "4540757": 1,
+      "4540690": 1,
+      "4540655": 1,
+      "4540635": 1,
+      "4540735": 1,
+      "4540654": 1,
+      "4540686": 1,
+      "4540683": 2,
+      "4540695": 3,
+      "4540745": 1,
+      "4540668": 1,
+      "4540702": 1,
+      "4540744": 1,
+      "4540696": 1,
+      "4540631": 1,
+      "4540689": 1,
+      "4540693": 1,
+      "4540639": 1,
+      "4540717": 1,
+      "4540709": 1,
+      "4540725": 1,
+      "4540699": 1,
+      "4540648": 1,
+      "4540698": 1,
+      "4540644": 1,
+      "4540731": 1,
+      "4540713": 1,
+      "4540682": 1,
+      "4540675": 1,
+      "4540737": 1,
+      "4540751": 1,
+      "4540716": 1
+    },
+    "3": {
+      "3540669": 1,
+      "3540724": 2,
+      "3540662": 2,
+      "3540705": 4,
+      "3540672": 1,
+      "3540695": 2,
+      "3540692": 1,
+      "3540740": 1,
+      "3540688": 2,
+      "3540635": 5,
+      "3540664": 2,
+      "3540649": 4,
+      "3540707": 1,
+      "3540651": 3,
+      "3540687": 1,
+      "3540718": 3,
+      "3540739": 1,
+      "3540704": 2,
+      "3540680": 1,
+      "3540712": 1,
+      "3540756": 1,
+      "3540661": 2,
+      "3540645": 2,
+      "3540708": 2,
+      "3540668": 2,
+      "3540709": 1,
+      "3540655": 3,
+      "3540691": 2,
+      "3540699": 3,
+      "3540681": 1,
+      "3540727": 3,
+      "3540646": 3,
+      "3540678": 2,
+      "3540700": 1,
+      "3540758": 1,
+      "3540729": 3,
+      "3540656": 1,
+      "3540753": 1,
+      "3540742": 1,
+      "3540703": 1,
+      "3540750": 1,
+      "3540674": 1,
+      "3540636": 1,
+      "3540745": 1,
+      "3540676": 1,
+      "3540640": 1,
+      "3540644": 2,
+      "3540638": 3,
+      "3540647": 1,
+      "3540648": 2,
+      "3540684": 1,
+      "3540658": 2,
+      "3540685": 1,
+      "3540697": 1,
+      "3540698": 1,
+      "3540631": 1,
+      "3540726": 2,
+      "3540643": 1,
+      "3540711": 1,
+      "3540747": 1,
+      "3540746": 1,
+      "3540713": 2,
+      "3540723": 2,
+      "3540663": 1,
+      "3540633": 1,
+      "3540686": 1,
+      "3540741": 1,
+      "3540650": 2,
+      "3540641": 1,
+      "3540654": 1,
+      "3540653": 1,
+      "3540632": 1,
+      "3540694": 1,
+      "3540717": 1,
+      "3540665": 2,
+      "3540721": 1
+    }
+  }
+}
