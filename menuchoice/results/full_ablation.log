@@ -1,0 +1,81 @@
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU, compute capability 8.9, 6.0 GB (5.0 GB free), CUDA 12.4, torch 2.6.0+cu124
+A1 purchases 957,308 (Year1 453,458); options 1..200 + tail to 2991
+C:\Users\jtani\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\b6db0537-7dda-451a-86c1-7a32fed5f28a\342a6b5b-cfe2-47e8-bb1e-a0adea6c56f0\scratch-2026-12-07-fc077b\menuchoice\scripts\menuchoice_full.py:86: RuntimeWarning: invalid value encountered in divide
+  cost_bar = torch.tensor(num / den[:, None], dtype=cn.T32, device=cn.DEVICE)
+C:\Users\jtani\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\b6db0537-7dda-451a-86c1-7a32fed5f28a\342a6b5b-cfe2-47e8-bb1e-a0adea6c56f0\scratch-2026-12-07-fc077b\menuchoice\scripts\menuchoice_full.py:86: RuntimeWarning: invalid value encountered in divide
+  cost_bar = torch.tensor(num / den[:, None], dtype=cn.T32, device=cn.DEVICE)
+[  490s] menu types, held-out negative log-likelihood per line (lower is better):
+  menu_type  heldout_nll_per_line
+   all_unit             -4.702372
+incremental             -4.512330
+[  490s] learned active price steps (median product):
+                             group menu_type  from_unit  at_units  median_step_pct  share_products_step_ge_1pct  merged_breaks  active
+  Apparel & Jewellery | registered  all_unit         21      24.0            -1.01                         0.51              1    True
+  Apparel & Jewellery | registered  all_unit         40      40.0            -1.80                         0.77              1    True
+       Bags & Luggage | registered  all_unit         80     100.0            -3.04                         0.83              3    True
+      Children & Toys | registered  all_unit         30      30.0            -1.47                         0.77              2    True
+      Children & Toys | registered  all_unit        129     144.0            -1.40                         0.64              1    True
+Home Decor & Lighting | registered  all_unit         42      48.0            -2.18                         0.62              1    True
+Home Decor & Lighting | registered  all_unit         84      96.0            -1.01                         0.68              1    True
+     Kitchen & Dining | registered  all_unit         29      32.0            -1.73                         0.54              1    True
+     Kitchen & Dining | registered  all_unit         45      48.0            -1.88                         0.61              1    True
+     Kitchen & Dining | registered  all_unit         67      72.0            -2.12                         0.68              1    True
+       Other Giftware | registered  all_unit         30      30.0            -2.72                         0.57              1    True
+       Other Giftware | registered  all_unit         89      96.0            -1.68                         0.74              1    True
+ Seasonal & Christmas | registered  all_unit         65      72.0            -1.53                         0.58              1    True
+ Seasonal & Christmas | registered  all_unit         85      96.0            -2.21                         0.71              1    True
+ Seasonal & Christmas | registered  all_unit        146     288.0            -1.11                         0.75              1    True
+   Stationery & Craft | registered  all_unit        175     200.0            -1.04                         0.76              1    True
+[  491s] Year2 purchases scored by every model: 408,590 of 503,850
+[  492s] {'model': 'baseline: empirical quantity frequencies by group', 'll_per_purchase': -2.27454765467411, 'year2_purchases': 408590}
+[  493s] exact estimation, step menu
+  profile a=0       ll=-869540.86 iters=35 ok=True 10s
+  profile a=0.02    ll=-869100.47 iters=13 ok=True 4s
+  profile a=0.03    ll=-868981.54 iters=19 ok=True 5s
+  profile a=0.04    ll=-868942.50 iters=50 ok=True 14s
+  profile a=0.06    ll=-869226.61 iters=115 ok=True 32s
+  profile a=0.0382341 ll=-868948.89 iters=214 ok=True 58s
+  profile a=0.0413275 ll=-868946.52 iters=18 ok=True 5s
+  profile a=0.0399587 ll=-868946.93 iters=7 ok=True 2s
+[  687s] exact fit: alpha 0.0400; profile ll - max: 0: -598.4, 0.02: -158.0, 0.03: -39.0, 0.0382341: -6.4, 0.0399587: -4.4, 0.04: 0.0, 0.0413275: -4.0, 0.06: -284.1
+[  691s] {'model': 'pilot structure: fixed tiers, one alpha', 'll_per_purchase': -2.1916356086730957, 'mean_alpha': 0.039999984204769135, 'alpha_p10': 0.03999999910593033, 'alpha_p90': 0.03999999910593033, 'year2_purchases': 408590}
+[  692s] exact estimation, learned menu
+  profile a=0       ll=-868920.22 iters=51 ok=True 14s
+  profile a=0.02    ll=-868332.40 iters=18 ok=True 5s
+  profile a=0.03    ll=-868166.49 iters=29 ok=True 8s
+  profile a=0.04    ll=-868072.13 iters=42 ok=True 12s
+  profile a=0.06    ll=-868275.33 iters=112 ok=True 32s
+  profile a=0.0422228 ll=-868072.26 iters=179 ok=True 56s
+  profile a=0.0410728 ll=-868074.59 iters=52 ok=True 18s
+  profile a=0.0394522 ll=-868081.37 iters=39 ok=True 12s
+[  900s] exact fit: alpha 0.0400; profile ll - max: 0: -848.1, 0.02: -260.3, 0.03: -94.4, 0.0394522: -9.2, 0.04: 0.0, 0.0410728: -2.5, 0.0422228: -0.1, 0.06: -203.2
+[  906s] {'model': '+ menu network (learned breaks)', 'll_per_purchase': -2.1893274784088135, 'mean_alpha': 0.039999984204769135, 'alpha_p10': 0.03999999910593033, 'alpha_p90': 0.03999999910593033, 'year2_purchases': 408590}
+[  911s] training: + buyer-type encoder
+    epoch 0: validation ll -2.1304 (starting point)
+    epoch 1/8: train nll 1.9934 | validation ll -1.9507
+    epoch 2/8: train nll 1.9488 | validation ll -1.9399
+    epoch 3/8: train nll 1.9406 | validation ll -1.9404
+    epoch 4/8: train nll 1.9366 | validation ll -1.9405
+    epoch 5/8: train nll 1.9336 | validation ll -1.9417
+    epoch 6/8: train nll 1.9314 | validation ll -1.9404
+    epoch 7/8: train nll 1.9303 | validation ll -1.9405
+    epoch 8/8: train nll 1.9298 | validation ll -1.9403
+[  972s] {'model': '+ buyer-type encoder', 'll_per_purchase': -1.9498142004013062, 'mean_alpha': 0.03969288617372513, 'alpha_p10': 0.039692897349596024, 'alpha_p90': 0.039692897349596024, 'year2_purchases': 408590}
+[  978s] training: full MenuChoice: alpha per buyer type
+    epoch 0: validation ll -2.1304 (starting point)
+    epoch 1/8: train nll 1.9937 | validation ll -1.9507
+    epoch 2/8: train nll 1.9487 | validation ll -1.9404
+    epoch 3/8: train nll 1.9405 | validation ll -1.9400
+    epoch 4/8: train nll 1.9362 | validation ll -1.9405
+    epoch 5/8: train nll 1.9338 | validation ll -1.9437
+    epoch 6/8: train nll 1.9319 | validation ll -1.9414
+    epoch 7/8: train nll 1.9306 | validation ll -1.9413
+    epoch 8/8: train nll 1.9302 | validation ll -1.9411
+[ 1038s] {'model': 'full MenuChoice: alpha per buyer type', 'll_per_purchase': -1.9548511505126953, 'mean_alpha': 0.040199536830186844, 'alpha_p10': 0.03000355139374733, 'alpha_p90': 0.05178205668926239, 'year2_purchases': 408590}
+[ 1038s] Year-2 log-likelihood per purchase (higher is better):
+                                            model  ll_per_purchase  year2_purchases  mean_alpha  alpha_p10  alpha_p90
+baseline: empirical quantity frequencies by group          -2.2745           408590         NaN        NaN        NaN
+          pilot structure: fixed tiers, one alpha          -2.1916           408590      0.0400     0.0400     0.0400
+                  + menu network (learned breaks)          -2.1893           408590      0.0400     0.0400     0.0400
+                             + buyer-type encoder          -1.9498           408590      0.0397     0.0397     0.0397
+            full MenuChoice: alpha per buyer type          -1.9549           408590      0.0402     0.0300     0.0518

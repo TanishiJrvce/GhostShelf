@@ -1,0 +1,49 @@
+"""Save concise25-update probe comparisons and commit progress locally.
+
+No inference or GPU access: reads completed probe JSON and immutable checkpoint.
+Does not push; the owner deferred GitHub pushing.
+"""
+import csv,hashlib,json,subprocess,time
+import phase4_runtime as rt
+
+OUT=rt.OUT/'posterior_kl_history'
+
+
+def report(path):
+    data=json.loads(path.read_text());step=data['step'];target=OUT/f'probe_reports/step_{step:06d}.json'
+    if target.exists():return
+    baseline=json.loads((OUT/'probes/step_000200.json').read_text());rows=[]
+    for row in data['summary']:
+        before=next(r for r in baseline['summary'] if r['products']==row['products'] and r['cohort']==row['cohort'])
+        rows.append(dict(row,baseline_K_displacement=before['mean_K_rms_displacement'],
+            K_displacement_change=row['mean_K_rms_displacement']-before['mean_K_rms_displacement'],
+            baseline_posterior_kl=before['posterior_kl'],posterior_kl_change=row['posterior_kl']-before['posterior_kl']))
+    checkpoint=OUT/f'checkpoints/step_{step:06d}.pt'
+    report=dict(step=step,rows=rows,checkpoint_sha256=hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
+        scope='Fixed probe comparison only; not32-world selection, final calibration or decoder freeze.',final_worlds_used=False)
+    # Write completion marker only AFTER successful commit, so a failure can
+    # be retried without silently losing the required preservation step.
+    pending=OUT/f'probe_reports/step_{step:06d}.report.json';rt.dump(pending,report)
+    note=f'\nPosterior-only step{step} fixed32-world probes measured; see results/p4/posterior_kl_history/probe_reports/step_{step:06d}.report.json. Same baseline200; no final gate claim.\n'
+    for name in ('ACTIVE_BUILD.md','PHASE4_CHECKPOINT.md'):
+        p=rt.ROOT/name;text=p.read_text(encoding='utf-8');first,rest=text.split('\n',1);p.write_text(first+'\n'+note+rest,encoding='utf-8')
+    claims=rt.OUT/'claims_register.csv'
+    with claims.open('a',newline='',encoding='utf-8') as stream:csv.writer(stream).writerow([f'P4_posterior_probe_{step}','Fixed posterior-KL and K displacement probes measured.','MEASURED DIAGNOSTIC','8worlds per basket size per horizon; previous-run seen status explicit; not final recovery',str(pending.relative_to(rt.OUT))])
+    files=[path,checkpoint,pending,claims,rt.ROOT/'ACTIVE_BUILD.md',rt.ROOT/'PHASE4_CHECKPOINT.md',OUT/'training_losses.jsonl',OUT/'train_manifest.json']
+    subprocess.run(['git','add','--',*[str(p) for p in files]],cwd=rt.ROOT.parent,check=True)
+    subprocess.run(['git','commit','-m',f'Preserve posterior-KL step{step} fixed recovery probes'],cwd=rt.ROOT.parent,check=True)
+    rt.dump(target,dict(status='COMMITTED',step=step,report=str(pending.relative_to(rt.ROOT))))
+    print(json.dumps(report),flush=True)
+
+
+def main():
+    while True:
+        for path in sorted((OUT/'probes').glob('step_*.json')):
+            if int(path.stem.split('_')[-1])>200:report(path)
+        p=OUT/'train_manifest.json';queue=OUT/'continuation.json'
+        if p.exists() and json.loads(p.read_text())['status']!='RUNNING':break
+        if queue.exists() and json.loads(queue.read_text())['status']=='FAILED':break
+        time.sleep(15)
+
+
+if __name__=='__main__':main()

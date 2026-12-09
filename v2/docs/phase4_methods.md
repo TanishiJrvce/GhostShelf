@@ -1,0 +1,25 @@
+# Phase 4 methods and commands
+
+Run from the repository root using the isolated, owner-approved CUDA PyTorch installation:
+
+```powershell
+& 'C:\Users\jtani\miniconda3\python.exe' v2/scripts/run_phase4.py --resume
+```
+
+`--stage reference` runs only the CPU tests and exact economic examples. `--stage single` trains the single-product neural warm start and calibrates its numerical refinement on validation settings. `--stage basket_refit --basket-steps 6000 --resume` trains the whole-trip actor using model-based maximum-entropy planning replay. `--stage finalize --resume` validates held-out sequences and freezes only the validated decoder mode. All substantial stages start with CPU checks. Partial-stage statuses are not a completed Phase 4 build.
+
+The exact NumPy reference in `scripts/phase4_exact.py` solves a finite weekly inventory dynamic program by entropy-regularized policy iteration. It evaluates each policy by a linear solve and improves it using logit probabilities with economic noise sigma. It retains complete feasible quantity/pack alternatives, charges one trip cost for any nonempty basket, and includes current and expected future prices. A memory estimate is checked before dense joint workspaces are allocated. Unsupported dimensions fail explicitly rather than silently deleting actions. Recovery simulations must use this reference rather than the trained network.
+
+The smooth single-product network approximates the relative value function. Its economic baseline includes replacement inventory value, EOQ costs and the present value of expected future prices; smooth inventory-cycle features represent order timing. The network trains on 4,096 exact synthetic settings, with 512 separate validation settings. Three differentiable policy-evaluation layers are selected on validation only and checked on 512 untouched settings. Raw-neural and hybrid accuracy are both reported. Costs and successor stocks use the economic equations directly, so interpolation retains gradients in consumption and stock. Discrete menu topology and feasible-action boundaries remain genuine discontinuities.
+
+The basket actor is a permutation-pooled mixture of joint trip plans. Within each plan, local action logits are normalized before mixture weighting: arbitrary plan-score offsets must not change economic probabilities. The nonempty-basket partition uses a first-positive-product decomposition, avoiding cancellation when almost all mass is on skipping. Sampling and log likelihood use the same joint distribution. Sigma applies to economic joint action entropy, not to the entropy of selecting a latent plan. At zero shared trip cost, the actor factorizes exactly to its independent-product baseline.
+
+Whole-trip learning uses the simulator's known transitions in model-based maximum-entropy RL. The actor supplies the initial policy; repeated policy evaluation and soft Bellman improvement produce simulated planning replay. Those targets come from the RL implementation, never from optimal joint-policy labels supplied by the independent NumPy reference. The network is trained to approximate those improvements across synthetic worlds. The independent reference is reserved for validation. The original online-improvement and first replay runs remain under `results/p4/revisions`.
+
+The small-basket hybrid retains joint planning refinements until the maximum per-state policy change is at most 1e-7. It raises an error after 100 iterations. A fixed depth selected on a small validation set previously failed on a new test set; that failure remains recorded rather than being relabelled. Convergence is a numerical property of the simulated problem, not a threshold adjusted against held-out outcomes.
+
+Probability V1 requires equal-setting mean action-distribution total variation at most 0.03 and setting p95 at most 0.10. Every single-product schedule class and each basket size must pass. Sequence V1 compares common-random-number simulations, retaining joint two-week purchase masks, product-specific gap distributions, quantities and trip frequency after burn-in. Mean distribution TV must be at most 0.05, setting p95 at most 0.15, and mean absolute trip-frequency error at most 0.03. Identity and deliberately incorrect-policy controls check the sequence comparator.
+
+The frozen API is `scripts/phase4_decoder.py`. It verifies weights and implementation hashes, freezes all network parameters and preserves economic input gradients. It returns range and accuracy flags. The small-basket planner enumerates joint states and actions; its success cannot establish scalable large-basket accuracy. The raw scalable actor's separate result must remain visible. No real-market encoder may silently treat an unvalidated actor as a validated buyer. The code has not switched to the task-list fallback conditional on observed trip weeks.
+
+The purchase/stock convention is explicit: orders arrive before potential usage, fulfilled consumption is limited by availability, and shortages are lost usage with a cost. Stock stays physical. This model does not silently create negative stocks, backlogs or consumption unsupported by purchases.

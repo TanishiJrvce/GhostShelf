@@ -1,0 +1,281 @@
+{
+  "products": 2,
+  "world": 1,
+  "truth": [
+    2.0,
+    0.5
+  ],
+  "scenario": {
+    "items": [
+      {
+        "capacity": 4,
+        "usage": 2.0,
+        "prices": [
+          0.9226230776714736,
+          0.8300419679563843,
+          0.9226230776714736
+        ],
+        "line_cost": 0.39807340249870177,
+        "holding_rate": 0.10882064939935136,
+        "shortage_cost": 9.459625017361674,
+        "quantum": 0.5,
+        "schedule": "all_units",
+        "breakpoint": 3.0,
+        "discount_fraction": 0.2130630201397959,
+        "order_multiple": 1.0,
+        "packs": []
+      },
+      {
+        "capacity": 2,
+        "usage": 1.0,
+        "prices": [
+          1.0979853739307188,
+          0.8805291241308559,
+          1.0979853739307188
+        ],
+        "line_cost": 0.6809910226998322,
+        "holding_rate": 0.02764190289148307,
+        "shortage_cost": 18.934927036383463,
+        "quantum": 0.5,
+        "schedule": "incremental",
+        "breakpoint": 2.0,
+        "discount_fraction": 0.17243852905997603,
+        "order_multiple": 1.0,
+        "packs": []
+      }
+    ],
+    "shared_order_cost": 0.5,
+    "sigma": 0.2649512495154278,
+    "beta": 0.999,
+    "price_transition": [
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "candidates": 36,
+  "reference_tv": 2.4802786628818763e-08,
+  "mean_policy_tv": 0.0716973279391047,
+  "occupied_policy_tv": 0.0712236399513549,
+  "exact": {
+    "consumption_mean": 2.0,
+    "trip_cost_mean": 0.5000098731867553,
+    "coverage90": [
+      1.0,
+      1.0
+    ],
+    "impossible_candidate_histories": 216
+  },
+  "neural": {
+    "consumption_mean": 2.0,
+    "trip_cost_mean": 0.5039596601993621,
+    "coverage90": [
+      1.0,
+      1.0
+    ],
+    "impossible_candidate_histories": 216
+  },
+  "exact_sampling_sd": [
+    2.3737566748887e-16,
+    2.6588205143420836e-05
+  ],
+  "decoder_bias": [
+    2.220446049250313e-16,
+    0.003949787012606815
+  ],
+  "decoder_rms_shift": [
+    4.1540741810552243e-16,
+    0.009102266995265985
+  ],
+  "decoder_rms_shift_in_sampling_sd": [
+    null,
+    342.3422884759226
+  ],
+  "exact_outcomes": [
+    [
+      3.002498378974098,
+      0.6303552649051402,
+      1.4718468171080086,
+      2.711543477836342e-15
+    ],
+    [
+      3.00438486639568,
+      0.7137395019547614,
+      1.4059737746754202,
+      5.40076108961703e-15
+    ],
+    [
+      3.00438486639568,
+      0.7137395019547614,
+      1.4059737746754202,
+      5.40076108961703e-15
+    ]
+  ],
+  "neural_outcomes": [
+    [
+      3.001077245695607,
+      0.6627928878507962,
+      1.5265748990673393,
+      9.301704804320159e-07
+    ],
+    [
+      3.0007951606085994,
+      0.716157834868707,
+      1.522574507661046,
+      1.205062294028912e-06
+    ],
+    [
+      3.0007951606085994,
+      0.716157834868707,
+      1.522574507661046,
+      1.205062294028912e-06
+    ]
+  ],
+  "exact_repackaging": [
+    0.0018864874215820393,
+    0.08338423704962128,
+    -0.0658730424325884,
+    2.689217611780688e-15
+  ],
+  "neural_repackaging": [
+    -0.0002820850870075553,
+    0.053364947017910835,
+    -0.00400039140629338,
+    2.74891813596896e-07
+  ],
+  "exact_expansion_fixture": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "neural_expansion_fixture": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "expansion_desired_units_change": 0.0,
+  "note": "Conditional two-parameter recovery; other costs/consumptions known. Expansion is a declared within-domain usage change, not estimated elasticity; zero change is recorded when all products are already at the upper usage bound.",
+  "seconds": 6.580288399999517,
+  "numerical_mass_checks": [
+    {
+      "max_row_mass_error": 2.220446049250313e-16,
+      "max_horizon_mass_drift": 9.769962616701378e-15
+    },
+    {
+      "max_row_mass_error": 1.6653345369377348e-15,
+      "max_horizon_mass_drift": 1.3100631690576847e-14
+    },
+    {
+      "max_row_mass_error": 2.220446049250313e-16,
+      "max_horizon_mass_drift": 1.2434497875801753e-14
+    },
+    {
+      "max_row_mass_error": 1.6653345369377348e-15,
+      "max_horizon_mass_drift": 3.530509218307998e-14
+    },
+    {
+      "max_row_mass_error": 2.220446049250313e-16,
+      "max_horizon_mass_drift": 1.2434497875801753e-14
+    },
+    {
+      "max_row_mass_error": 1.6653345369377348e-15,
+      "max_horizon_mass_drift": 3.530509218307998e-14
+    }
+  ],
+  "interpolation_diagnostic": [
+    {
+      "neural_fraction": 0.0,
+      "mean_policy_tv": 0.0,
+      "coverage90": [
+        1.0,
+        1.0
+      ],
+      "decoder_bias": [
+        0.0,
+        0.0
+      ],
+      "decoder_rms_shift": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "neural_fraction": 0.25,
+      "mean_policy_tv": 0.017924331984776175,
+      "coverage90": [
+        1.0,
+        1.0
+      ],
+      "decoder_bias": [
+        8.326672684688674e-17,
+        0.0006668200727924789
+      ],
+      "decoder_rms_shift": [
+        3.764949453935611e-16,
+        0.0013713162313624702
+      ]
+    },
+    {
+      "neural_fraction": 0.5,
+      "mean_policy_tv": 0.03584866396955235,
+      "coverage90": [
+        1.0,
+        1.0
+      ],
+      "decoder_bias": [
+        1.6653345369377348e-16,
+        0.003315954151475342
+      ],
+      "decoder_rms_shift": [
+        4.2998752849492583e-16,
+        0.006523304910595628
+      ]
+    },
+    {
+      "neural_fraction": 0.75,
+      "mean_policy_tv": 0.05377299595432852,
+      "coverage90": [
+        1.0,
+        1.0
+      ],
+      "decoder_bias": [
+        1.6653345369377348e-16,
+        0.0051755238298544365
+      ],
+      "decoder_rms_shift": [
+        3.1401849173675503e-16,
+        0.010742431174879968
+      ]
+    },
+    {
+      "neural_fraction": 1.0,
+      "mean_policy_tv": 0.0716973279391047,
+      "coverage90": [
+        1.0,
+        1.0
+      ],
+      "decoder_bias": [
+        2.220446049250313e-16,
+        0.003949787012606815
+      ],
+      "decoder_rms_shift": [
+        4.1540741810552243e-16,
+        0.009102266995265985
+      ]
+    }
+  ]
+}

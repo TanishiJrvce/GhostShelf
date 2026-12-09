@@ -1,0 +1,20 @@
+market,fact,plan_value,recomputed_value,changed,method,observations,claim_level
+iowa,median_products_per_order,24,24.0,NO_AT_PLAN_PRECISION,Distinct products per store-day proxy (Iowa) or recorded invoice (retail); purchase lines only.,375291,CONSISTENT-WITH
+iowa,store_order_gap_share_exactly_7,0.53,0.5404526402224024,YES,All positive gaps between distinct buyer purchase days; no balanced-spell restriction.,372658,CONSISTENT-WITH
+iowa,store_order_gap_share_multiple_7,,0.69055541542111,NO_BASELINE,All positive gaps between distinct buyer purchase days; no balanced-spell restriction.,372658,CONSISTENT-WITH
+iowa,same_year_order_size_usage_slope,0.54,0.5389289152661786,NO_AT_PLAN_PRECISION,"Pooled OLS log(mean bottles/items per product purchase day) on log(annual purchased quantity); intercept, no fixed effects; purchase proxy, not consumption.",3044023,CONSISTENT-WITH
+iowa,previous_year_usage_slope,0.38,0.4630826726624556,YES,"Same pooled OLS, regressor is previous calendar year quantity; incomplete boundary years retained and disclosed.",1522385,CONSISTENT-WITH
+iowa,previous_year_usage_IV_slope,0.48,0.5336856758199593,YES,"Just-identified pooled IV covariance ratio, instrument log(quantity t-2); exclusion restriction unverified; descriptive only.",857132,CONSISTENT-WITH
+iowa,order_size_next_gap_slope,0.38,-0.04395148968468462,YES,"Pooled log(quantity per buyer-product-day) on log(days until next purchase of same product); positive uncensored next gaps only, no fixed effects.",11410463,CONSISTENT-WITH
+iowa,posted_product_month_price_change_share,,,NOT_IDENTIFIED,NOT IDENTIFIED from transactions alone. Paid unit-price modes are available separately; schedule recovery belongs to Phase 2.,,NOT ESTABLISHED
+austin,lines,68546,68546,NO_AT_PLAN_PRECISION,Verified positive-amount purchase lines; department is unconfirmed four-digit order-code proxy.,,CONSISTENT-WITH
+austin,orders,37655,37655,NO_AT_PLAN_PRECISION,Verified positive-amount purchase lines; department is unconfirmed four-digit order-code proxy.,,CONSISTENT-WITH
+austin,departments,45,42,YES,Verified positive-amount purchase lines; department is unconfirmed four-digit order-code proxy.,,CONSISTENT-WITH
+austin,vendors,2133,2133,NO_AT_PLAN_PRECISION,Verified positive-amount purchase lines; department is unconfirmed four-digit order-code proxy.,,CONSISTENT-WITH
+online_retail_ii,median_products_per_order,15,15.0,NO_AT_PLAN_PRECISION,Distinct products per store-day proxy (Iowa) or recorded invoice (retail); purchase lines only.,39516,CONSISTENT-WITH
+online_retail_ii,store_order_gap_share_exactly_7,,0.029823133279064603,NO_BASELINE,All positive gaps between distinct buyer purchase days; no balanced-spell restriction.,27026,CONSISTENT-WITH
+online_retail_ii,store_order_gap_share_multiple_7,,0.20435876563309405,NO_BASELINE,All positive gaps between distinct buyer purchase days; no balanced-spell restriction.,27026,CONSISTENT-WITH
+online_retail_ii,same_year_order_size_usage_slope,0.81,0.8550525693827604,YES,"Pooled OLS log(mean bottles/items per product purchase day) on log(annual purchased quantity); intercept, no fixed effects; purchase proxy, not consumption.",540925,CONSISTENT-WITH
+online_retail_ii,previous_year_usage_slope,0.55,0.6481915713649649,YES,"Same pooled OLS, regressor is previous calendar year quantity; incomplete boundary years retained and disclosed.",59175,CONSISTENT-WITH
+online_retail_ii,order_size_next_gap_slope,0.13,0.07662042482205035,YES,"Pooled log(quantity per buyer-product-day) on log(days until next purchase of same product); positive uncensored next gaps only, no fixed effects.",278530,CONSISTENT-WITH
+online_retail_ii,posted_product_month_price_change_share,0.023,,NOT_IDENTIFIED,NOT IDENTIFIED from transactions alone. Paid unit-price modes are available separately; schedule recovery belongs to Phase 2.,,NOT ESTABLISHED

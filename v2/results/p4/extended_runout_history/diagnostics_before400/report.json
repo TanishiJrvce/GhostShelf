@@ -1,0 +1,36 @@
+{
+  "scope": "Existing saved logs and source inspection only; no additional model evaluation or training run",
+  "training_curve_limitation": "progress.json is overwritten; history.json retains training loss only at selection checkpoints, with no basket-separated policy metric. Cannot establish a same-world three-product training trend.",
+  "history_balance": "Four cohorts per size. One mean-normalized cohort per update. 52/48 size counts alternate across 100-step blocks; exactly 100/100 across first 200 updates. Policy batches contain 16 worlds per size every update.",
+  "response_terms": "Matched K/usage pair loss and joint likelihood neighbor slope loss are active. Separate discounted-trip monotonic K-response penalty is NOT wired into this trainer.",
+  "selection_loss_decomposition": [
+    {
+      "step": 0,
+      "products": 2,
+      "mean_total_history_loss": 1.7664991677631867,
+      "mean_curve_plus_posterior_plus_neighbor_loss": 1.335459536409963,
+      "mean_auxiliary_belief_kl": 0.4310396313532236
+    },
+    {
+      "step": 0,
+      "products": 3,
+      "mean_total_history_loss": 8.080222645857411,
+      "mean_curve_plus_posterior_plus_neighbor_loss": 7.131341967681414,
+      "mean_auxiliary_belief_kl": 0.9488806781759971
+    },
+    {
+      "step": 200,
+      "products": 2,
+      "mean_total_history_loss": 1.934348758062409,
+      "mean_curve_plus_posterior_plus_neighbor_loss": 1.446197891579091,
+      "mean_auxiliary_belief_kl": 0.4881508664833181
+    },
+    {
+      "step": 200,
+      "products": 3,
+      "mean_total_history_loss": 7.953501413206427,
+      "mean_curve_plus_posterior_plus_neighbor_loss": 7.040521137831207,
+      "mean_auxiliary_belief_kl": 0.9129802753752194
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "status": "AUDIT_COMPLETE_WITH_CONFIRMED_DEFECTS",
+  "assessed_utc": "2026-12-08T16:58:08.630124+00:00",
+  "phase4_complete": false,
+  "raw_actor_v1_passed": false,
+  "shared_critic_passed": false,
+  "audit_fixture_tests": 78,
+  "findings": [
+    {
+      "id": "F1",
+      "finding": "Action-probability validation was used as a continuation-value contract",
+      "causal_scope": "Confirmed impossible zero-K targets in the initial joint-value repair; not a complete explanation of original positive-K actor failure",
+      "state": "Corrected in isolated repair; preserved decoder is unchanged",
+      "evidence": [
+        "results/p4/joint_value/zero_K_dataset_probe.json",
+        "results/p4/joint_value/baseline_contract_cpu.json"
+      ],
+      "source": [
+        "scripts/phase4_single.py:surrogate_policy",
+        "scripts/phase4_worlds.py:world",
+        "scripts/phase4_value_worlds.py:consistent_values"
+      ]
+    },
+    {
+      "id": "F2",
+      "finding": "The reusable actor underfits shared-trip continuation effects",
+      "causal_scope": "Confirmed on training worlds and controlled K ablations; the remaining shared-critic fitting mechanism is not fully isolated",
+      "state": "Unresolved; latest shared critic fails",
+      "evidence": [
+        "results/p4/diagnostics/root_cause.json",
+        "results/p4/diagnostics/mechanisms.json",
+        "results/p4/joint_value/critic_validation.json"
+      ],
+      "source": [
+        "scripts/phase4_basket.py:TripPolicy",
+        "scripts/phase4_basket.py:BasketValue",
+        "scripts/phase4_train_basket.py:train"
+      ]
+    },
+    {
+      "id": "F3",
+      "finding": "Per-world CPU accuracy fits did not validate shared-model learning",
+      "causal_scope": "Confirmed mismatch with the owner's representative CPU-run instruction",
+      "state": "Unresolved; shared multi-world CPU accuracy run required before scaling again",
+      "evidence": [
+        "results/p4/joint_value/cpu_control.json"
+      ],
+      "source": [
+        "scripts/run_phase4_joint_value.py:main",
+        "scripts/phase4_train_joint_value.py:require_cpu",
+        "scripts/phase4_train_joint_value.py:preflight"
+      ]
+    },
+    {
+      "id": "F4",
+      "finding": "Planner-assisted V1 pass is not completion of the learned whole-trip actor",
+      "causal_scope": "Confirmed reporting/gate scope problem; does not generate the numerical error",
+      "state": "Overall Phase 4 explicitly incomplete; historical limited hybrid retained",
+      "evidence": [
+        "results/p4/basket_v1.json",
+        "results/p4/run_manifest.json",
+        "results/p4/diagnostics/mechanisms.json"
+      ],
+      "source": [
+        "scripts/phase4_train_basket.py:train",
+        "scripts/run_phase4.py"
+      ]
+    },
+    {
+      "id": "F5",
+      "finding": "Phase 4 neural menu schema cannot represent all resolved Phase 2 menu shapes",
+      "causal_scope": "Confirmed future integration defect; no current real-data decoder fit or observed market truncation",
+      "state": "Unresolved; multiple breaks and variable pack counts need a faithful interface",
+      "evidence": [
+        "results/audit_p0_p4/market_simulator_contracts.json",
+        "results/audit_p0_p4/three_pack_contract.json"
+      ],
+      "source": [
+        "scripts/phase4_scenarios.py:context",
+        "scripts/phase4_scenarios.py:pad_single",
+        "scripts/phase4_single.py:economics"
+      ]
+    },
+    {
+      "id": "F6",
+      "finding": "Learned action residual can change known price odds for equivalent physical baskets",
+      "causal_scope": "Confirmed original actor defect; controlled projection barely improves total error",
+      "state": "Preserved actor unchanged; isolated repair constrains continuation corrections to physical successors",
+      "evidence": [
+        "results/p4/diagnostics/mechanisms.json",
+        "results/audit_p0_p4/tests/phase4_tests.json"
+      ],
+      "source": [
+        "scripts/phase4_basket.py:TripPolicy.distribution",
+        "scripts/phase4_value_actor.py"
+      ]
+    }
+  ],
+  "report": "docs/phase0_4_root_cause_audit.md"
+}

@@ -1,0 +1,8 @@
+dataset,ablation,result,value
+online_retail_ii,A0 full methodology,L2 slope and its tier share,-1.643; share 0.941
+online_retail_ii,A1 remove the tier decomposition,the slope alone conceals its tier share,-1.643 (share not visible)
+online_retail_ii,A2 remove large-quantity lines,small-line slope S1 (qty <= 5),-0.452
+online_retail_ii,A3 one price definition only,range across W1-W7,-2.064 to -0.434
+online_retail_ii,A4 remove product-month effects,L1 (product FE) vs L2 (product x month FE),-1.480 vs -1.643
+online_retail_ii,A5 remove historical segmentation,one slope vs T10 segment slopes,New/Unclassified: -1.247; Guest: -0.642; Wholesale-like: -2.203; Retail-like: -0.648
+online_retail_ii,A6 remove row-level price from LightGBM,Year2 RMSE G0 vs G1 (seen products),1.0765 vs 0.9904

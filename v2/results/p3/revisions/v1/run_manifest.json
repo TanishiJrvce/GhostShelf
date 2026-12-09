@@ -1,0 +1,138 @@
+{
+  "status": "BUILT_PLACEBO_GATE_FAILED",
+  "phase": 3,
+  "started_utc": "2026-12-08T08:27:47.691163+00:00",
+  "device": "CPU",
+  "bootstrap_repetitions": 399,
+  "seed": 17031,
+  "stages": [
+    {
+      "name": "Representative CPU dry run and full fixture estimator",
+      "status": "PASS",
+      "started_utc": "2026-12-08T08:27:47.731196+00:00",
+      "seconds": 20.554,
+      "parent_peak_working_set_mb": 37.2
+    },
+    {
+      "name": "Buyer-bootstrap bunching, horizons and inventory estimates",
+      "status": "PASS",
+      "started_utc": "2026-12-08T08:28:08.421151+00:00",
+      "seconds": 91.556,
+      "parent_peak_working_set_mb": 56.7
+    },
+    {
+      "name": "Write target tables, figures and Phase 3 report",
+      "status": "PASS",
+      "started_utc": "2026-12-08T08:29:39.984966+00:00",
+      "seconds": 0.455,
+      "parent_peak_working_set_mb": 56.7
+    }
+  ],
+  "code_sha256": {
+    "scripts\\phase3_data.py": "54baf918b503dd02544a5af0c69497593a38c57e0b3f848b300eb4f0321b7e5e",
+    "scripts\\phase3_estimate.py": "d6fe50e41c17ebe10a6e6e3b77d0655bb3c1a354c4d1645229790198930ea8b3",
+    "scripts\\phase3_events.py": "11bdf3ec384ca1da6c567fcd23d3681c729217cafa4267334f6c557c6e8ace06",
+    "scripts\\phase3_fixture.py": "286430f560853c103a7842362cb4e055d4ff6b0d69cb65b6e3c880f2281e603f",
+    "scripts\\phase3_report.py": "51964e947251591e3104cea5d60b7e8165f8f6dfbc26c6f67f8dcf9ce9caa90d",
+    "scripts\\phase3_stats.py": "349e75f77169d0c17c235af25821181437ee1cfbe009305bbac90b8ee5f3a487",
+    "scripts\\run_phase3.py": "b1dfd237e613743d04152ce1b35b54abff7bd5ff6d2851900e7c5677bec62efa",
+    "tests\\test_phase3_data.py": "f0afcef9472a171cb9c3aca36a236e2ef710d58685cbf64e042fc437ae1179ba",
+    "tests\\test_phase3_stats.py": "0d2ea1778a1e930a831b4baea811555f3491d2ca80c0a1e83e0e7d59950d57d9"
+  },
+  "inputs": [
+    {
+      "path": "results\\p2\\run_manifest.json",
+      "bytes": 8417,
+      "mtime_ns": 1796716031312490100
+    },
+    {
+      "path": "results\\p2\\frozen_menu.json",
+      "bytes": 1610,
+      "mtime_ns": 1796716031259492500
+    },
+    {
+      "path": "data\\processed\\phase2\\amazon_attributes.parquet",
+      "bytes": 70233,
+      "mtime_ns": 1796715845834200700
+    },
+    {
+      "path": "data\\processed\\phase2\\buyer_years.parquet",
+      "bytes": 614153,
+      "mtime_ns": 1796715843316161500
+    },
+    {
+      "path": "data\\processed\\phase2\\buyers.parquet",
+      "bytes": 445457,
+      "mtime_ns": 1796715843298247800
+    },
+    {
+      "path": "data\\processed\\phase2\\cycles.parquet",
+      "bytes": 562938727,
+      "mtime_ns": 1796716027930252100
+    },
+    {
+      "path": "data\\processed\\phase2\\iowa_locations.parquet",
+      "bytes": 83596,
+      "mtime_ns": 1796715845827203300
+    },
+    {
+      "path": "data\\processed\\phase2\\line_entities.parquet",
+      "bytes": 138942475,
+      "mtime_ns": 1796715842569331200
+    },
+    {
+      "path": "data\\processed\\phase2\\model_products.parquet",
+      "bytes": 7229363,
+      "mtime_ns": 1796715845817196300
+    },
+    {
+      "path": "data\\processed\\phase2\\occasions.parquet",
+      "bytes": 2194021,
+      "mtime_ns": 1796715845979061500
+    },
+    {
+      "path": "data\\processed\\phase2\\orders.parquet",
+      "bytes": 21273096,
+      "mtime_ns": 1796715843281486100
+    },
+    {
+      "path": "data\\processed\\phase2\\product_lines.parquet",
+      "bytes": 61862826,
+      "mtime_ns": 1796715845558349300
+    },
+    {
+      "path": "data\\processed\\phase2\\products.parquet",
+      "bytes": 59411864,
+      "mtime_ns": 1796715844403700200
+    },
+    {
+      "path": "data\\processed\\phase2\\schedules.parquet",
+      "bytes": 7505524,
+      "mtime_ns": 1796715970468417300
+    },
+    {
+      "path": "data\\lines\\restart\\iowa\\verified.parquet",
+      "bytes": 178225202,
+      "mtime_ns": 1796710649334614500
+    },
+    {
+      "path": "data\\lines\\restart\\online_retail_ii\\verified.parquet",
+      "bytes": 15268670,
+      "mtime_ns": 1796710670538307600
+    },
+    {
+      "path": "data\\lines\\restart\\austin\\verified.parquet",
+      "bytes": 4008279,
+      "mtime_ns": 1796710664591816900
+    },
+    {
+      "path": "data\\lines\\restart\\amazon\\verified.parquet",
+      "bytes": 89922236,
+      "mtime_ns": 1796710691595587900
+    }
+  ],
+  "reused_sufficient_statistics": true,
+  "build_status": "COMPLETE",
+  "placebo_gate_passed": false,
+  "finished_utc": "2026-12-08T08:29:40.451282+00:00"
+}

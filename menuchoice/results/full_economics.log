@@ -1,0 +1,20 @@
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU, compute capability 8.9, 6.0 GB (5.0 GB free), CUDA 12.4, torch 2.6.0+cu124
+A1 purchases 957,308 (Year1 453,458); options 1..200 + tail to 2991
+[   45s] price elasticity, consumer surplus and revenue from quantity discounts, by segment:
+       segment  purchases  mean_alpha  price_elasticity_of_quantity  consumer_surplus_from_discounts_gbp  revenue_from_discounts_gbp  expected_units_per_purchase
+           all     957308      0.0388                       -0.7651                              -0.0631                      0.6599                      10.2806
+         Guest     214829      0.0356                       -0.7546                              -0.0149                      0.0694                       3.0226
+           New     218922      0.0371                       -0.8727                              -0.0786                      0.7098                       9.9852
+   Retail-like     305211      0.0432                       -0.4763                              -0.0207                      0.2050                       5.8487
+Wholesale-like     218346      0.0377                       -0.8203                              -0.1544                      1.8267                      23.9130
+[   48s] bunching at the learned price breaks:
+                            group  break_at  median_step_pct  observed_at_break  counterfactual_at_break  excess_ratio  below_ratio  round_number
+ Apparel & Jewellery | registered        48           -2.341                 64                    3.829        16.716        0.000          True
+      Bags & Luggage | registered       100           -5.629               2429                    8.657       280.581        0.000          True
+     Children & Toys | registered        36           -1.672                 44                    5.181         8.492        0.306          True
+    Kitchen & Dining | registered        96           -1.476                486                    7.212        67.384        0.000          True
+    Kitchen & Dining | registered       144           -1.021                179                    4.708        38.022        0.000          True
+      Other Giftware | registered        96           -1.753               1438                    4.640       309.904        0.106          True
+Seasonal & Christmas | registered        96           -2.073                173                    5.484        31.544        0.090          True
+  Stationery & Craft | registered       200           -1.749                130                    9.450        13.757        0.000          True
+[   51s] dominated quantities (all-unit menu): {'observed_share_dominated': 0.0011845717365779873, 'predicted_share_dominated': 0.0014997906784436142}

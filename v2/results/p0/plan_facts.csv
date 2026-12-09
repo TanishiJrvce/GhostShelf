@@ -1,0 +1,23 @@
+market,fact,plan_value,recomputed,unit,method,changed
+iowa,products per order day (median),24,24.0,,"distinct items per store-day, verified lines",NO
+iowa,products per order day (mean),,34.13,,same,
+iowa,share of gaps exactly 7 days,0.53,0.5405,share,"gaps between a store's consecutive order days, all years",NO
+iowa,share of gaps a multiple of 7,0.68,0.6906,share,same,NO
+iowa,order-size slope on same-year usage (2024),0.54,0.449,slope,pairs with orders in 2024 and 2023; product FE; n=388278,YES
+iowa,order-size slope on previous-year usage (2023),0.38,0.365,slope,same pairs; n=388278,NO
+iowa,slope on 2023 usage instrumented by 2022,0.48,0.457,slope,"pairs active in 2022,2023,2024; 2SLS with product FE; n=286045",NO
+iowa,previous-year slope on the instrument sample (2022-2024),,0.384,slope,"OLS on the same n=286045 pairs, to separate the sample change from the instrument",
+iowa,slope of order size on gap to next order,0.38,0.165,slope,"within buyer-item pair, days to next order of that item; n=11210929 order-gaps",YES
+iowa,"share of item-months with a price rise, Nov-Dec",0.7-1.0%,0.61-1.53%,share,"item-month modal price vs previous month, consecutive months, Nov-Dec 2025 excluded",see ranges
+iowa,"share of item-months with a price rise, Jan-Oct",1.3-2.2%,0.82-4.72%,share,same,see ranges
+online_retail_ii,products per invoice (median),15,15.0,,"distinct product codes per invoice, verified lines",NO
+online_retail_ii,products per invoice (mean),,25.1,,same,
+online_retail_ii,share of product-months with a posted price change,0.023,0.0658,share,"registered-list modal price vs previous month, consecutive months; n=49940",YES
+online_retail_ii,"same, allowing gaps between observed months",,0.0753,share,n=55855,
+online_retail_ii,order-size slope on same-period usage (Jan-Nov 2011),0.81,0.725,slope,registered buyers; pairs ordering in Jan-Nov 2010 and 2011; product FE; n=45946,YES
+online_retail_ii,order-size slope on previous-year usage (Jan-Nov 2010),0.55,0.575,slope,same pairs; n=45946,NO
+online_retail_ii,slope of order size on gap to next order,0.13,0.05,slope,"within buyer-product pair, days to next invoice with that product (same-day gaps dropped); n=213282",YES
+austin,lines,68546,68546,,verified lines (no row removed),NO
+austin,orders,37655,37655,,distinct purchase_order,NO
+austin,departments,45,42,,distinct 4-digit department code in the PO number,YES
+austin,vendors,2133,2133,,distinct vendor_code,NO

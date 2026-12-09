@@ -1,0 +1,83 @@
+{
+  "status": "FAILED",
+  "gate": {
+    "mean_tv": 0.03,
+    "percentile95_tv": 0.1,
+    "refinement_steps": 2,
+    "meaning": "Average action-distribution TV <=3 percentage points and 95th-percentile <=10; every schedule class must pass."
+  },
+  "pure_neural": {
+    "mean_tv": 0.14731600143541215,
+    "percentile95_tv": 0.30575200414289677,
+    "worst_setting_tv": 0.44444444444439885,
+    "by_schedule": {
+      "flat": {
+        "mean_tv": 0.14990968977952024,
+        "percentile95_tv": 0.33029740294437776,
+        "settings": 103
+      },
+      "case": {
+        "mean_tv": 0.13209118492058047,
+        "percentile95_tv": 0.28567296673574716,
+        "settings": 96
+      },
+      "all_units": {
+        "mean_tv": 0.1542995648180051,
+        "percentile95_tv": 0.3024247151659907,
+        "settings": 105
+      },
+      "incremental": {
+        "mean_tv": 0.1538726094999743,
+        "percentile95_tv": 0.31247433042605216,
+        "settings": 103
+      },
+      "pack": {
+        "mean_tv": 0.145276265246446,
+        "percentile95_tv": 0.29163533551037324,
+        "settings": 105
+      }
+    },
+    "passed": false
+  },
+  "refined": {
+    "mean_tv": 0.05485486580935496,
+    "percentile95_tv": 0.1777102885506456,
+    "worst_setting_tv": 0.4160038719015526,
+    "by_schedule": {
+      "flat": {
+        "mean_tv": 0.05037211424582084,
+        "percentile95_tv": 0.17311686394897766,
+        "settings": 103
+      },
+      "case": {
+        "mean_tv": 0.05296759609122179,
+        "percentile95_tv": 0.17427975898929932,
+        "settings": 96
+      },
+      "all_units": {
+        "mean_tv": 0.061773224132809716,
+        "percentile95_tv": 0.2562034806519569,
+        "settings": 105
+      },
+      "incremental": {
+        "mean_tv": 0.05934008457935381,
+        "percentile95_tv": 0.15625948806797493,
+        "settings": 103
+      },
+      "pack": {
+        "mean_tv": 0.04965959101613753,
+        "percentile95_tv": 0.1861396704146768,
+        "settings": 105
+      }
+    },
+    "passed": false
+  },
+  "training_settings": 4096,
+  "validation_settings": 512,
+  "test_settings": 512,
+  "epochs": 130,
+  "architecture": "Tanh neural relative value + exact cash costs + two differentiable soft policy-evaluation layers",
+  "real_purchase_rows_used": 0,
+  "seconds": 40.455188299994916,
+  "peak_gpu_mb": 131.6162109375
+}

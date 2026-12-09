@@ -1,0 +1,25 @@
+{
+  "status": "QUEUED",
+  "scope": "Market prerequisites independent of current neural weights; no real posterior claims",
+  "stock_grid_and_priors": {
+    "status": "QUEUED",
+    "requirements": [
+      "Retain per-product physical units, pack conversions and exact cash schedule provenance.",
+      "Observed maximum order is a lower bound on capacity, not a known capacity estimate.",
+      "Configure inventory grid and capacity priors explicitly; test sensitivity without clipping observed quantities.",
+      "Specify latent starting-stock, consumption, holding/line/shortage cost and sigma priors in anchored money/time units.",
+      "Use one K across the full store basket; do not infer whole-store K from an unlabelled trimmed basket."
+    ]
+  },
+  "posted_price_calendar": {
+    "status": "QUEUED",
+    "requirements": [
+      "Iowa observed posted-price support starts July2025; retain actual availability masks.",
+      "Build dated product quote calendars from posted fields and provenance, not paid unit prices.",
+      "Flag same-product/date quote conflicts; no silent median, carry-forward or nearest-regime substitution.",
+      "Distinguish inferred transaction schedules from independently observed posted-price evidence.",
+      "Specify expectations and menu changes before the policy likelihood; unsupported dates remain flagged."
+    ]
+  },
+  "composite_inference": "Not eligible for Iowa until its explicit rest-state construction and uncertainty method pass simulation validation."
+}

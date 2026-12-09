@@ -1,0 +1,624 @@
+{
+  "market": "simulation",
+  "buyer": "store1",
+  "start": "2025-01-06",
+  "weeks": 13,
+  "products": [
+    {
+      "product": "p1",
+      "unit": "physical_units"
+    },
+    {
+      "product": "p2",
+      "unit": "physical_units"
+    }
+  ],
+  "recorded_purchase_quantities": [
+    [
+      1.0,
+      1.5
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      2.0,
+      2.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      2.0,
+      2.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      2.0,
+      2.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "purchase_events": [
+    {
+      "line_id": "0_0",
+      "date": "2025-01-06",
+      "week": 0,
+      "item": 0,
+      "order_id": "trip_0",
+      "quantity": 1.0,
+      "source": null,
+      "source_row": null
+    },
+    {
+      "line_id": "0_1",
+      "date": "2025-01-06",
+      "week": 0,
+      "item": 1,
+      "order_id": "trip_0",
+      "quantity": 1.5,
+      "source": null,
+      "source_row": null
+    },
+    {
+      "line_id": "3_0",
+      "date": "2025-01-27",
+      "week": 3,
+      "item": 0,
+      "order_id": "trip_3",
+      "quantity": 2.0,
+      "source": null,
+      "source_row": null
+    },
+    {
+      "line_id": "3_1",
+      "date": "2025-01-27",
+      "week": 3,
+      "item": 1,
+      "order_id": "trip_3",
+      "quantity": 2.0,
+      "source": null,
+      "source_row": null
+    },
+    {
+      "line_id": "7_0",
+      "date": "2025-02-24",
+      "week": 7,
+      "item": 0,
+      "order_id": "trip_7",
+      "quantity": 2.0,
+      "source": null,
+      "source_row": null
+    },
+    {
+      "line_id": "7_1",
+      "date": "2025-02-24",
+      "week": 7,
+      "item": 1,
+      "order_id": "trip_7",
+      "quantity": 2.0,
+      "source": null,
+      "source_row": null
+    },
+    {
+      "line_id": "11_0",
+      "date": "2025-03-24",
+      "week": 11,
+      "item": 0,
+      "order_id": "trip_11",
+      "quantity": 2.0,
+      "source": null,
+      "source_row": null
+    },
+    {
+      "line_id": "11_1",
+      "date": "2025-03-24",
+      "week": 11,
+      "item": 1,
+      "order_id": "trip_11",
+      "quantity": 2.0,
+      "source": null,
+      "source_row": null
+    }
+  ],
+  "return_events": [],
+  "nonpurchase_events": [],
+  "posted_price_observations": [
+    {
+      "line_id": "0_0",
+      "item": 0,
+      "date": "2025-01-06",
+      "price": 1.0,
+      "provenance": "SIMULATED_POSTED_PRICE"
+    },
+    {
+      "line_id": "0_1",
+      "item": 1,
+      "date": "2025-01-06",
+      "price": 1.0,
+      "provenance": "SIMULATED_POSTED_PRICE"
+    },
+    {
+      "line_id": "3_0",
+      "item": 0,
+      "date": "2025-01-27",
+      "price": 1.1,
+      "provenance": "SIMULATED_POSTED_PRICE"
+    },
+    {
+      "line_id": "3_1",
+      "item": 1,
+      "date": "2025-01-27",
+      "price": 1.1,
+      "provenance": "SIMULATED_POSTED_PRICE"
+    },
+    {
+      "line_id": "7_0",
+      "item": 0,
+      "date": "2025-02-24",
+      "price": 0.9,
+      "provenance": "SIMULATED_POSTED_PRICE"
+    },
+    {
+      "line_id": "7_1",
+      "item": 1,
+      "date": "2025-02-24",
+      "price": 0.9,
+      "provenance": "SIMULATED_POSTED_PRICE"
+    },
+    {
+      "line_id": "11_0",
+      "item": 0,
+      "date": "2025-03-24",
+      "price": 1.1,
+      "provenance": "SIMULATED_POSTED_PRICE"
+    },
+    {
+      "line_id": "11_1",
+      "item": 1,
+      "date": "2025-03-24",
+      "price": 1.1,
+      "provenance": "SIMULATED_POSTED_PRICE"
+    }
+  ],
+  "input_rows": 8,
+  "accounted_rows": 8,
+  "observation_semantics": "Weeks inside observed buyer span; zero means no recorded positive purchase; outside-supplier purchases unobserved",
+  "menu_resolution": "ATTACHED_COMPLETE_FROZEN_RECORDS",
+  "capacity_and_stock_grid": "PENDING_EXPLICIT_DECODER_CONFIGURATION",
+  "inference_ready": false,
+  "frozen_menus": {
+    "simulation|p1|2025-01": {
+      "price_regimes": [
+        {
+          "model": "incremental",
+          "base_price": 1.0,
+          "breaks": [
+            0.5,
+            1.5
+          ],
+          "discounts": [
+            0.05,
+            0.1
+          ]
+        },
+        {
+          "model": "incremental",
+          "base_price": 0.9,
+          "breaks": [
+            0.5,
+            1.5
+          ],
+          "discounts": [
+            0.045000000000000005,
+            0.09000000000000001
+          ]
+        },
+        {
+          "model": "incremental",
+          "base_price": 1.1,
+          "breaks": [
+            0.5,
+            1.5
+          ],
+          "discounts": [
+            0.05500000000000001,
+            0.11000000000000001
+          ]
+        }
+      ],
+      "source": "SYNTHETIC_FIXTURE_USING_FROZEN_PHASE2_MENU_SCHEMA"
+    },
+    "simulation|p2|2025-01": {
+      "price_regimes": [
+        {
+          "model": "pack",
+          "packs": [
+            {
+              "quantity": 0.5,
+              "cost": 0.51
+            },
+            {
+              "quantity": 1.0,
+              "cost": 1.0
+            },
+            {
+              "quantity": 2.0,
+              "cost": 1.7
+            }
+          ]
+        },
+        {
+          "model": "pack",
+          "packs": [
+            {
+              "quantity": 0.5,
+              "cost": 0.459
+            },
+            {
+              "quantity": 1.0,
+              "cost": 0.9
+            },
+            {
+              "quantity": 2.0,
+              "cost": 1.53
+            }
+          ]
+        },
+        {
+          "model": "pack",
+          "packs": [
+            {
+              "quantity": 0.5,
+              "cost": 0.561
+            },
+            {
+              "quantity": 1.0,
+              "cost": 1.1
+            },
+            {
+              "quantity": 2.0,
+              "cost": 1.87
+            }
+          ]
+        }
+      ],
+      "source": "SYNTHETIC_FIXTURE_USING_FROZEN_PHASE2_MENU_SCHEMA"
+    },
+    "simulation|p1|2025-02": {
+      "price_regimes": [
+        {
+          "model": "incremental",
+          "base_price": 1.0,
+          "breaks": [
+            0.5,
+            1.5
+          ],
+          "discounts": [
+            0.05,
+            0.1
+          ]
+        },
+        {
+          "model": "incremental",
+          "base_price": 0.9,
+          "breaks": [
+            0.5,
+            1.5
+          ],
+          "discounts": [
+            0.045000000000000005,
+            0.09000000000000001
+          ]
+        },
+        {
+          "model": "incremental",
+          "base_price": 1.1,
+          "breaks": [
+            0.5,
+            1.5
+          ],
+          "discounts": [
+            0.05500000000000001,
+            0.11000000000000001
+          ]
+        }
+      ],
+      "source": "SYNTHETIC_FIXTURE_USING_FROZEN_PHASE2_MENU_SCHEMA"
+    },
+    "simulation|p2|2025-02": {
+      "price_regimes": [
+        {
+          "model": "pack",
+          "packs": [
+            {
+              "quantity": 0.5,
+              "cost": 0.51
+            },
+            {
+              "quantity": 1.0,
+              "cost": 1.0
+            },
+            {
+              "quantity": 2.0,
+              "cost": 1.7
+            }
+          ]
+        },
+        {
+          "model": "pack",
+          "packs": [
+            {
+              "quantity": 0.5,
+              "cost": 0.459
+            },
+            {
+              "quantity": 1.0,
+              "cost": 0.9
+            },
+            {
+              "quantity": 2.0,
+              "cost": 1.53
+            }
+          ]
+        },
+        {
+          "model": "pack",
+          "packs": [
+            {
+              "quantity": 0.5,
+              "cost": 0.561
+            },
+            {
+              "quantity": 1.0,
+              "cost": 1.1
+            },
+            {
+              "quantity": 2.0,
+              "cost": 1.87
+            }
+          ]
+        }
+      ],
+      "source": "SYNTHETIC_FIXTURE_USING_FROZEN_PHASE2_MENU_SCHEMA"
+    },
+    "simulation|p1|2025-03": {
+      "price_regimes": [
+        {
+          "model": "incremental",
+          "base_price": 1.0,
+          "breaks": [
+            0.5,
+            1.5
+          ],
+          "discounts": [
+            0.05,
+            0.1
+          ]
+        },
+        {
+          "model": "incremental",
+          "base_price": 0.9,
+          "breaks": [
+            0.5,
+            1.5
+          ],
+          "discounts": [
+            0.045000000000000005,
+            0.09000000000000001
+          ]
+        },
+        {
+          "model": "incremental",
+          "base_price": 1.1,
+          "breaks": [
+            0.5,
+            1.5
+          ],
+          "discounts": [
+            0.05500000000000001,
+            0.11000000000000001
+          ]
+        }
+      ],
+      "source": "SYNTHETIC_FIXTURE_USING_FROZEN_PHASE2_MENU_SCHEMA"
+    },
+    "simulation|p2|2025-03": {
+      "price_regimes": [
+        {
+          "model": "pack",
+          "packs": [
+            {
+              "quantity": 0.5,
+              "cost": 0.51
+            },
+            {
+              "quantity": 1.0,
+              "cost": 1.0
+            },
+            {
+              "quantity": 2.0,
+              "cost": 1.7
+            }
+          ]
+        },
+        {
+          "model": "pack",
+          "packs": [
+            {
+              "quantity": 0.5,
+              "cost": 0.459
+            },
+            {
+              "quantity": 1.0,
+              "cost": 0.9
+            },
+            {
+              "quantity": 2.0,
+              "cost": 1.53
+            }
+          ]
+        },
+        {
+          "model": "pack",
+          "packs": [
+            {
+              "quantity": 0.5,
+              "cost": 0.561
+            },
+            {
+              "quantity": 1.0,
+              "cost": 1.1
+            },
+            {
+              "quantity": 2.0,
+              "cost": 1.87
+            }
+          ]
+        }
+      ],
+      "source": "SYNTHETIC_FIXTURE_USING_FROZEN_PHASE2_MENU_SCHEMA"
+    },
+    "simulation|p1|2025-04": {
+      "price_regimes": [
+        {
+          "model": "incremental",
+          "base_price": 1.0,
+          "breaks": [
+            0.5,
+            1.5
+          ],
+          "discounts": [
+            0.05,
+            0.1
+          ]
+        },
+        {
+          "model": "incremental",
+          "base_price": 0.9,
+          "breaks": [
+            0.5,
+            1.5
+          ],
+          "discounts": [
+            0.045000000000000005,
+            0.09000000000000001
+          ]
+        },
+        {
+          "model": "incremental",
+          "base_price": 1.1,
+          "breaks": [
+            0.5,
+            1.5
+          ],
+          "discounts": [
+            0.05500000000000001,
+            0.11000000000000001
+          ]
+        }
+      ],
+      "source": "SYNTHETIC_FIXTURE_USING_FROZEN_PHASE2_MENU_SCHEMA"
+    },
+    "simulation|p2|2025-04": {
+      "price_regimes": [
+        {
+          "model": "pack",
+          "packs": [
+            {
+              "quantity": 0.5,
+              "cost": 0.51
+            },
+            {
+              "quantity": 1.0,
+              "cost": 1.0
+            },
+            {
+              "quantity": 2.0,
+              "cost": 1.7
+            }
+          ]
+        },
+        {
+          "model": "pack",
+          "packs": [
+            {
+              "quantity": 0.5,
+              "cost": 0.459
+            },
+            {
+              "quantity": 1.0,
+              "cost": 0.9
+            },
+            {
+              "quantity": 2.0,
+              "cost": 1.53
+            }
+          ]
+        },
+        {
+          "model": "pack",
+          "packs": [
+            {
+              "quantity": 0.5,
+              "cost": 0.561
+            },
+            {
+              "quantity": 1.0,
+              "cost": 1.1
+            },
+            {
+              "quantity": 2.0,
+              "cost": 1.87
+            }
+          ]
+        }
+      ],
+      "source": "SYNTHETIC_FIXTURE_USING_FROZEN_PHASE2_MENU_SCHEMA"
+    }
+  },
+  "menu_sha256": "ec3aab556a0b4f22c91da35ec0284225673b5939adb8bbd8a20210134de01c88",
+  "price_regimes": [
+    0,
+    0,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2
+  ]
+}

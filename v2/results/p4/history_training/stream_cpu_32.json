@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "scope": "Update correctness and resources only; not recovery or an accuracy pass.",
+  "device": "cpu",
+  "states_per_world": 32,
+  "rows": [
+    {
+      "actor": "runout",
+      "policy": {
+        "policy_kl": 0.43246042133413776,
+        "pair_kl": 0.011972430684147167,
+        "policy_worlds": 32,
+        "matched_pair_worlds": 8,
+        "stationary_fraction": 0.7,
+        "uniform_fraction": 0.3
+      },
+      "history_losses": [
+        0.5080044046283229,
+        0.14057741989291478
+      ],
+      "update_seconds": 5.1612134000006336
+    },
+    {
+      "actor": "sequential",
+      "policy": {
+        "policy_kl": 0.21342741758874695,
+        "pair_kl": 0.009664727084375897,
+        "policy_worlds": 32,
+        "matched_pair_worlds": 8,
+        "stationary_fraction": 0.7,
+        "uniform_fraction": 0.3
+      },
+      "history_losses": [
+        1.4455346534022235,
+        0.20973326382710322
+      ],
+      "update_seconds": 13.100353600000744
+    }
+  ],
+  "seconds": 20.11417100000108,
+  "peak_cpu_mb": 886.84375,
+  "source_sha256": {
+    "phase4_history_data.py": "8b7758ff8a41926ba164cbd2ef6397f68f31578e8333e5bc11c3be38305a7573",
+    "phase4_history_training.py": "0b30472927318d871a6025afe80d64a0ba8615028394ea63e2f2f8dbe4340f0a",
+    "phase4_history_paths.py": "87ab289a848ca4ad2beaeb9253503dece75a3be0404bcdec87c072d7a92f3256",
+    "phase4_history_objective.py": "13a3074478d33da725293e58d48a041b6f5db1cbd42e37349898649500f1d17b",
+    "phase4_stationary.py": "b0be63bf2bcb85f5b0281a6ee31c6e7194b9887f8ceb128498524c608eb3ef66"
+  },
+  "cache": "data\\simulated\\phase4\\history_training\\preflight_True_2a4eafbb71b6.pt"
+}

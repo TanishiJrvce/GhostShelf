@@ -1,0 +1,100 @@
+[   18s] iowa A0: 2,613,198 lines, 2,930 products (active: >= 50 lines)
+[   71s] slopes:
+                                                                                   spec    beta  se_cluster       n  wald_stat  p_value
+                                                                  L1 slope (product FE) -0.5883      0.0397 2613198        NaN      NaN
+                                                          L2 slope (product x month FE) -0.5288      0.0364 2613198        NaN      NaN
+                                          S1 slope (lines qty <= 5, product x month FE) -0.2055      0.0077  941337        NaN      NaN
+                                                          D2 schedule share of L2 slope  0.7353         NaN 2613198        NaN      NaN
+                                            L2b slope (product x month x price list FE) -0.5288      0.0364 2613198        NaN      NaN
+                                                         D2b schedule share of L2 slope  0.7353         NaN 2613198        NaN      NaN
+                                                  W1 week | product FE | weighted price -0.8835      0.0261  122056        NaN      NaN
+                                               W2 week | product FE | list price (mode) -0.8830      0.0261  122056        NaN      NaN
+                                        W3 week | product + week FE | list price (mode) -0.8720      0.0265  122056        NaN      NaN
+                                           W4 week | product + week FE | weighted price -0.8725      0.0265  122056        NaN      NaN
+                                      W5 week | product + week FE | list price (median) -0.8721      0.0265  122056        NaN      NaN
+                               W6 week | product + week FE | shelf price (qty<=5 lines) -0.8914      0.0242   73594        NaN      NaN
+                   W7 week | product + week FE | list mode, >=3 lines, modal share>=0.5 -0.8812      0.0243  104269        NaN      NaN
+                                       L1 line | product FE | category=Tequila & Mezcal -0.2047      0.1395  186394        NaN      NaN
+                                    L1 line | product FE | category=Liqueurs & Schnapps -0.5973      0.0399  314815        NaN      NaN
+                                                  L1 line | product FE | category=Vodka -0.3304      0.0713  627462        NaN      NaN
+                                                L1 line | product FE | category=Whiskey -0.1749      0.0816  903907        NaN      NaN
+                                          L1 line | product FE | category=Other spirits  0.0664      0.1482  221164        NaN      NaN
+                                                    L1 line | product FE | category=Rum  0.0754      0.2512  217963        NaN      NaN
+                                                    L1 line | product FE | category=Gin  0.1482      0.3698   62266        NaN      NaN
+                                        L1 line | product FE | category=Cocktails & RTD -0.5093      0.2605   79227        NaN      NaN
+     L1 line | product FE | category: Wald test of equal slopes (ref=Whiskey, 8 groups)     NaN         NaN 2613198    49.8593   0.0000
+                                                    L1 line | product FE | period=Year1 -0.5775      0.0415 1291087        NaN      NaN
+                                                    L1 line | product FE | period=Year2 -0.3066      0.0825 1322111        NaN      NaN
+         L1 line | product FE | period: Wald test of equal slopes (ref=Year2, 2 groups)     NaN         NaN 2613198     8.6019   0.0034
+                                                         L1 line | product FE | is_q4=0 -0.5890      0.0406 1934388        NaN      NaN
+                                                         L1 line | product FE | is_q4=1 -0.2217      0.1204  678810        NaN      NaN
+              L1 line | product FE | is_q4: Wald test of equal slopes (ref=0, 2 groups)     NaN         NaN 2613198     8.3482   0.0039
+                                         L1 line | product FE | seg_T6=New/Unclassified -0.6472      0.0472  137206        NaN      NaN
+                                           L1 line | product FE | seg_T6=Wholesale-like -0.6445      0.0356 2100668        NaN      NaN
+                                              L1 line | product FE | seg_T6=Retail-like -0.3358      0.0515  375324        NaN      NaN
+L1 line | product FE | seg_T6: Wald test of equal slopes (ref=Wholesale-like, 3 groups)     NaN         NaN 2613198   227.3150   0.0000
+                                        L1 line | product FE | seg_T10=New/Unclassified -0.6472      0.0472  137206        NaN      NaN
+                                          L1 line | product FE | seg_T10=Wholesale-like -0.7608      0.0280 1233270        NaN      NaN
+                                             L1 line | product FE | seg_T10=Retail-like -0.4366      0.0494 1242722        NaN      NaN
+  L1 line | product FE | seg_T10: Wald test of equal slopes (ref=Retail-like, 3 groups)     NaN         NaN 2613198   227.7197   0.0000
+                                        L1 line | product FE | seg_T20=New/Unclassified -0.6472      0.0472  137206        NaN      NaN
+                                          L1 line | product FE | seg_T20=Wholesale-like -0.9258      0.0143  218023        NaN      NaN
+                                             L1 line | product FE | seg_T20=Retail-like -0.5609      0.0440 2257969        NaN      NaN
+  L1 line | product FE | seg_T20: Wald test of equal slopes (ref=Retail-like, 3 groups)     NaN         NaN 2613198   112.1443   0.0000
+[   71s] decomposition:
+                                         metric        value                                  spec
+                                          lines 2613198.0000                                   NaN
+                                       products    2930.0000                                   NaN
+                          L1 slope (product FE)      -0.5883                                   NaN
+                  L2 slope (product x month FE)      -0.5288                                   NaN
+  S1 slope (lines qty <= 5, product x month FE)      -0.2055                                   NaN
+                               D2 beta schedule    -577.2435                                   NaN
+                               D2 beta residual      -0.1401                                   NaN
+ D2 weight w (schedule share of price variance)       0.0007                                   NaN
+                       D2 contribution schedule      -0.3888                                   NaN
+                       D2 contribution residual      -0.1400                                   NaN
+                  D2 schedule share of L2 slope       0.7353                                   NaN
+          D2 tier price vs tier 1, % (tier 2-5)      -0.2535                                   NaN
+         D2 tier price vs tier 1, % (tier 6-11)      -0.2684                                   NaN
+        D2 tier price vs tier 1, % (tier 12-23)      -0.2408                                   NaN
+        D2 tier price vs tier 1, % (tier 24-99)      -0.2324                                   NaN
+         D2 tier price vs tier 1, % (tier 100+)      -0.2210                                   NaN
+    L2b slope (product x month x price list FE)      -0.5288                                   NaN
+                              D2b beta schedule    -577.2435                                   NaN
+                              D2b beta residual      -0.1401                                   NaN
+D2b weight w (schedule share of price variance)       0.0007                                   NaN
+                      D2b contribution schedule      -0.3888                                   NaN
+                      D2b contribution residual      -0.1400                                   NaN
+                 D2b schedule share of L2 slope       0.7353                                   NaN
+         D2b tier price vs tier 1, % (tier 2-5)      -0.2535                                   NaN
+        D2b tier price vs tier 1, % (tier 6-11)      -0.2684                                   NaN
+       D2b tier price vs tier 1, % (tier 12-23)      -0.2408                                   NaN
+       D2b tier price vs tier 1, % (tier 24-99)      -0.2324                                   NaN
+        D2b tier price vs tier 1, % (tier 100+)      -0.2210                                   NaN
+                                  beta schedule    -593.6370 D2 adaptive tiers (quantity sextiles)
+                                  beta residual      -0.1292 D2 adaptive tiers (quantity sextiles)
+    weight w (schedule share of price variance)       0.0007 D2 adaptive tiers (quantity sextiles)
+                          contribution schedule      -0.3997 D2 adaptive tiers (quantity sextiles)
+                          contribution residual      -0.1291 D2 adaptive tiers (quantity sextiles)
+                     schedule share of L2 slope       0.7559 D2 adaptive tiers (quantity sextiles)
+[   71s] prediction (Year2):
+dataset                               model        subset       n  best_iter   rmse    mae     r2
+   iowa                     B0 product-mean seen products 1270565        NaN 0.8544 0.6492 0.3676
+   iowa                     B0 product-mean all test rows 1322111        NaN 0.8743 0.6645 0.3481
+   iowa        B1 log-log (category slopes) seen products 1270565        NaN 0.8464 0.6394 0.3794
+   iowa        B1 log-log (category slopes) all test rows 1322111        NaN 0.8668 0.6551 0.3593
+   iowa      G0 LightGBM no row-level price seen products 1270565       14.0 0.8514 0.6474 0.3721
+   iowa      G0 LightGBM no row-level price all test rows 1322111       14.0 0.8714 0.6628 0.3524
+   iowa                 G1 LightGBM + price seen products 1270565      428.0 0.8374 0.6315 0.3926
+   iowa                 G1 LightGBM + price all test rows 1322111      428.0 0.8584 0.6478 0.3716
+   iowa G2 LightGBM + price + prior segment seen products 1270565       35.0 0.7879 0.5970 0.4623
+   iowa G2 LightGBM + price + prior segment all test rows 1322111       35.0 0.8110 0.6145 0.4391
+[   71s] Design B ablations:
+dataset                                ablation                                     result                                                                 value
+   iowa                     A0 full methodology                L2 slope and its tier share                                                   -0.529; share 0.735
+   iowa        A1 remove the tier decomposition    the slope alone conceals its tier share                                            -0.529 (share not visible)
+   iowa          A2 remove large-quantity lines             small-line slope S1 (qty <= 5)                                                                -0.206
+   iowa            A3 one price definition only                         range across W1-W7                                                      -0.891 to -0.872
+   iowa         A4 remove product-month effects L1 (product FE) vs L2 (product x month FE)                                                      -0.588 vs -0.529
+   iowa       A5 remove historical segmentation            one slope vs T10 segment slopes New/Unclassified: -0.647; Wholesale-like: -0.761; Retail-like: -0.437
+   iowa A6 remove row-level price from LightGBM        Year2 RMSE G0 vs G1 (seen products)                                                      0.8514 vs 0.8374

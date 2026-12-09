@@ -1,0 +1,83 @@
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU, compute capability 8.9, 6.0 GB (5.0 GB free), CUDA 12.4, torch 2.6.0+cu124
+[    5s] cleaning waterfall:
+                                       step  rows_dropped  rows_after  flagged
+                                        raw             0     2639557      NaN
+       bottles <= 0 (returns / adjustments)          3678     2635879      NaN
+                               dollars <= 0             0     2635879      NaN
+                missing item, store or date             0     2635879      NaN
+INFO duplicate invoice line numbers flagged             0     2635879      0.0
+[   19s] Iowa purchases (store-day x item): 2,595,043; items 2,930; stores 2,104
+[   24s] original study's analyses on Iowa:
+                                         metric        value  se_cluster       n                               note
+                                          lines 2595043.0000         NaN 2595043                                   
+                                       products    2930.0000         NaN 2595043                                   
+                          L1 slope (product FE)      -0.5888      0.0398 2595043                                   
+                  L2 slope (product x month FE)      -0.5271      0.0366 2595043                                   
+  S1 slope (lines qty <= 5, product x month FE)      -0.2039      0.0075  933157                                   
+                               D2 beta schedule    -580.2595      5.5022 2595043                                   
+                               D2 beta residual      -0.1400      0.0426 2595043                                   
+ D2 weight w (schedule share of price variance)       0.0007         NaN 2595043                                   
+                       D2 contribution schedule      -0.3873         NaN 2595043                                   
+                       D2 contribution residual      -0.1399         NaN 2595043                                   
+                  D2 schedule share of L2 slope       0.7347         NaN 2595043 accounting result, not behavioural
+          D2 tier price vs tier 1, % (tier 2-5)      -0.2529         NaN  616221                                   
+         D2 tier price vs tier 1, % (tier 6-11)      -0.2685         NaN  638918                                   
+        D2 tier price vs tier 1, % (tier 12-23)      -0.2408         NaN  698396                                   
+        D2 tier price vs tier 1, % (tier 24-99)      -0.2329         NaN  300754                                   
+         D2 tier price vs tier 1, % (tier 100+)      -0.2210         NaN   23818                                   
+    L2b slope (product x month x price list FE)      -0.5271      0.0366 2595043                                   
+                              D2b beta schedule    -580.2595      5.5022 2595043                                   
+                              D2b beta residual      -0.1400      0.0426 2595043                                   
+D2b weight w (schedule share of price variance)       0.0007         NaN 2595043                                   
+                      D2b contribution schedule      -0.3873         NaN 2595043                                   
+                      D2b contribution residual      -0.1399         NaN 2595043                                   
+                 D2b schedule share of L2 slope       0.7347         NaN 2595043 accounting result, not behavioural
+         D2b tier price vs tier 1, % (tier 2-5)      -0.2529         NaN  616221                                   
+        D2b tier price vs tier 1, % (tier 6-11)      -0.2685         NaN  638918                                   
+       D2b tier price vs tier 1, % (tier 12-23)      -0.2408         NaN  698396                                   
+       D2b tier price vs tier 1, % (tier 24-99)      -0.2329         NaN  300754                                   
+        D2b tier price vs tier 1, % (tier 100+)      -0.2210         NaN   23818                                   
+[  729s] menu network on Iowa (expected: steps near zero):
+                       group   menu_type  from_unit  at_units  median_step_pct  share_products_step_ge_1pct  merged_breaks  active
+    Cocktails & RTD | posted incremental          2       2.0           -0.028                        0.013              1   False
+    Cocktails & RTD | posted incremental        238       NaN           -0.378                        0.006              1   False
+    Cocktails & RTD | posted incremental        265       NaN           -0.143                        0.000              4   False
+                Gin | posted incremental          2       2.0           -0.019                        0.000              1   False
+                Gin | posted incremental        159       NaN           -0.470                        0.219              5   False
+Liqueurs & Schnapps | posted incremental          2       2.0           -0.017                        0.003              1   False
+Liqueurs & Schnapps | posted incremental        184       NaN           -0.618                        0.266              5   False
+      Other spirits | posted incremental          2       2.0           -0.017                        0.029              1   False
+      Other spirits | posted incremental        295       NaN           -0.231                        0.073              1   False
+      Other spirits | posted incremental        330       NaN           -0.115                        0.051              4   False
+                Rum | posted incremental          2       2.0           -0.018                        0.011              1   False
+                Rum | posted incremental        383       NaN           -0.827                        0.405              5   False
+   Tequila & Mezcal | posted incremental          2       2.0           -0.015                        0.018              1   False
+   Tequila & Mezcal | posted incremental        347       NaN           -0.372                        0.190              5   False
+              Vodka | posted incremental          2       2.0           -0.018                        0.004              1   False
+              Vodka | posted incremental        356       NaN           -0.810                        0.392              5   False
+            Whiskey | posted incremental          2       2.0           -0.015                        0.071              1   False
+            Whiskey | posted incremental        336       NaN           -0.375                        0.211              5   False
+  profile a=0       ll=-3990359.96 iters=25 ok=True 4s
+  profile a=0.01    ll=-3990127.63 iters=15 ok=True 2s
+  profile a=0.02    ll=-3989932.26 iters=13 ok=True 2s
+  profile a=0.04    ll=-3989640.15 iters=31 ok=True 4s
+  profile a=0.08    ll=-3989407.04 iters=333 ok=True 47s
+  profile a=0.12    ll=-3989434.58 iters=638 ok=True 90s
+  profile a=0.0957734 ll=-3989313.37 iters=520 ok=True 73s
+  profile a=0.0987414 ll=-3989339.35 iters=106 ok=True 15s
+  profile a=0.0916741 ll=-3989321.15 iters=229 ok=True 32s
+[ 1161s] Iowa alpha 0.0958; profile ll - max: 0: -1046.6, 0.01: -814.3, 0.02: -618.9, 0.04: -326.8, 0.08: -93.7, 0.0916741: -7.8, 0.0957734: 0.0, 0.0987414: -26.0, 0.12: -121.2
+  profile a=0       ll=-3990544.43 iters=48 ok=True 7s
+  profile a=0.01    ll=-3990581.69 iters=5 ok=True 1s
+  profile a=0.02    ll=-3990744.15 iters=9 ok=True 1s
+  profile a=0.04    ll=-3991401.80 iters=39 ok=True 6s
+  profile a=0.08    ll=-3993616.29 iters=344 ok=True 48s
+[ 1471s] Iowa price response and placebo:
+                                    metric        value
+                                     alpha 9.577000e-02
+        log-likelihood gain over alpha = 0 1.046589e+03
+                                     cells 3.031000e+04
+                                 purchases 2.595043e+06
+                          option cap q_max 1.560000e+02
+   placebo alpha (monthly prices shuffled) 0.000000e+00
+placebo log-likelihood gain over alpha = 0 0.000000e+00

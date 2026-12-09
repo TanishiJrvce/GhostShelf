@@ -1,0 +1,11 @@
+# Phase5 CPU thin slice
+
+One simulated store runs through the observation adapter, complete frozen-schema menus, an exact decoder and joint grid inference for both consumption rates and shared K. Other costs and the stationary three-regime price process are known. This is not a trained amortised encoder or a population recovery test.
+
+Entry: `scripts/run_phase5_thin_slice.py --weeks 156`; a 13-week CPU fixture precedes it. Decoder selection is configuration-driven. The future neural backend requires a frozen manifest/hash and validated basket size; it has not been tested against a frozen artifact because none exists. Neither backend receives hidden starting inventory. Initial stock is integrated under a uniform prior using log-space full-action filtering.
+
+The 156-week fixture preserves all80 input rows and74 product-month records. Both true consumptions0.5/week have posterior means0.5. True K1.5 has posterior mean2.60578 and central90 interval[1,4]. All three truths are covered in this one fixture; this is not a90-percent coverage estimate. Core runtime0.184 seconds excludes interpreter startup; peak process RAM37.4MiB after eliminating unnecessary PyTorch imports (previously513.8MiB). Inference results are unchanged.
+
+The actual frozen Phase2 schedules artifact was verified against its committed SHA256 and sampled full all-unit/incremental two-break and three-listing pack arrays were preserved exactly. Those real menu checks are separate from the simulated pipeline: no real-market inference has run. Inferred-transaction-menu provenance remains explicit and is not independent posted-price evidence. Complete menu attachment refuses missing or unresolved records. Monthly regime-menu changes, returns in the stock-flow likelihood, real-market grid/capacity configuration, pooling and the amortised encoder remain unfinished.
+
+Review found an actual dimensionality bug when the pilot widened from two to three unknowns: the old Phase4 posterior helper calculated intervals only for its first two dimensions. Phase5 now has its own dimension-independent marginalization, verified on a shuffled three-parameter analytic fixture. The likelihoods and means did not change; the initially incorrect K interval[0,0] became[1,4]. Evidence is recorded in `results/p5/posterior_dimension_failure.json`. GPU training sources/settings were not modified.

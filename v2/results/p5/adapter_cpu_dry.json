@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "scope": "CPU observation-contract fixture only; not real-market inference or encoder recovery",
+  "history": {
+    "market": "fixture",
+    "buyer": "b",
+    "start": "2026-01-05",
+    "weeks": 3,
+    "products": [
+      {
+        "product": "p",
+        "unit": "bottles"
+      }
+    ],
+    "recorded_purchase_quantities": [
+      [
+        2.0
+      ],
+      [
+        0.0
+      ],
+      [
+        3.0
+      ]
+    ],
+    "purchase_events": [
+      {
+        "line_id": "a",
+        "date": "2026-01-05",
+        "week": 0,
+        "item": 0,
+        "order_id": null,
+        "quantity": 2.0,
+        "source": null,
+        "source_row": null
+      },
+      {
+        "line_id": "b",
+        "date": "2026-01-19",
+        "week": 2,
+        "item": 0,
+        "order_id": null,
+        "quantity": 3.0,
+        "source": null,
+        "source_row": null
+      }
+    ],
+    "return_events": [
+      {
+        "line_id": "c",
+        "date": "2026-01-20",
+        "week": 2,
+        "item": 0,
+        "order_id": null,
+        "quantity": -1.0,
+        "source": null,
+        "source_row": null
+      }
+    ],
+    "nonpurchase_events": [],
+    "posted_price_observations": [
+      {
+        "line_id": "b",
+        "item": 0,
+        "date": "2026-01-19",
+        "price": 4.0,
+        "provenance": "posted"
+      }
+    ],
+    "input_rows": 3,
+    "accounted_rows": 3,
+    "observation_semantics": "Weeks inside observed buyer span; zero means no recorded positive purchase; outside-supplier purchases unobserved",
+    "menu_resolution": "PENDING_FROZEN_MENU_JOIN",
+    "capacity_and_stock_grid": "PENDING_EXPLICIT_DECODER_CONFIGURATION",
+    "inference_ready": false
+  },
+  "seconds": 0.0006554999999934807
+}

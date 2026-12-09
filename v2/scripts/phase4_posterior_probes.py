@@ -1,0 +1,71 @@
+"""Pinned8 worlds x2 horizons x2 basket sizes, identical at every checkpoint.
+
+Original156 worlds were seen before the warm-start200 checkpoint. The52 cohort
+was seen in the previous revised run, not necessarily by a new run checkpoint;
+the manifest states that distinction rather than calling unseen data seen.
+"""
+import argparse,hashlib,json,time
+import numpy as np
+import torch
+import phase4_runtime as rt
+from train_phase4_extended_runout import cohort,TRAIN_SEED
+from phase4_stream_pool import paths_for
+from phase4_runout_product import RunoutProductPolicy
+from phase4_posterior_supervision import history_posterior_loss
+
+OUT=rt.OUT/'posterior_kl_history'
+
+
+def probe_groups():
+    for j in (2,3):
+        for i in range(8):
+            seed=TRAIN_SEED+100000+(i//4)*1000+j*100+i%4
+            yield j,'original156',cohort(seed,j,4,'cpu','training_history')
+        source=rt.OUT/'runout_history_v2/training_losses.jsonl';seeds=[]
+        for line in source.read_text().splitlines():
+            r=json.loads(line)
+            if r['history_products']!=j:continue
+            for seed in r['history_diagnostics'].get('history_seeds',[r['history_seed']]):
+                if seed not in seeds:seeds.append(seed)
+        loaded={}
+        for path in paths_for(j):
+            # Load exactly the first8 cached worlds actually seen previously.
+            g=torch.load(path,weights_only=True,map_location='cpu')
+            if g['seed'] in seeds:loaded[g['seed']]=g
+            if all(s in loaded for s in seeds[:8]):break
+        chosen=[s for s in seeds if s in loaded][:8]
+        if len(chosen)!=8:raise RuntimeError('Eight previously seen52 worlds unavailable; do not change the probe silently.')
+        for seed in chosen:yield j,'revised52',loaded[seed]
+
+
+@torch.no_grad()
+def evaluate(actor,device,step,chunk=32):
+    start=time.perf_counter();rows=[]
+    for j,mode,g in probe_groups():
+        _,d=history_posterior_loss(actor,g,device,chunk=chunk,metrics=True)
+        rows.append(dict(products=j,cohort=mode,seed=g['seed'],**d))
+        rt.dump(OUT/'probe_progress.json',dict(step=step,worlds_done=len(rows),worlds_total=32,seconds=time.perf_counter()-start))
+    summary=[]
+    for j in (2,3):
+        for mode in ('original156','revised52'):
+            subset=[r for r in rows if r['products']==j and r['cohort']==mode]
+            summary.append(dict(products=j,cohort=mode,worlds=len(subset),history_loss=float(np.mean([r['history_loss'] for r in subset])),
+                posterior_kl=float(np.mean([r['posterior_kl'] for r in subset])),
+                mean_K_rms_displacement=float(np.mean([r['recovery']['rms_displacement'][1] for r in subset])),
+                signed_K_displacement=float(np.mean([r['recovery']['signed_neural_minus_exact'][1] for r in subset]))))
+    result=dict(step=step,summary=summary,worlds=rows,seconds=time.perf_counter()-start,
+        scope='Fixed original156 previously seen before200; revised52 seen by previous run; exposure in new run logged separately. No final worlds.',
+        loss_definition='Terminal joint posterior KL, uniform parameter prior;156 uniform stock prior;52 candidate stationary stock prior.')
+    rt.dump(OUT/'probes'/f'step_{step:06d}.json',result)
+    return result
+
+
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--checkpoint',required=True);ap.add_argument('--device',default='cpu');args=ap.parse_args()
+    torch.set_num_threads(1);torch.set_float32_matmul_precision('highest')
+    state=torch.load(args.checkpoint,weights_only=True,map_location=args.device)
+    actor=RunoutProductPolicy(state['width']).to(args.device);actor.load_state_dict(state['state_dict'])
+    result=evaluate(actor,args.device,state['step']);print(json.dumps(result['summary']),flush=True)
+
+
+if __name__=='__main__':main()
