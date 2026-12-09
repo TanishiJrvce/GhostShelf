@@ -8,7 +8,7 @@ import argparse,hashlib,json,time
 import numpy as np
 import torch
 import phase4_runtime as rt
-from train_phase4_extended_runout import cohort,TRAIN_SEED
+from train_phase4_extended_runout import cohort,TRAIN_SEED,SELECTION_SEED
 from phase4_stream_pool import paths_for
 from phase4_runout_product import RunoutProductPolicy
 from phase4_posterior_supervision import history_posterior_loss
@@ -36,6 +36,8 @@ def probe_groups():
         chosen=[s for s in seeds if s in loaded][:8]
         if len(chosen)!=8:raise RuntimeError('Eight previously seen52 worlds unavailable; do not change the probe silently.')
         for seed in chosen:yield j,'revised52',loaded[seed]
+        for index in (0,1,2,15):
+            yield j,'heldout156',cohort(SELECTION_SEED+j*100+index,j,8,'cpu','selection')
 
 
 @torch.no_grad()
@@ -44,16 +46,20 @@ def evaluate(actor,device,step,chunk=32):
     for j,mode,g in probe_groups():
         _,d=history_posterior_loss(actor,g,device,chunk=chunk,metrics=True)
         rows.append(dict(products=j,cohort=mode,seed=g['seed'],**d))
-        rt.dump(OUT/'probe_progress.json',dict(step=step,worlds_done=len(rows),worlds_total=32,seconds=time.perf_counter()-start))
+        rt.dump(OUT/'probe_progress.json',dict(step=step,worlds_done=len(rows),worlds_total=40,seconds=time.perf_counter()-start))
     summary=[]
     for j in (2,3):
-        for mode in ('original156','revised52'):
+        for mode in ('original156','revised52','heldout156'):
             subset=[r for r in rows if r['products']==j and r['cohort']==mode]
             summary.append(dict(products=j,cohort=mode,worlds=len(subset),history_loss=float(np.mean([r['history_loss'] for r in subset])),
                 posterior_kl=float(np.mean([r['posterior_kl'] for r in subset])),
                 mean_K_rms_displacement=float(np.mean([r['recovery']['rms_displacement'][1] for r in subset])),
-                signed_K_displacement=float(np.mean([r['recovery']['signed_neural_minus_exact'][1] for r in subset]))))
-    result=dict(step=step,summary=summary,worlds=rows,seconds=time.perf_counter()-start,
+                signed_K_displacement=float(np.mean([r['recovery']['signed_neural_minus_exact'][1] for r in subset])),
+                signed_K_min=min(r['recovery']['signed_neural_minus_exact'][1] for r in subset),
+                signed_K_max=max(r['recovery']['signed_neural_minus_exact'][1] for r in subset),
+                coverage90=float(np.mean([r['recovery']['neural_coverage90'][1] for r in subset]))))
+    canary=next(r for r in rows if r['seed']==1740946)
+    result=dict(step=step,canary_bias=canary['recovery']['signed_neural_minus_exact'][1],summary=summary,worlds=rows,seconds=time.perf_counter()-start,
         scope='Fixed original156 previously seen before200; revised52 seen by previous run; exposure in new run logged separately. No final worlds.',
         loss_definition='Terminal joint posterior KL, uniform parameter prior;156 uniform stock prior;52 candidate stationary stock prior.')
     rt.dump(OUT/'probes'/f'step_{step:06d}.json',result)
