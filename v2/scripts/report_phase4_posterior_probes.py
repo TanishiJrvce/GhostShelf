@@ -3,14 +3,16 @@
 No inference or GPU access: reads completed probe JSON and immutable checkpoint.
 Does not push; the owner deferred GitHub pushing.
 """
-import csv,hashlib,json,subprocess,time
+import csv,hashlib,json,subprocess,time,sys
 import phase4_runtime as rt
 
 OUT=rt.OUT/'posterior_kl_history'
 
 
 def report(path):
-    data=json.loads(path.read_text());step=data['step'];target=OUT/f'probe_reports/step_{step:06d}.json'
+    data=json.loads(path.read_text());step=data['step']
+    if 'exposures' not in data:return
+    target=OUT/f'probe_reports/step_{step:06d}.json'
     if target.exists():return
     baseline=json.loads((OUT/'probes/step_000200.json').read_text());rows=[]
     for row in data['summary']:
@@ -24,15 +26,16 @@ def report(path):
     # Write completion marker only AFTER successful commit, so a failure can
     # be retried without silently losing the required preservation step.
     pending=OUT/f'probe_reports/step_{step:06d}.report.json';rt.dump(pending,report)
-    note=f'\nPosterior-only step{step} fixed32-world probes measured; see results/p4/posterior_kl_history/probe_reports/step_{step:06d}.report.json. Same baseline200; no final gate claim.\n'
+    note=f'\nPosterior-only step{step} fixed40-world probes measured; see results/p4/posterior_kl_history/probe_reports/step_{step:06d}.report.json. Same baseline200; no final gate claim.\n'
     for name in ('ACTIVE_BUILD.md','PHASE4_CHECKPOINT.md'):
         p=rt.ROOT/name;text=p.read_text(encoding='utf-8');first,rest=text.split('\n',1);p.write_text(first+'\n'+note+rest,encoding='utf-8')
     claims=rt.OUT/'claims_register.csv'
-    with claims.open('a',newline='',encoding='utf-8') as stream:csv.writer(stream).writerow([f'P4_posterior_probe_{step}','Fixed posterior-KL and K displacement probes measured.','MEASURED DIAGNOSTIC','8worlds per basket size per horizon; previous-run seen status explicit; not final recovery',str(pending.relative_to(rt.OUT))])
+    with claims.open('a',newline='',encoding='utf-8') as stream:csv.writer(stream).writerow([f'P4_posterior_probe_{step}','Fixed posterior-KL and K displacement probes measured.','MEASURED DIAGNOSTIC','8seen worlds per size per horizon plus4heldout156 worlds per size; previous-run seen status explicit; not final recovery',str(pending.relative_to(rt.OUT))])
     files=[path,checkpoint,pending,claims,rt.ROOT/'ACTIVE_BUILD.md',rt.ROOT/'PHASE4_CHECKPOINT.md',OUT/'training_losses.jsonl',OUT/'train_manifest.json']
     subprocess.run(['git','add','--',*[str(p) for p in files]],cwd=rt.ROOT.parent,check=True)
     subprocess.run(['git','commit','-m',f'Preserve posterior-KL step{step} fixed recovery probes'],cwd=rt.ROOT.parent,check=True)
-    rt.dump(target,dict(status='COMMITTED',step=step,report=str(pending.relative_to(rt.ROOT))))
+    subprocess.run([sys.executable,str(rt.ROOT/'scripts/push_phase4_code_backup.py')],cwd=rt.ROOT.parent,check=True)
+    rt.dump(target,dict(status='PUSHED_CODE_BACKUP',step=step,report=str(pending.relative_to(rt.ROOT))))
     print(json.dumps(report),flush=True)
 
 

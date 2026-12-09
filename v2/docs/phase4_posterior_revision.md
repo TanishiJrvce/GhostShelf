@@ -1,3 +1,7 @@
+# Latest owner revision
+
+Old run stopped383; latest durable375 and350 archived. New run loads actor200 ONLY and creates fresh Adam: optimizer reset at warm start.100% full156 history batches; >=64worlds per size before training. Windows diagnostic only. Original156 and4heldout selection worlds per size drive decisions; final worlds untouched. Probes every25updates or60minutes, checkpoint/exposure counts each time. GPU timings reported with projected hours; wait for owner if>24hours. CPU recheck and GPU preflight must match new sources. Push code-backup after stop, CPU, GPU and every probe. Phase5 real histories require validated156 spans and matching uniform stock prior, or length-specific recovery.
+
 # Posterior objective revision and separate second-runout experiment
 
 Owner10December2026: finish current step400 and unchanged32world x8history selection, then stop; archive350/400 with diagnostics. New run starts original200 model/Adam/RNG, architecture unchanged. Sequential weights unchanged. CPU dry run then GPU timing/precision before training.
