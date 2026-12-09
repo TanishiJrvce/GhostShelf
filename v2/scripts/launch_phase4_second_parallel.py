@@ -35,7 +35,7 @@ def main():
  free,total,used=gpu();cap=min(.5,max(0,(free-1024)/total))
  if cap*total<768 or free_ram()<3:
   rt.dump(OUT/'parallel_status.json',dict(status='HELD_INSUFFICIENT_PREFLIGHT_HEADROOM',current_untouched=True));return
- logpath=CURRENT/'training_losses.jsonl';initial_lines=len(logpath.read_text().splitlines());p=launch('probe',cap);peak=supervise(p,'probe')
+ logpath=CURRENT/'training_losses.jsonl';initial_lines=len(logpath.read_text().splitlines());p=launch('probe',cap);rt.dump(OUT/'parallel_status.json',dict(status='PARALLEL_GPU_PREFLIGHT',pid=p.pid,current_untouched=True));peak=supervise(p,'probe')
  if peak is None:return
  preflight=read(OUT/'probe.json');current_probe=read(CURRENT/'probe.json')
  rows=[json.loads(v) for v in logpath.read_text().splitlines()[initial_lines:]]

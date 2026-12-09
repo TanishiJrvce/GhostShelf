@@ -166,8 +166,16 @@ def main():
                 histories=checks,seconds=time.perf_counter()-start,peak_cpu_mb=peak_memory_mb(),scope='Preflight only, no trained recovery claim')
             if device=='cuda':result.update(peak_gpu_mb=torch.cuda.max_memory_allocated()/1024**2,peak_gpu_reserved_mb=torch.cuda.max_memory_reserved()/1024**2)
             result.update(update_median_seconds=float(np.median([r['seconds'] for r in times])),update_max_seconds=max(r['seconds'] for r in times),projected_hours_to400=float(np.mean([r['seconds'] for r in times])*200/3600))
+            # Restore the OLD checkpoint into the extended architecture:
+            # old weights restored exactly, new residual zeroed. Exercise
+            # this reporting reset on CPU as well as GPU before launch.
+            restore=torch.load(WARM,weights_only=True,map_location=device)['state_dict']
+            actor.load_state_dict(restore,strict=False)
+            with torch.no_grad():
+                actor.second[-1].weight.zero_();actor.second[-1].bias.zero_()
+            if any(not torch.equal(actor.state_dict()[key],value) for key,value in restore.items()):raise RuntimeError('Baseline warm restoration changed checkpoint200.')
+            result['baseline_restore_checked']=True
             if device=='cuda':
-                actor.load_state_dict(torch.load(WARM,weights_only=True,map_location=device)['state_dict'])
                 baseline=evaluate(actor,device,200,args.chunk)
                 result['baseline_probe_seconds']=baseline['seconds']
                 result['projected_hours_to400']+=(8*baseline['seconds']+4*baseline['seconds'])/3600
