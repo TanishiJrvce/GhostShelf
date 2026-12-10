@@ -1,5 +1,11 @@
 # Identical-product decoder comparison protocol
 
+## Latest owner priority: fast, selection-independent first block
+
+Active outputs are now `results/p4/symmetric_known_stock_fast`. Snapshot immediately available original200, original375 and second latest (275 at capture), preserving exact SHA256/steps. Start after scaling releases its workspace, without waiting for selections. First block: capacity2, flat menu, J3/5/10/15, four indexed worlds0/2/5/7 (true K0/1/2.5/4), eight156-week known-stock histories per world. Write first_block_curve.json, CSV and SVG curves and push immediately after this block. Then extend passing capacity2/3 flat/all-unit cells to eight worlds each. Four-world and eight-world completion flags are distinct. Wide exact intervals and nearly constant likelihoods must remain visible; good coverage alone is not evidence of informative recovery.
+
+When original400 or second300 selection becomes available, compare its checkpoint step to the already evaluated snapshots. If different, evaluate ONLY the capacity2 flat four-world first block for the selected checkpoint. Do not rerun expanded cells. Each selected comparison has a completion marker. Old pilot/selected-track directories remain preserved and are not mixed with fast-track production outputs.
+
 ## Revised approved recovery track: known initial stock
 
 ### Superseding checkpoint rule

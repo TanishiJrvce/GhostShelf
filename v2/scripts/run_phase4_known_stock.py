@@ -12,7 +12,7 @@ from phase4_exact import item_actions
 from phase4_symmetric_exact import solve
 from phase4_symmetric_histories import simulate,exact_likelihood,representative_actions
 from validate_phase4_symmetric_exact import scenario
-OUT=rt.OUT/'symmetric_known_stock_selected';GRID=np.arange(0,4.01,.5)
+OUT=rt.OUT/'symmetric_known_stock_fast';GRID=np.arange(0,4.01,.5)
 
 def ready(name):
  if name=='original':
@@ -39,12 +39,12 @@ def summarize():
   r=json.loads(path.read_text());grouped.setdefault((r['capacity'],r['menu'],r['J']),[]).append(r)
  rows=[]
  for (cap,menu,j),worlds in sorted(grouped.items()):
-  for name in ('original','second'):
+  for name in sorted({name for r in worlds for name in r['action_TV']}):
    data=[r for r in worlds if name in r['posterior']]
    if not data:continue
    saved_worlds=worlds;worlds=data
    em=float(np.mean([r['posterior']['exact']['mse'] for r in worlds]));nm=float(np.mean([r['posterior'][name]['mse'] for r in worlds]))
-   rows.append(dict(label='known initial stock',capacity=cap,menu=menu,J=j,decoder=name,worlds=len(worlds),histories=sum(r['histories'] for r in worlds),complete_world_count=len(worlds)>=8,basket_size_extrapolation=j>3,exact_RMSE=em**.5,neural_RMSE=nm**.5,absolute_added_MSE=nm-em,fractional_added_MSE=(nm-em)/em if em>1e-12 else None,exact_coverage=float(np.mean([r['posterior']['exact']['coverage'] for r in worlds])),neural_coverage=float(np.mean([r['posterior'][name]['coverage'] for r in worlds])),signed_displacement=float(np.mean([r['posterior'][name]['signed_displacement_vs_exact'] for r in worlds])),action_TV=float(np.mean([r['action_TV'][name]['mean'] for r in worlds]))))
+   rows.append(dict(label='known initial stock',capacity=cap,menu=menu,J=j,decoder=name,worlds=len(worlds),histories=sum(r['histories'] for r in worlds),complete_world_count=len(worlds)>=8,fast_four_world_count=len(worlds)>=4,basket_size_extrapolation=j>3,exact_RMSE=em**.5,neural_RMSE=nm**.5,absolute_added_MSE=nm-em,fractional_added_MSE=(nm-em)/em if em>1e-12 else None,exact_coverage=float(np.mean([r['posterior']['exact']['coverage'] for r in worlds])),neural_coverage=float(np.mean([r['posterior'][name]['coverage'] for r in worlds])),signed_displacement=float(np.mean([r['posterior'][name]['signed_displacement_vs_exact'] for r in worlds])),action_TV=float(np.mean([r['action_TV'][name]['mean'] for r in worlds]))))
    rows[-1]['checkpoint_sha256']=worlds[0]['checkpoints'][name]['sha256'];rows[-1]['checkpoint_step']=worlds[0]['checkpoints'][name]['step']
    worlds=saved_worlds
  rt.dump(OUT/'curves.json',dict(label='known initial stock',rows=rows))
@@ -54,33 +54,33 @@ def summarize():
   # Standalone SVG curves, with explicit missing/partial cells and no smoothing.
   panels=[(cap,menu) for cap in (2,3,4) for menu in ('flat','all_units')]
   for metric in ('action_TV','neural_coverage','absolute_added_MSE'):
-   parts=['<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="720" viewBox="0 0 1050 720">','<rect width="1050" height="720" fill="white"/>',f'<text x="25" y="25" font-size="17">Known initial stock: {metric}; J &gt; 3 is extrapolation; incomplete cells omitted</text>']
+   parts=['<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="720" viewBox="0 0 1050 720">','<rect width="1050" height="720" fill="white"/>',f'<text x="25" y="25" font-size="17">Known initial stock: {metric}; J &gt; 3 extrapolation; curves require at least4 worlds</text>']
    for p,(cap,menu) in enumerate(panels):
-    x=50+(p%3)*345;y=65+(p//3)*325;subset=[r for r in rows if r['capacity']==cap and r['menu']==menu and r['complete_world_count']]
+    x=50+(p%3)*345;y=65+(p//3)*325;subset=[r for r in rows if r['capacity']==cap and r['menu']==menu and r['fast_four_world_count']]
     parts.append(f'<text x="{x}" y="{y}" font-size="14">capacity {cap}, {menu}</text>')
-    if not subset:parts.append(f'<text x="{x}" y="{y+35}" font-size="12">Awaiting 8 worlds per J</text>');continue
+    if not subset:parts.append(f'<text x="{x}" y="{y+35}" font-size="12">Awaiting 4 worlds per J</text>');continue
     values=[r[metric] for r in subset];low=min(0,min(values));high=max(values)
     if metric=='neural_coverage':high=1.
     span=max(high-low,1e-12)
     parts.append(f'<path d="M{x},{y+20} V{y+245} H{x+275}" fill="none" stroke="black"/>')
-    for name,color in [('original','#2360a0'),('second','#c45420')]:
+    names=sorted({r['decoder'] for r in subset})
+    for ni,name in enumerate(names):
+     color=['#2360a0','#c45420','#238342','#782d91'][ni%4]
      data=sorted((r for r in subset if r['decoder']==name),key=lambda r:r['J']);points=[]
      for r in data:
       px=x+10+(r['J']-3)/17*255;py=y+235-(r[metric]-low)/span*205;points.append(f'{px},{py}');parts.append(f'<circle cx="{px}" cy="{py}" r="3" fill="{color}"/>')
      parts.append(f'<polyline points="{" ".join(points)}" fill="none" stroke="{color}"/>')
-    parts.append(f'<text x="{x}" y="{y+265}" font-size="11">J: 3, 5, 10, 15, 20; blue original / orange second</text>')
+    parts.append(f'<text x="{x}" y="{y+265}" font-size="10">Legend: {" / ".join(names)}</text>')
     parts.append(f'<text x="{x}" y="{y+285}" font-size="11">vertical scale: {low:.4g} to {high:.4g}</text>')
    parts.append('</svg>');(OUT/f'{metric}_by_J.svg').write_text('\n'.join(parts))
 
 def snapshot(names):
  out=json.loads((OUT/'snapshots.json').read_text()) if (OUT/'snapshots.json').exists() else {}
  for name in names:
-  if not ready(name):raise RuntimeError(f'{name} selection has not completed; do not use a stale checkpoint')
-  source=rt.OUT/('posterior_kl_history/best.pt' if name=='original' else 'posterior_kl_second_runout/checkpoints/step_000300.pt')
-  selection=rt.OUT/('posterior_kl_history/selection/step_000400.json' if name=='original' else 'posterior_kl_second_runout/selection/step_000300.json')
+  source=rt.OUT/({'original200':'posterior_kl_history/checkpoints/step_000200.pt','original375':'posterior_kl_history/checkpoints/step_000375.pt','second':'posterior_kl_second_runout/latest.pt','selected_original':'posterior_kl_history/best.pt','second300':'posterior_kl_second_runout/checkpoints/step_000300.pt'}[name])
   target=OUT/'snapshots'/f'{name}.pt';target.parent.mkdir(parents=True,exist_ok=True)
   if not target.exists():target.write_bytes(source.read_bytes())
-  out[name]=dict(path=str(target),sha256=hashlib.sha256(target.read_bytes()).hexdigest(),source=str(source),selection=str(selection),selection_sha256=hashlib.sha256(selection.read_bytes()).hexdigest())
+  out[name]=dict(path=str(target),sha256=hashlib.sha256(target.read_bytes()).hexdigest(),source=str(source),selection_wait=False)
  rt.dump(OUT/'snapshots.json',out);return out
 
 def posterior(logs,truth):
@@ -96,10 +96,10 @@ def load_actors(names):
  from phase4_runout_second import RunoutSecondPolicy
  torch.set_num_threads(1);torch.set_float32_matmul_precision('highest')
  actors={};snapshots=snapshot(names)
- for name,cls in [('original',RunoutProductPolicy),('second',RunoutSecondPolicy)]:
+ for name in names:
+  cls=RunoutSecondPolicy if name.startswith('second') else RunoutProductPolicy
   if name not in names:continue
   state=torch.load(snapshots[name]['path'],weights_only=True,map_location='cpu');a=cls(state['width']);a.load_state_dict(state['state_dict']);a.eval();actors[name]=a;snapshots[name]['step']=state['step']
-  if name=='second' and state['step']!=300:raise RuntimeError('Second snapshot must be checkpoint300')
   a._checkpoint_metadata=dict(snapshots[name])
  rt.dump(OUT/'snapshots.json',snapshots);return actors
 
@@ -165,21 +165,52 @@ def run_cell(cap,j,menu,index,actors,pilot=False):
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--pilot',action='store_true');a=ap.parse_args()
  if json.loads((rt.OUT/'symmetric_known_stock/cpu_check.json').read_text())['status']!='PASS':raise RuntimeError('Known-stock CPU correctness required')
- if a.pilot:run_cell(2,3,'flat',0,load_actors(['original']),True);return
+ names=['original200','original375','second']
+ snapshot(names)  # Freeze weights available NOW, not after the scaling wait.
+ if a.pilot:run_cell(2,3,'flat',2,load_actors(names),True);return
  # Serial CPU work: wait for scaling to release its workspace. No GPU job
  # is signalled, inspected for model outputs, or modified here.
  while json.loads((rt.OUT/'symmetric_domain_scaling/manifest.json').read_text())['status']!='COMPLETE':time.sleep(30)
  table=json.loads((rt.OUT/'symmetric_domain_scaling/table.json').read_text())['rows']
- for name in ('original','second'):
-  rt.dump(OUT/'manifest.json',dict(status='WAITING_SELECTION',decoder=name,label='known initial stock',CPU_only=True))
-  while not ready(name):time.sleep(15)
-  actors=load_actors([name])
-  rt.dump(OUT/'manifest.json',dict(status='RUNNING',decoder=name,label='known initial stock',CPU_only=True,checkpoint=actors[name]._checkpoint_metadata))
-  for row in table:
-   if row['status']!='PASS':continue
-   for index in range(8):run_cell(row['capacity'],row['J'],row['menu'],index,actors)
-  del actors
+ actors=load_actors(names)
+ rt.dump(OUT/'manifest.json',dict(status='RUNNING_FIRST_BLOCK',label='known initial stock',CPU_only=True,checkpoints={n:a._checkpoint_metadata for n,a in actors.items()}))
+ for j in (3,5,10,15):
+  if not any(r['capacity']==2 and r['menu']=='flat' and r['J']==j and r['status']=='PASS' for r in table):raise RuntimeError(f'First-block scaling cell J={j} did not solve')
+  for index in (0,2,5,7):run_cell(2,j,'flat',index,actors)
+ summarize()
+ rt.dump(OUT/'first_block_curve.json',dict(label='known initial stock',status='COMPLETE',worlds_per_J=4,histories_per_world=8,rows=json.loads((OUT/'curves.json').read_text())['rows'],checkpoints={n:a._checkpoint_metadata for n,a in actors.items()}))
+ print('FIRST_BLOCK_CURVE_READY: '+str(OUT/'first_block_curve.json'),flush=True)
+ publish('Preserve first four-world known-stock curve')
+ selected_first_blocks()
+ for row in table:
+  if row['status']!='PASS' or row['capacity'] not in (2,3):continue
+  for index in range(8):
+   run_cell(row['capacity'],row['J'],row['menu'],index,actors)
+   selected_first_blocks()
  rt.dump(OUT/'manifest.json',dict(status='COMPLETE',label='known initial stock',CPU_only=True))
+ while not all((OUT/f'{name}_first_block_selection.json').exists() for name in ('selected_original','second300')):
+  selected_first_blocks();time.sleep(30)
+
+def selected_first_blocks():
+ import torch
+ for name,decision in [('selected_original','original'),('second300','second')]:
+  marker=OUT/f'{name}_first_block_selection.json'
+  if marker.exists() or not ready(decision):continue
+  actors=load_actors([name]);actor=actors[name]
+  existing=json.loads((OUT/'snapshots.json').read_text())
+  compared=['original200','original375'] if decision=='original' else ['second']
+  already=any(existing[n].get('step')==actor._checkpoint_metadata['step'] for n in compared)
+  if not already:
+   for j in (3,5,10,15):
+    for index in (0,2,5,7):run_cell(2,j,'flat',index,actors)
+  rt.dump(marker,dict(status='ALREADY_EVALUATED' if already else 'FIRST_BLOCK_ONLY_COMPLETE',checkpoint=actor._checkpoint_metadata,expanded_block_rerun=False))
+  publish(f'Preserve {name} first-block selection comparison')
+
+def publish(message):
+ import subprocess
+ subprocess.run(['git','add','--',str(OUT)],check=True)
+ subprocess.run(['git','commit','-m',message],check=True)
+ subprocess.run([sys.executable,str(rt.ROOT/'scripts/push_phase4_code_backup.py')],check=True)
 if __name__=='__main__':
  try:main()
  except BaseException as e:
