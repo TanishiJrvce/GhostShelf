@@ -2,6 +2,13 @@
 import torch
 from phase4_menu_economics import local_economics
 from phase4_single import normalize_context
+def supervised_or_zero(actor,world,stock,price,target,accepted):
+ """Eligibility masks ONLY this optional loss, never policy/history inputs."""
+ if not accepted:
+  return next(actor.parameters()).sum()*0.,dict(supervised_applied=False,reason='Rejected projection; policy and posterior losses remain applicable')
+ value,detail=loss(actor,world,stock,price,target)
+ return value,dict(detail,supervised_applied=True)
+
 def loss(actor,world,stock,price,target):
  if len(stock)!=1:raise ValueError('One ragged projection state per call; average across states outside')
  local=local_economics(world,stock,price);features=actor.features(world,stock,price,local)

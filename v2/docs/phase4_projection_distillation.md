@@ -1,5 +1,13 @@
 # Projection-distillation pilot — owner authorized
 
+## Required reports before GPU training
+
+The unchanged full2a build continues. `report_phase4_distillation_rejections.py --wait` waits for COMPLETE, then reads the target database without modifying it. It reports rejection counts/fractions by world, candidate-K bin(0,0<K<=1,1<K<=2,K>2), current-stock earliest-runout tie, price regime and their cross-tabulation. Worlds strictly above5% rejection are flagged. Since a fit covers an entire basket distribution, post-order ties are not a single binary fit label: a separate exact-policy-weighted tied/untied report uses fractional fit equivalents. These exact-policy tie weights are computed after2a at below-normal CPU priority, preserving the running builder's timing.
+
+`conditioning_exact_solver_cpu.json` records independent exact-solver checks on two worlds at below-normal priority and one CPU thread. `world_exclusion_check.json` verifies the32 training world IDs have empty intersections with all8 evaluation and32 selection world IDs. The hard readiness check in `phase4_distillation_readiness.py` prohibits GPU training until these reports and checks pass.
+
+Projection rejection controls only the supervised G/phi term. The existing policy-agreement and posterior-KL data paths do not consult projection eligibility and must continue training on those states/histories. `supervised_or_zero` implements this narrow mask; it does not filter or replace policy/history inputs. A unit check verifies rejected-target supervision is zero while policy/history gradients remain unchanged. Sampling only accepted supervision targets is permitted; excluding rejected states from other losses is not.
+
 Previous GPU runs must not resume. Keep original400 and second300 unchanged; the new pilot alone may use GPU after CPU checks. Canary projection recovery is complete at results/p4/canary_free_projection400: earliest+phi signed displacement+0.000170155, second-runout+phi−0.000001252, network−2.302665281 on the same8 full histories. These are state-specific oracle diagnostics, not a neural recovery pass; residuals/cycle limits remain recorded.
 
 ## Targets and gauge, fixed before generation
