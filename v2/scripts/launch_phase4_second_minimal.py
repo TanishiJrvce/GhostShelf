@@ -7,7 +7,8 @@ OUT=rt.OUT/'posterior_kl_second_runout';CURRENT=rt.OUT/'posterior_kl_history'
 def read(p):return json.loads(p.read_text()) if p.exists() else {}
 def launch(stage):
  log=(OUT/f'{stage}_minimal_console.log').open('a')
- return subprocess.Popen([sys.executable,str(rt.ROOT/'scripts/train_phase4_posterior_kl_second.py'),'--stage',stage],stdout=log,stderr=subprocess.STDOUT)
+ script="import sys,runpy;sys.path.insert(0,"+repr(str(rt.ROOT/'scripts'))+");from phase4_evaluation_journal import install;install();sys.argv="+repr([str(rt.ROOT/'scripts/train_phase4_posterior_kl_second.py'),'--stage',stage])+";runpy.run_path(sys.argv[0],run_name='__main__')"
+ return subprocess.Popen([sys.executable,'-c',script],stdout=log,stderr=subprocess.STDOUT)
 def supervise(p,stage):
  peak=0
  while p.poll() is None:

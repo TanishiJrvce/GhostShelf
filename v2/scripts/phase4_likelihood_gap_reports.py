@@ -58,6 +58,8 @@ def enrich(folder,step,selection=False):
    d=json.loads(report.read_text());d['likelihood_gap_diagnostics']=result['likelihood_gap_diagnostics'];rt.dump(report,d)
 
 def main():
+ from phase4_evaluation_journal import install
+ install()
  ap=argparse.ArgumentParser();ap.add_argument('--check',action='store_true');a=ap.parse_args()
  torch.set_num_threads(1)
  if a.check:

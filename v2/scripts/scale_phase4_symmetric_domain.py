@@ -21,6 +21,8 @@ def main():
   rt.dump(OUT/f'{a.capacity}_{a.menu}_{a.products}.json',dict(status='PASS',capacity=a.capacity,menu=a.menu,J=a.products,stock_levels=2*a.capacity+1,states=len(m['states']),macro_actions=len(m['src']),seconds=m['seconds'],**memory()))
   return
  OUT.mkdir(parents=True,exist_ok=True);rows=[]
+ previous=json.loads((OUT/'table.json').read_text()).get('rows',[]) if (OUT/'table.json').exists() else []
+ completed={(r['capacity'],r['menu'],r['J']):r for r in previous}
  rt.dump(OUT/'manifest.json',dict(status='RUNNING',CPU_only=True,seconds_limit=600,memory_limit_MiB=4096,decoder_evaluation_started=False))
  for capacity in (2,3,4):
   levels=2*capacity+1;d=sum(int((capacity-l*.5)//1)+1 for l in range(levels))
@@ -33,6 +35,10 @@ def main():
     lower=edges*120/1024**2
     row=dict(capacity=capacity,menu=menu,J=j,stock_levels=levels,states=states,macro_actions=edges,min_live_array_MiB=lower)
     target=OUT/f'{capacity}_{menu}_{j}.json'
+    if (capacity,menu,j) in completed:
+     prior=completed[(capacity,menu,j)];rows.append(prior)
+     if prior['status'] in ('TIME_LIMIT','MEMORY_LIMIT','CPU_TRACK_PAUSED_TO_PRESERVE_GPU_RUN_RAM'):exceeded=True
+     continue
     if target.exists():rows.append(json.loads(target.read_text()));continue
     if lower>4096:row.update(status='NOT_RUN_PROVEN_ARRAY_MEMORY_LIMIT')
     elif exceeded:row.update(status='NOT_RUN_AFTER_SMALLER_J_RESOURCE_LIMIT')
