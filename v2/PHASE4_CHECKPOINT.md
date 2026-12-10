@@ -1,5 +1,13 @@
 # Phase 4 checkpoint
 
+10 December2026 — Requested9-run/2000-step copy sweep COMPLETE. Best mean
+network/free TV0.065566(exact-policy KL at3e-3); all tested3e-3 objectives
+remain above0.05. Owner's third diagnostic pattern holds under this setup,
+not a mathematical representation impossibility. Production remains stopped
+and unchanged; no decoder freeze or fix authorized. All45 snapshots under
+projection_distillation/overfit_sweep; earlier8.322e-6 result was free IPF,
+not a neural fit. See overfit_sweep/report.md for metrics and timing.
+
 10 December2026 — Mechanical follow-up diagnostics complete. No missing/frozen
 optimizer parameters or coordinate mismatch; phi gradients nonzero and head
 updates. Phi hidden layers unsaturated; G hidden near-bound fraction50.71%

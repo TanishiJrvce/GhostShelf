@@ -1,0 +1,99 @@
+{
+  "status": "COMPLETE",
+  "configuration": {
+    "mode": "policy_kl",
+    "lr": 0.0001,
+    "steps": 2000,
+    "states": 64,
+    "tied": 32,
+    "untied": 32,
+    "fixed_sample_sha256": "0fa3e5ab24ce07b16d19afdb18cd11882f998955d6c068397bac4eaff82fef5c",
+    "global_weight": 1.0,
+    "device": "cuda",
+    "gradient_clipping": false,
+    "Adam_betas": [
+      0.9,
+      0.999
+    ],
+    "Adam_epsilon": 1e-08,
+    "fresh_optimizer": true,
+    "initial_checkpoint": "step_000000.pt",
+    "objective": "Exact policy KL only; no G/phi targets in training",
+    "source": {
+      "run_phase4_overfit_sweep.py": "dbdebcc2386875c3e7eca588b0d8b9495f7e52b02a5e659f9b55cc9b820cfe11",
+      "phase4_overfit_sweep_data.py": "da60a47c9e5cd6399f909e0f936c9d83af0f8ac36058d656ddb8faaf3cc7bf6b"
+    },
+    "production_changed": false,
+    "policy_computation_chunk": 64
+  },
+  "metrics": [
+    {
+      "step": 0,
+      "G_RMSE_sigma": 12.70165435145519,
+      "phi_RMSE_sigma": 3.467072898239617,
+      "G_exact_probability_weighted_RMSE_sigma": 11.655115277015843,
+      "phi_exact_probability_weighted_RMSE_sigma": 4.687184002031895,
+      "mean_TV_network_free": 0.2564139455855378,
+      "mean_TV_network_exact": 0.2566191717855297,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "G_hidden_abs_ge_099_fraction": 0.4688363259668508,
+      "max_native_mass_error": 5.41748692572952e-08,
+      "diagnostic_TV_normalization_only": true
+    },
+    {
+      "step": 250,
+      "G_RMSE_sigma": 11.055536858306079,
+      "phi_RMSE_sigma": 3.4335931809001674,
+      "G_exact_probability_weighted_RMSE_sigma": 9.706583701439579,
+      "phi_exact_probability_weighted_RMSE_sigma": 4.630048397027276,
+      "mean_TV_network_free": 0.1820364792291727,
+      "mean_TV_network_exact": 0.18235025177533878,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "G_hidden_abs_ge_099_fraction": 0.5953901933701657,
+      "max_native_mass_error": 6.761325761495129e-07,
+      "diagnostic_TV_normalization_only": true
+    },
+    {
+      "step": 500,
+      "G_RMSE_sigma": 10.257909756641343,
+      "phi_RMSE_sigma": 3.327387728943265,
+      "G_exact_probability_weighted_RMSE_sigma": 8.222438475482258,
+      "phi_exact_probability_weighted_RMSE_sigma": 4.419929170256906,
+      "mean_TV_network_free": 0.16624562607598115,
+      "mean_TV_network_exact": 0.16628242479059813,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "G_hidden_abs_ge_099_fraction": 0.5773480662983426,
+      "max_native_mass_error": 1.821413254887716e-06,
+      "diagnostic_TV_normalization_only": true
+    },
+    {
+      "step": 1000,
+      "G_RMSE_sigma": 9.666620639446224,
+      "phi_RMSE_sigma": 3.1419879133262687,
+      "G_exact_probability_weighted_RMSE_sigma": 5.076972710003949,
+      "phi_exact_probability_weighted_RMSE_sigma": 3.96841970819114,
+      "mean_TV_network_free": 0.13727921352500871,
+      "mean_TV_network_exact": 0.13760414674768134,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "G_hidden_abs_ge_099_fraction": 0.5779523480662984,
+      "max_native_mass_error": 3.6060473085353095e-06,
+      "diagnostic_TV_normalization_only": true
+    },
+    {
+      "step": 2000,
+      "G_RMSE_sigma": 10.515384325615633,
+      "phi_RMSE_sigma": 2.8927155532861764,
+      "G_exact_probability_weighted_RMSE_sigma": 3.8637213602222285,
+      "phi_exact_probability_weighted_RMSE_sigma": 3.2916411910349916,
+      "mean_TV_network_free": 0.1127626450312057,
+      "mean_TV_network_exact": 0.11294731520672618,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "G_hidden_abs_ge_099_fraction": 0.5879661602209945,
+      "max_native_mass_error": 5.633326927712012e-06,
+      "diagnostic_TV_normalization_only": true
+    }
+  ],
+  "seconds": 161.83126599999378,
+  "update_median_seconds": 0.07985859999462264,
+  "update_max_seconds": 0.1389357000007294
+}

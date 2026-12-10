@@ -1,5 +1,19 @@
 # Current continuation
 
+10 December2026 — Nine-case isolated overfit sweep COMPLETE,2000 steps each.
+Best final mean network/free TV0.065566(policy KL; LR3e-3); no case below0.05
+or near1e-3. All3e-3 cases exceed0.05, matching the owner's third pattern
+under this64-state/2000-step setup. Squared/Huber are not rescued by higher
+LR; policy KL improves choices but still misses the free-fit scale.
+Achieved free/exact reference on the SAME64 states0.002134. All45 requested snapshots,
+plain/exact-weighted G/phi RMSE and G saturation shares are preserved.
+Actual summed successful run time13.08min; first timed case49.49s, projection
+reported before continuation15.93–19.91min. One Windows metadata replacement
+error resumed policy-KL1e-3 from saved1000 with optimizer state unchanged.
+Only diagnostic metadata retry was added; numerical/production code unchanged.
+No candidate promoted, no production fix adopted. Full report:
+results/p4/projection_distillation/overfit_sweep/report.md.
+
 10 December2026 — Owner-authorized nine-case OVERFIT SWEEP on isolated update0
 copies is running; production remains stopped/unchanged. Same64 fixed states,
 LR1e-4/1e-3/3e-3 crossed with squared G/phi, Huber10 residual loss, exact-policy

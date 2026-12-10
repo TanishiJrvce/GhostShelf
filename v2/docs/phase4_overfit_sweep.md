@@ -49,7 +49,8 @@ errors use the same fixed gauge as before. For phi, exact probability weights
 are the joint-policy masses of each (minimum,own-cover) category, separately
 per product. Average squared errors equally over states, then take the root.
 TV is reported against both the free-fit and exact policies, with the
-free/exact floor on THESE64 states separately recorded. Native probability
+achieved free/exact reference on THESE64 states separately recorded; this
+is not a certified minimum-TV lower bound. Native probability
 mass residuals are exposed; normalized energies are used for diagnostic TV.
 G hidden near-saturation means|tanh|>=0.99 on valid target-minimum queries.
 
