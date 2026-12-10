@@ -1,5 +1,7 @@
 # Current continuation
 
+Posterior-only step325 fixed40-world probes measured; see results/p4/posterior_kl_second_runout/probe_reports/step_000325.report.json. Same baseline200; no final gate claim.
+
 Posterior-only step300 fixed40-world probes measured; see results/p4/posterior_kl_second_runout/probe_reports/step_000300.report.json. Same baseline200; no final gate claim.
 
 Posterior-only step275 fixed40-world probes measured; see results/p4/posterior_kl_second_runout/probe_reports/step_000275.report.json. Same baseline200; no final gate claim.
