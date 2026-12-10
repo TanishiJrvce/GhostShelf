@@ -1,0 +1,17 @@
+# Projection-distillation pilot — owner authorized
+
+Previous GPU runs must not resume. Keep original400 and second300 unchanged; the new pilot alone may use GPU after CPU checks. Canary projection recovery is complete at results/p4/canary_free_projection400: earliest+phi signed displacement+0.000170155, second-runout+phi−0.000001252, network−2.302665281 on the same8 full histories. These are state-specific oracle diagnostics, not a neural recovery pass; residuals/cycle limits remain recorded.
+
+## Targets and gauge, fixed before generation
+
+Generate targets only for32 three-product training worlds, selected deterministically from the existing training cache before looking at target errors. Exclude1550931–1550934,1551931–1551934 and every selection/final world. Cover the full K×consumption grids and document sampled state support. No validation-history target may enter training.
+
+Target energies are in sigma units, the negative of the fitted IPF logit potentials. For each state/candidate and each feasible earliest minimum, centre each product's phi uniformly over its distinct feasible own-cover categories. Absorb those constants into G, then subtract G at the largest feasible minimum. This leaves the policy unchanged up to one global log-normalizer. Centre network predictions by the same convention before computing supervised loss; comparing raw unidentifiable potentials is invalid. Complete product-separable feasibility is essential to this convention. Save feasible category masks, gauge-fixed targets, exact economic state inputs, solver hashes and residuals.
+
+Target-quality requirements, separate from recovery gate: maximum absolute marginal residual<=1e-8 AND maximum log-marginal residual<=1e-5. Reject and count a fit failing either requirement (including cycle-limit failures); never drop or prune menu actions. Report rejection by world, K, usage and state/price so target filtering cannot silently narrow training coverage. K0 target is exactly zero and has its independent-limit precision check. Timings and accepted/rejected counts must be reported at2a before GPU training.
+
+## Conditioning and training contract
+
+Expose exact independent single-product reorder probability, state-conditional expected weeks through the next reorder, and current stock/usage cover as per-product inputs to G/phi conditioning. Specify hitting-time convention and solve it from the existing single-product policy; do not substitute1/order probability for a state-dependent cycle calculation. Existing features already contain an independent reorder-probability summary, so the direct per-product phi path and the additional cycle clock must be explicit. K0 identity, physical-pack odds, full menus and money/sigma scaling remain exact.
+
+Warm-start original400. New conditioning paths must initially preserve its outputs. Fit the gauge-fixed potential loss alongside existing policy agreement and terminal joint-posterior KL. Choose the supervised coefficient from the initial coupling-parameter gradient norm relative to policy loss; record both norms and the resulting coefficient before training. Check CPU first, then GPU alone with precision/runtime/memory preflight. All target/probe/selection worlds remain disjoint. Evaluate the excluded8 original156 worlds after a short run and compare pooled K RMS displacement to0.702875 and their free-projection results. Report2d before extending; a substantial improvement triggers the unchanged32-world selection. No primary gate revision.

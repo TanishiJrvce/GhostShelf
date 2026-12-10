@@ -63,7 +63,7 @@ def state_fit(db,record,price,stock,kind,key):
  save_state(db,key,fitted,valid);return valid,fitted['logs'],{k:fitted[k] for k in ('TV','cycles','marginal_residual','log_marginal_residual','converged','zero_K')}
 
 def one_world(row,db,kind,pilot=False):
- seed=row['seed'];g=cohort(seed,3,row['histories'],'cpu','training_history');path=OUT/'worlds'/f'{seed}_{kind}.json'
+ seed=row['seed'];g=cohort(seed,3,row['histories'],'cpu',row.get('role','training_history'));path=OUT/'worlds'/f'{seed}_{kind}.json'
  if path.exists():return
  exact=[];projected=[];diagnostics=[];start=time.perf_counter()
  for candidate,record in enumerate(g['records']):
@@ -78,7 +78,12 @@ def one_world(row,db,kind,pilot=False):
   projected.append(score_observations(torch.tensor(scores,dtype=torch.float64),plan,prefixes=(156,))[0].numpy());exact.append(record['exact'][156][0].numpy())
   rt.dump(OUT/'progress.json',dict(label=LABEL,seed=seed,family=kind,candidates_done=candidate+1,candidates_total=len(g['records']),fitted_query_states=len(diagnostics),seconds=time.perf_counter()-start))
  e,n=np.stack(exact,-1),np.stack(projected,-1);em,nm=means(e,n,g['coordinates'])
- network=json.loads((rt.OUT/'diagnostics_original400_seen_distance/seen_bias.json').read_text());nn=next(r for r in network['rows'] if r['seed']==seed)
+ if row.get('role')=='selection':
+  with np.load(rt.OUT/f'diagnostics_original400/curves/{seed}.npz',allow_pickle=False) as cached:
+   ne,nn_=means(cached['exact_joint'],cached['neural_joint'],g['coordinates'])
+  nn=dict(neural_mean_K=float(nn_.mean()),signed_displacement=float((nn_-ne).mean()))
+ else:
+  network=json.loads((rt.OUT/'diagnostics_original400_seen_distance/seen_bias.json').read_text());nn=next(r for r in network['rows'] if r['seed']==seed)
  result=dict(label=LABEL,seed=seed,family=kind,histories=g['histories'],weeks=156,truth_K=g['truth'][1],exact_posterior_mean_K=float(em.mean()),free_posterior_mean_K=float(nm.mean()),network400_posterior_mean_K=nn['neural_mean_K'],exact_displacement_vs_exact=0.,free_signed_displacement=float((nm-em).mean()),free_RMS_displacement=float(np.sqrt(np.mean((nm-em)**2))),network400_signed_displacement=nn['signed_displacement'],per_history_exact=em.tolist(),per_history_free=nm.tolist(),max_projection_TV=max(r['TV'] for r in diagnostics),mean_projection_TV=float(np.mean([r['TV'] for r in diagnostics])),max_marginal_residual=max(r['marginal_residual'] for r in diagnostics),max_log_marginal_residual=max(r['log_marginal_residual'] for r in diagnostics),unconverged_query_states=sum(not r['converged'] and not r['zero_K'] for r in diagnostics),max_cycles=max(r['cycles'] for r in diagnostics),zero_K_max_TV=max((r['TV'] for r in diagnostics if r['zero_K']),default=0.),seconds=time.perf_counter()-start,scope='Free potentials depend on full state and candidate world; optimistic capacity oracle. IPF optimizes action agreement, not history recovery. Nonconverged fits cannot establish a representation limit.')
  rt.dump(path,result);print(json.dumps(result),flush=True)
 

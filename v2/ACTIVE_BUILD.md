@@ -1,5 +1,7 @@
 # Current continuation
 
+10 December2026 — OWNER SUPERSEDING GPU PRIORITY: do not resume either previous GPU training run. Original400 is complete; second trainer stopped at reported342, retaining all saved states and the designated300 comparator. Preserve original checkpoint400 and second checkpoint300. Distillation pilot alone may use GPU, after CPU dry run. Canary free-projection recovery remains CPU-only. The older emergency resume instructions for previous GPU training are superseded. See results/p4/posterior_kl_second_runout/owner_distillation_stop.json.
+
 Posterior-only step325 fixed40-world probes measured; see results/p4/posterior_kl_second_runout/probe_reports/step_000325.report.json. Same baseline200; no final gate claim.
 
 Posterior-only step300 fixed40-world probes measured; see results/p4/posterior_kl_second_runout/probe_reports/step_000300.report.json. Same baseline200; no final gate claim.
