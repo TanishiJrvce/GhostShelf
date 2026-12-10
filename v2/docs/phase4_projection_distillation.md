@@ -1,5 +1,82 @@
 # Projection-distillation pilot — owner authorized
 
+## Global supervised weight and tied-state reporting — before pilot training
+
+The initial gradient calibration fixes ONE global supervised coefficient at
+0.012883068269834128. The policy-objective gradient norm is1.2877867697955574;
+the raw gauge-fixed supervised gradient norm is99.9596325054744. Their ratio
+sets the coefficient, giving a weighted supervised norm equal to the policy
+norm. Calibration uses one accepted positive-K state per each of32 training
+worlds; training samples include K0. The coefficient stays fixed throughout
+the pilot. These are actor coupling/conditioning parameters; no value-level
+network is trained.
+
+Every sampled supervised state has the same1/32 coefficient, regardless of
+CURRENT-stock ties. The tie flag is calculated after sampling and is used
+only for reporting. Existing target-quality rejection is the only eligibility
+mask for this term; it does not remove anything from policy or posterior losses.
+The CPU/GPU preflights explicitly record `tied_and_untied_weights_identical`.
+
+The CPU gradient dry run passed in93.999s overall, with71.347s for its full
+three-product joint-loss update and1229MiB peak process memory. GPU gradient
+dry runs passed:10.551s for the two-product update and48.147s for three
+products,272.999MiB peak allocated /356MiB reserved GPU memory,1985MiB peak
+process memory. These timings include loss/gradient evaluation, not Adam or
+checkpoint I/O. Supervised CPU/GPU loss absolute difference4.16132e-6 and
+gradient relative difference1.64778e-7 pass the preregistered preflight bounds.
+The two full156 three-product history KL differences are2.43997e-7 and
+1.81723e-6. Float64 filters/likelihoods, highest FP32 matmul precision and no
+AMP remain in force. These are implementation checks, not recovery results.
+
+`phase4_distillation_evaluation.py` pins16 attempted states per current-stock
+tie stratum per world, for all32 training and8 held-out worlds. Candidate and
+price draws are uniform; stocks are uniform within the requested stratum.
+Sampling is identical for both splits and fixed before training. These
+reporting strata DO NOT alter the training sampler or loss. Quality-rejected
+attempts are counted, never replaced; missing strata are explicitly counted.
+Each report gives G RMSE and phi RMSE in sigma units separately for tied and
+untied states, accepted/rejected denominators, per-world MSE and an equally
+weighted aggregate across represented worlds. The locked decision rule is
+included in the same JSON report. This finite state sample is a diagnostic,
+not an estimate over all feasible states or a new acceptance gate.
+
+The short pilot budget is fixed at100 updates BEFORE post-training recovery.
+Warm start is original400, fresh Adam(lr1e-4), clipping norm10, unchanged
+policy/matched-pair and terminal full156 posterior-KL losses. The existing
+three-product history schedule averages two worlds at aggregate weight2;
+the two-product schedule uses one world at weight1. Four updates per basket
+size alternate. The matched-K penalty remains every25 updates. Refresh the
+policy pool after100 updates, beginning with fresh block4. Save actor,
+optimizer and all RNG states after every completed update in this isolated
+directory. An additional CPU test exercises the actual Adam update and
+checkpoint roundtrip. The measured GPU gradient costs suggest roughly50
+minutes for100 updates, excluding pool preparation, checkpoint overhead,
+the scheduled penalty and final recovery/selection. No previous GPU run is
+resumed. After100 updates, evaluate all8 excluded worlds and the canary,
+report the four tied/untied error strata, then apply the locked owner rule
+above without changing its thresholds.
+
+Owner additions recorded before training: the designated result is the FINAL
+update100 checkpoint. Neither the eight held-out worlds nor the canary is
+evaluated on intermediate pilot checkpoints, or used to choose between them.
+The reporting-only free targets were prepared before training, but there is
+no update0 network evaluation on these worlds. Update100 reports also include
+the SAME four two-product held-out probe worlds, eight histories each, compared
+with original400 mean-world K RMS displacement0.505242997664712. Report failure
+above the owner's approximate0.56 ceiling and give the fractional change;
+the unrounded10%-increase reference is0.5557672974311832. This is a separate
+no-regression check even if three products improve. Use the historical mean
+of per-world RMS statistic, rather than silently substituting pooled RMS.
+
+If update100 has0.25<d<=0.50, the already-required32-world selection is still
+reported. The owner also authorizes an extension FROM that saved pilot state,
+including Adam and all RNG states. Announce the extra updates and measured
+time estimate before resuming; do not warm-start original400 again. Keep the
+update100 result intact and label any extension result separately. The
+trainer accepts an explicitly announced `--target-updates` with `--resume`
+only after the update100 result qualifies. No extension budget has yet been
+chosen. The original decision-rule JSON and its thresholds are unchanged.
+
 ## LOCKED owner evaluation rule — recorded10 December2026,10:07:31 IST
 
 Recorded before distillation training or post-distillation evaluation. Authoritative machine-readable copy: `results/p4/projection_distillation/evaluation_decision_rule.json`. Do not revise after seeing results. This supersedes the earlier generic phrase "substantial improvement" below.

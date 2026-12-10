@@ -1,5 +1,27 @@
 # Current continuation
 
+10 December2026 — Projection-distillation preflights PASS: one global supervised
+weight0.012883068269834128; identical1/32 state coefficients for tied and untied
+current stocks. Only the existing target-quality mask excludes supervised fits;
+policy/posterior data remain intact. CPU gradient dry run93.999s; GPU gradient
+updates10.551s(J2) /48.147s(J3); allocated GPU peak273MiB. Supervised CPU/GPU
+loss difference4.16132e-6 and relative gradient difference1.64778e-7. These
+are preflight checks, not a recovery pass. See projection_distillation files.
+
+Owner-locked pilot protocol: final update100 is THE designated checkpoint;
+no intermediate evaluation of the eight held-out worlds or canary for choosing
+weights. Train100 updates from original400 with fresh Adam; save weights,
+optimizer and RNG after every update. Report gauge-fixed sigma-unit G/phi
+errors for training/held-out crossed with current-stock tied/untied strata.
+Fixed reporting sample is separate from training weighting. At final100,
+also compare the same four two-product held-out worlds with original400
+mean-world K RMS0.505242997664712; above the owner ceiling0.56 fails the
+two-product no-regression check. The original d thresholds and canary rule
+remain unchanged. A result0.25<d<=0.50 authorizes extending FROM update100's
+saved Adam/RNG state only after reporting the extra updates/time. Keep the
+update100 result intact; no extension budget chosen yet. Entry point:
+scripts/train_phase4_distillation.py. Neither previous GPU job may resume.
+
 10 December2026,10:07:31 IST — Owner locked distillation decision rule BEFORE training/evaluation: d<=0.25 triggers32-world selection;0.25<d<=0.50 also triggers selection but is partial improvement/not expected to pass;d>0.50 prohibits selection and requires per-world displacement plus training-vs-held-out supervised error. Every outcome reports canary1740946(8histories; exact mean2.302665; literal zero estimate fails), signed8-world bias and sigma-unit G/phi errors. Do not revise after results. See docs/phase4_projection_distillation.md and results/p4/projection_distillation/evaluation_decision_rule.json. Original scientific gate unchanged.
 
 10 December2026 — OWNER SUPERSEDING GPU PRIORITY: do not resume either previous GPU training run. Original400 is complete; second trainer stopped at reported342, retaining all saved states and the designated300 comparator. Preserve original checkpoint400 and second checkpoint300. Distillation pilot alone may use GPU, after CPU dry run. Canary free-projection recovery remains CPU-only. The older emergency resume instructions for previous GPU training are superseded. See results/p4/posterior_kl_second_runout/owner_distillation_stop.json.

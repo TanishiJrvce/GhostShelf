@@ -28,4 +28,4 @@ def loss(actor,world,stock,price,target):
  gtarget=torch.as_tensor(target['G'],device=stock.device,dtype=torch.float64)
  phi_loss=torch.stack([(value-torch.as_tensor(target[f'phi{i}'],device=stock.device,dtype=torch.float64)).square().mean() for i,value in enumerate(phis)]).mean()
  g_loss=(g-gtarget).square().mean()
- return .5*(g_loss+phi_loss),dict(G_MSE=float(g_loss.detach()),phi_MSE=float(phi_loss.detach()),units='sigma',gauge='G(max minimum)=0; per-product phi uniform conditional centring')
+ return .5*(g_loss+phi_loss),dict(G_MSE=float(g_loss.detach()),phi_MSE=float(phi_loss.detach()),G_RMSE=float(g_loss.detach().sqrt()),phi_RMSE=float(phi_loss.detach().sqrt()),potential_units='sigma',MSE_units='sigma_squared',gauge='G(max minimum)=0; per-product phi uniform conditional centring')
