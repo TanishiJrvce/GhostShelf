@@ -1,0 +1,59 @@
+{
+  "status": "COMPLETE",
+  "rows": [
+    {
+      "model": "tanh_baseline",
+      "outputs": [
+        {
+          "beyond_fraction": 0.0,
+          "inputs": 1000,
+          "max_abs_G": 7.351804995135909,
+          "max_abs_phi": 48.0746610665027
+        },
+        {
+          "beyond_fraction": 0.1,
+          "inputs": 1000,
+          "max_abs_G": 6.673748169407079,
+          "max_abs_phi": 48.0750415943287
+        }
+      ]
+    },
+    {
+      "model": "SiLU_lr1e-03",
+      "outputs": [
+        {
+          "beyond_fraction": 0.0,
+          "inputs": 1000,
+          "max_abs_G": 3.3155773645366837,
+          "max_abs_phi": 138.23921862943672
+        },
+        {
+          "beyond_fraction": 0.1,
+          "inputs": 1000,
+          "max_abs_G": 3.3871616696473676,
+          "max_abs_phi": 140.03729926215277
+        }
+      ]
+    },
+    {
+      "model": "SiLU_lr3e-03",
+      "outputs": [
+        {
+          "beyond_fraction": 0.0,
+          "inputs": 1000,
+          "max_abs_G": 5.485768652736324,
+          "max_abs_phi": 2033.8828607253085
+        },
+        {
+          "beyond_fraction": 0.1,
+          "inputs": 1000,
+          "max_abs_G": 5.631451084747691,
+          "max_abs_phi": 2106.6975308641977
+        }
+      ]
+    }
+  ],
+  "scope": "Physical transformed head-input box edges; learned latent and independent-policy conditioning retained from fixed training states. This is a computational head stress test, not a feasible-world extrapolation validation.",
+  "clamp": "Same fixed physical bounds as training; latent coordinates unbounded by design",
+  "gate": "maximum design K/sigma=80, gate80/81"
+}

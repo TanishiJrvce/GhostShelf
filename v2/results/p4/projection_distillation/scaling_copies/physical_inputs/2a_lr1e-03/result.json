@@ -1,0 +1,134 @@
+{
+  "status": "COMPLETE",
+  "configuration": {
+    "variant": "2a",
+    "lr": 0.001,
+    "steps": 2000,
+    "loss": "exact-policy KL only",
+    "full_batch": 64,
+    "gradient_clipping": false,
+    "target_TV": 0.02,
+    "Adam_betas": [
+      0.9,
+      0.999
+    ],
+    "Adam_epsilon": 1e-08,
+    "production_changed": false
+  },
+  "metrics": [
+    {
+      "step": 0,
+      "G_RMSE_sigma": 12.70165435145519,
+      "phi_RMSE_sigma": 3.467072898239617,
+      "G_exact_probability_weighted_RMSE_sigma": 11.655115277015843,
+      "phi_exact_probability_weighted_RMSE_sigma": 4.687184002031895,
+      "mean_TV_network_free": 0.2564139455855378,
+      "mean_TV_network_exact": 0.2566191717855297,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "G_hidden_abs_ge_099_fraction": 0.4688363259668508,
+      "max_native_mass_error": 5.41748692572952e-08,
+      "diagnostic_TV_normalization_only": true,
+      "hidden_saturation": {
+        "G_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.4688363259668508
+        },
+        "phi_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.0
+        },
+        "phi_3": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.0
+        }
+      },
+      "parameter_count": 62066
+    },
+    {
+      "step": 500,
+      "G_RMSE_sigma": 9.036416936316204,
+      "phi_RMSE_sigma": 2.6870248903037792,
+      "G_exact_probability_weighted_RMSE_sigma": 3.046356954867292,
+      "phi_exact_probability_weighted_RMSE_sigma": 2.4467869515032437,
+      "mean_TV_network_free": 0.11017130621450504,
+      "mean_TV_network_exact": 0.1103904659500677,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "G_hidden_abs_ge_099_fraction": 0.5887430939226519,
+      "max_native_mass_error": 7.79997891386941e-06,
+      "diagnostic_TV_normalization_only": true,
+      "hidden_saturation": {
+        "G_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.5887430939226519
+        },
+        "phi_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.0
+        },
+        "phi_3": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.8733552631578947
+        }
+      },
+      "parameter_count": 62066
+    },
+    {
+      "step": 1000,
+      "G_RMSE_sigma": 11.745134750315065,
+      "phi_RMSE_sigma": 2.950767291148232,
+      "G_exact_probability_weighted_RMSE_sigma": 8.91186294456389,
+      "phi_exact_probability_weighted_RMSE_sigma": 1.581231928606353,
+      "mean_TV_network_free": 0.07599038891823734,
+      "mean_TV_network_exact": 0.07632481119735758,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "G_hidden_abs_ge_099_fraction": 0.5873618784530387,
+      "max_native_mass_error": 1.585381474833447e-05,
+      "diagnostic_TV_normalization_only": true,
+      "hidden_saturation": {
+        "G_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.5873618784530387
+        },
+        "phi_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.0028866809881847475
+        },
+        "phi_3": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.9016514500537056
+        }
+      },
+      "parameter_count": 62066
+    },
+    {
+      "step": 2000,
+      "G_RMSE_sigma": 10.217746284314373,
+      "phi_RMSE_sigma": 2.876228399602538,
+      "G_exact_probability_weighted_RMSE_sigma": 5.467425378480902,
+      "phi_exact_probability_weighted_RMSE_sigma": 1.6556500716470306,
+      "mean_TV_network_free": 0.06869975372378131,
+      "mean_TV_network_exact": 0.06903275835913805,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "G_hidden_abs_ge_099_fraction": 0.5958218232044199,
+      "max_native_mass_error": 1.0688981058715186e-05,
+      "diagnostic_TV_normalization_only": true,
+      "hidden_saturation": {
+        "G_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.5958218232044199
+        },
+        "phi_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.0007048872180451127
+        },
+        "phi_3": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.9145575993555317
+        }
+      },
+      "parameter_count": 62066
+    }
+  ],
+  "seconds": 239.00510910000594,
+  "median_update_seconds": 0.11883499999385094
+}

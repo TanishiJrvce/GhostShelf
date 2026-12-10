@@ -1,0 +1,137 @@
+{
+  "status": "COMPLETE",
+  "configuration": {
+    "variant": "wide2",
+    "lr": 0.001,
+    "steps": 2000,
+    "loss": "exact-policy KL only",
+    "full_batch": 64,
+    "gradient_clipping": false,
+    "Adam_betas": [
+      0.9,
+      0.999
+    ],
+    "Adam_epsilon": 1e-08,
+    "initialization": "2b",
+    "production_changed": false,
+    "target_TV": 0.02,
+    "layer_structure": {
+      "G": "Sequential(\n  (0): ScaledLinear(in_features=68, out_features=128, bias=True)\n  (1): SiLU()\n  (2): Linear(in_features=128, out_features=1, bias=True)\n)",
+      "phi": "Sequential(\n  (0): ScaledLinear(in_features=104, out_features=128, bias=True)\n  (1): SiLU()\n  (2): Linear(in_features=128, out_features=128, bias=True)\n  (3): SiLU()\n  (4): Linear(in_features=128, out_features=1, bias=True)\n)"
+    },
+    "widening": "Old blocks retained; new output connections zero, new hidden units random",
+    "deep_initialization": null
+  },
+  "metrics": [
+    {
+      "step": 0,
+      "G_RMSE_sigma": 13.87041813847313,
+      "phi_RMSE_sigma": 3.4696146726313932,
+      "G_exact_probability_weighted_RMSE_sigma": 10.879815783955022,
+      "phi_exact_probability_weighted_RMSE_sigma": 4.690570316630179,
+      "mean_TV_network_free": 0.28317553729812506,
+      "mean_TV_network_exact": 0.28386792606532907,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "max_native_mass_error": 8.416854013759689e-08,
+      "diagnostic_TV_normalization_only": true,
+      "hidden_saturation": {
+        "G_1": {
+          "activation": "SiLU",
+          "saturation_fraction": 0.0
+        },
+        "phi_1": {
+          "activation": "SiLU",
+          "saturation_fraction": 0.0
+        },
+        "phi_3": {
+          "activation": "SiLU",
+          "saturation_fraction": 0.0
+        }
+      },
+      "parameter_count": 85874
+    },
+    {
+      "step": 500,
+      "G_RMSE_sigma": 11.964763474067366,
+      "phi_RMSE_sigma": 2.7129980069384008,
+      "G_exact_probability_weighted_RMSE_sigma": 10.429219713724542,
+      "phi_exact_probability_weighted_RMSE_sigma": 1.816426467742177,
+      "mean_TV_network_free": 0.08249942121522455,
+      "mean_TV_network_exact": 0.08311932383404057,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "max_native_mass_error": 5.244467617115944e-05,
+      "diagnostic_TV_normalization_only": true,
+      "hidden_saturation": {
+        "G_1": {
+          "activation": "SiLU",
+          "saturation_fraction": 0.0025466160220994475
+        },
+        "phi_1": {
+          "activation": "SiLU",
+          "saturation_fraction": 0.008190118152524167
+        },
+        "phi_3": {
+          "activation": "SiLU",
+          "saturation_fraction": 0.013921522556390977
+        }
+      },
+      "parameter_count": 85874
+    },
+    {
+      "step": 1000,
+      "G_RMSE_sigma": 12.723443698993353,
+      "phi_RMSE_sigma": 2.608764539575751,
+      "G_exact_probability_weighted_RMSE_sigma": 8.96149962835069,
+      "phi_exact_probability_weighted_RMSE_sigma": 1.5853908895887359,
+      "mean_TV_network_free": 0.05159409060178315,
+      "mean_TV_network_exact": 0.051774093704792995,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "max_native_mass_error": 7.251746164382844e-05,
+      "diagnostic_TV_normalization_only": true,
+      "hidden_saturation": {
+        "G_1": {
+          "activation": "SiLU",
+          "saturation_fraction": 0.0071650552486187844
+        },
+        "phi_1": {
+          "activation": "SiLU",
+          "saturation_fraction": 0.00516078141783029
+        },
+        "phi_3": {
+          "activation": "SiLU",
+          "saturation_fraction": 0.02631578947368421
+        }
+      },
+      "parameter_count": 85874
+    },
+    {
+      "step": 2000,
+      "G_RMSE_sigma": 10.778135835900692,
+      "phi_RMSE_sigma": 2.3402184193371753,
+      "G_exact_probability_weighted_RMSE_sigma": 7.140857636591682,
+      "phi_exact_probability_weighted_RMSE_sigma": 1.0436872021936,
+      "mean_TV_network_free": 0.034988951287314246,
+      "mean_TV_network_exact": 0.03544350784342602,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "max_native_mass_error": 4.806605608087544e-05,
+      "diagnostic_TV_normalization_only": true,
+      "hidden_saturation": {
+        "G_1": {
+          "activation": "SiLU",
+          "saturation_fraction": 0.026027279005524862
+        },
+        "phi_1": {
+          "activation": "SiLU",
+          "saturation_fraction": 0.004598549946294307
+        },
+        "phi_3": {
+          "activation": "SiLU",
+          "saturation_fraction": 0.03175349087003222
+        }
+      },
+      "parameter_count": 85874
+    }
+  ],
+  "seconds": 353.7514421000087,
+  "median_update_seconds": 0.1765711499901954
+}
