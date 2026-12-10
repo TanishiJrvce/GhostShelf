@@ -1,5 +1,16 @@
 # Current continuation
 
+10 December2026 — Owner-authorized nine-case OVERFIT SWEEP on isolated update0
+copies is running; production remains stopped/unchanged. Same64 fixed states,
+LR1e-4/1e-3/3e-3 crossed with squared G/phi, Huber10 residual loss, exact-policy
+KL only;2000 steps each, no other losses or clipping. Report0/250/500/1000/2000.
+CPU/GPU full-batch checks PASS(all objective gradient differences<4.57e-7).
+First full squared-loss LR1e-3 run took49.49s; total15.93–19.91min projection
+was reported BEFORE starting the remaining eight. First final TV.154302;
+Huber LR1e-3 final TV.145601. All cases preserve their own saved copies.
+Earlier8.322e-6 capacity result was a free IPF projection(up to100 cycles),
+not Adam/neural fitting. See docs/phase4_overfit_sweep.md. No fix adopted.
+
 10 December2026 — Owner's four mechanical checks COMPLETE; no fix adopted.
 All29 parameters are trainable/in Adam at LR1e-4 throughout; no scheduler.
 Grouped gradients reach phi; phi head changed1.827% from0 to100. Direct oracle
