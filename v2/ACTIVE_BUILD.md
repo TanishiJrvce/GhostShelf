@@ -1,5 +1,17 @@
 # Current continuation
 
+10 December2026 — Distillation final update100 COMPLETE and STOPPED per locked
+rule. Three-product pooled K RMS displacement0.687784673 vs original400
+0.702875254 (2.147% reduction); above0.50, so NO32-world selection or extension.
+Two-product mean-world RMS0.481113472 vs0.505242998 passes no-regression.
+Canary neural meanK1.6497e-8 vs exact2.302665390: not literally zero, but still
+collapsed near zero; no recovery claim. Mean signed eight-world bias+0.208753.
+Training/held-out G/phi errors remain substantial; tied phi errors are larger,
+but errors are not limited to ties. All101 pilot checkpoints and all13 world
+recovery results are durable. No previous GPU job resumed; no new run started.
+See results/p4/projection_distillation/pilot_result_report.md and summary JSON.
+Phase4 remains incomplete; this measured pilot does not authorize freezing.
+
 10 December2026,12:29:43 IST — New distillation pilot launched (PID33900),
 exclusively on GPU. Verified CPU Adam step and checkpoint roundtrip PASS.
 Initial pilot checkpoint0 is saved; preparing fresh policy block4 before
