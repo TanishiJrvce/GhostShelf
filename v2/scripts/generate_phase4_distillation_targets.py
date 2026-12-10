@@ -115,7 +115,8 @@ def main():
     group=load_group(w)
     for index in range(w['candidates']):generate_candidate(db,w,index,group)
    rows=[dict(seed=seed,accepted=accepted,count=count) for seed,accepted,count in db.execute('SELECT seed,accepted,count(*) FROM targets GROUP BY seed,accepted')]
-   rt.dump(OUT/'target_quality_report.json',dict(status='COMPLETE',worlds=32,counts=rows,seconds=time.perf_counter()-start))
+   per_candidate=[dict(seed=seed,candidate=candidate,price=price,accepted=accepted,count=count) for seed,candidate,price,accepted,count in db.execute('SELECT seed,candidate,price,accepted,count(*) FROM targets GROUP BY seed,candidate,price,accepted')]
+   rt.dump(OUT/'target_quality_report.json',dict(status='COMPLETE',worlds=32,counts=rows,per_candidate_and_price=per_candidate,seconds=time.perf_counter()-start))
   rt.dump(OUT/'targets_manifest.json',dict(status='PILOT_COMPLETE' if a.stage=='pilot' else 'COMPLETE',CPU_only=True,seconds=time.perf_counter()-start))
  except BaseException as e:rt.dump(OUT/'targets_manifest.json',dict(status='FAILED',error=str(e)));raise
  finally:db.close()

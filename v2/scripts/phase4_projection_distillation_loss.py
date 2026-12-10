@@ -13,7 +13,7 @@ def loss(actor,world,stock,price,target):
   values=torch.as_tensor(target[f'phi_values{item}'],device=stock.device,dtype=torch.float64)
   cover=torch.zeros((1,j,len(values)),device=stock.device,dtype=torch.float64);cover[0,item]=values[:,1]
   raw=actor.phi_selected(features,context,cover,values[:,0][None],gate)[0,item]
-  groups=torch.searchsorted(minima,values[:,0]);count=torch.zeros_like(minima).scatter_add(0,groups,torch.ones_like(raw))
+  groups=torch.searchsorted(minima,values[:,0].contiguous());count=torch.zeros_like(minima).scatter_add(0,groups,torch.ones_like(raw))
   if bool((count==0).any()):raise RuntimeError('Missing feasible phi category for a minimum')
   shift=torch.zeros_like(minima).scatter_add(0,groups,raw)/count
   phis.append(raw-shift[groups]);shifts.append(shift)
