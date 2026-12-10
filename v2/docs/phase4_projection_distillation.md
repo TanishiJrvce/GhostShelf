@@ -1,5 +1,25 @@
 # Projection-distillation pilot — owner authorized
 
+## LOCKED owner evaluation rule — recorded10 December2026,10:07:31 IST
+
+Recorded before distillation training or post-distillation evaluation. Authoritative machine-readable copy: `results/p4/projection_distillation/evaluation_decision_rule.json`. Do not revise after seeing results. This supersedes the earlier generic phrase "substantial improvement" below.
+
+Primary metric d is pooled K RMS displacement from exact inference over32 histories: the same4 full156-week histories in each of1550931–1550934 and1551931–1551934. Owner baselines: step400 network0.703; free fit approximately0.002–0.003. Measured baselines are network0.702875254, free earliest0.003493044, free second0.001610809.
+
+| Locked condition | Classification | Action |
+|---|---|---|
+| d<=0.25 | Consistent with the10% gate | Run full32-world selection |
+| 0.25<d<=0.50 | Partial improvement | Still run full32-world selection; report not expected to pass |
+| d>0.50 | No meaningful gain | Do not run selection. Report per-world displacement and supervised training-vs-held-out G/phi errors to distinguish underfitting from generalisation failure. |
+
+Secondary checks in EVERY case:
+
+1. Canary1740946, excluded from training: K inference on its8 histories, each estimate and mean compared with exact2.302665. Any estimate exactly0 is a failure, regardless of d. Use literal equality; do not invent a near-zero acceptance cutoff. Running a selection for a low-d model does not erase canary failure.
+2. Signed bias on each of the8 worlds and their mean, checking whether upward bias remains.
+3. Gauge-fixed supervised G/phi error in sigma units on training versus the8 held-out worlds, reporting denominators and rejected fits.
+
+Owner rationale: exact three-product MSE approximately0.55,10% approximately0.055, sqrt approximately0.23; operational cutoff fixed at0.25. These are selection-trigger rules; the actual unchanged added-MSE/coverage gate must still be measured. Displacement squared alone is not guaranteed equal to added estimation MSE because a cross term can contribute. The8 worlds are held out from distillation, but were historically seen by the warm-start model; they are not untouched final calibration.
+
 ## Required reports before GPU training
 
 The unchanged full2a build continues. `report_phase4_distillation_rejections.py --wait` waits for COMPLETE, then reads the target database without modifying it. It reports rejection counts/fractions by world, candidate-K bin(0,0<K<=1,1<K<=2,K>2), current-stock earliest-runout tie, price regime and their cross-tabulation. Worlds strictly above5% rejection are flagged. Since a fit covers an entire basket distribution, post-order ties are not a single binary fit label: a separate exact-policy-weighted tied/untied report uses fractional fit equivalents. These exact-policy tie weights are computed after2a at below-normal CPU priority, preserving the running builder's timing.

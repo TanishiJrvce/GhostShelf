@@ -1,5 +1,7 @@
 # Current continuation
 
+10 December2026,10:07:31 IST — Owner locked distillation decision rule BEFORE training/evaluation: d<=0.25 triggers32-world selection;0.25<d<=0.50 also triggers selection but is partial improvement/not expected to pass;d>0.50 prohibits selection and requires per-world displacement plus training-vs-held-out supervised error. Every outcome reports canary1740946(8histories; exact mean2.302665; literal zero estimate fails), signed8-world bias and sigma-unit G/phi errors. Do not revise after results. See docs/phase4_projection_distillation.md and results/p4/projection_distillation/evaluation_decision_rule.json. Original scientific gate unchanged.
+
 10 December2026 — OWNER SUPERSEDING GPU PRIORITY: do not resume either previous GPU training run. Original400 is complete; second trainer stopped at reported342, retaining all saved states and the designated300 comparator. Preserve original checkpoint400 and second checkpoint300. Distillation pilot alone may use GPU, after CPU dry run. Canary free-projection recovery remains CPU-only. The older emergency resume instructions for previous GPU training are superseded. See results/p4/posterior_kl_second_runout/owner_distillation_stop.json.
 
 Posterior-only step325 fixed40-world probes measured; see results/p4/posterior_kl_second_runout/probe_reports/step_000325.report.json. Same baseline200; no final gate claim.

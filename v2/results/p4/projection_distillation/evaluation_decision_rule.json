@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "status": "LOCKED_BY_OWNER_BEFORE_DISTILLATION_EVALUATION",
+  "recorded_at": "2026-12-10T10:07:31+05:30",
+  "distillation_training_started_at_recording": false,
+  "post_distillation_evaluation_seen_at_recording": false,
+  "primary_metric": "Pooled K RMS displacement from exact posterior means over the same4 full156-week histories in each of8 excluded original156 worlds;32 histories total",
+  "evaluation_seeds": [1550931,1550932,1550933,1550934,1551931,1551932,1551933,1551934],
+  "baseline_network400_rounded": 0.703,
+  "baseline_network400_measured": 0.7028752543988067,
+  "baseline_free_fit_owner_approximation": "0.002–0.003",
+  "baseline_free_earliest_measured": 0.003493044187533521,
+  "baseline_free_second_measured": 0.0016108087130580423,
+  "rules": [
+    {"condition": "d <= 0.25", "classification": "consistent with the10% gate", "run_32_world_selection": true},
+    {"condition": "0.25 < d <= 0.50", "classification": "partial improvement; not expected to pass", "run_32_world_selection": true},
+    {"condition": "d > 0.50", "classification": "no meaningful gain", "run_32_world_selection": false, "required_analysis": "Per-world displacement; supervised G/phi error on training vs held-out worlds. Training error high suggests underfitting; training low and held-out high suggests failure to generalise."}
+  ],
+  "secondary_checks_always": {
+    "canary": {"seed": 1740946, "histories": 8, "training_excluded": true, "exact_mean_K_reference": 2.302665, "report": "Each history estimate plus their mean and displacement from exact", "any_estimate_exactly_zero_is_failure": true, "zero_comparison": "literal equality, no near-zero cutoff substituted"},
+    "signed_bias": "Report each of8 worlds' neural-minus-exact K posterior-mean displacement and their mean",
+    "supervised_error": "Report gauge-fixed G and phi error in sigma units on training worlds versus8 held-out worlds, with target-quality rejections and denominators disclosed"
+  },
+  "selection_trigger_depends_on_d": true,
+  "canary_failure_cannot_be_overridden_by_low_d": true,
+  "owner_cutoff_rationale": "Exact three-product MSE about0.55;10% about0.055;sqrt(0.055) about0.23; owner fixes operational cutoff0.25",
+  "primary_gate_unchanged": "Actual added K estimation MSE<=10% and nominal90 coverage>=85%; d trigger is not a guarantee of gate passage",
+  "posthoc_revision_allowed": false,
+  "heldout_scope": "Excluded from distillation targets/training; these original156 worlds were seen by the historical warm-start network, not globally unseen final calibration worlds"
+}
