@@ -12,7 +12,13 @@ from phase4_exact import item_actions
 from phase4_symmetric_exact import solve
 from phase4_symmetric_histories import simulate,exact_likelihood,representative_actions
 from validate_phase4_symmetric_exact import scenario
-OUT=rt.OUT/'symmetric_known_stock';GRID=np.arange(0,4.01,.5)
+OUT=rt.OUT/'symmetric_known_stock_selected';GRID=np.arange(0,4.01,.5)
+
+def ready(name):
+ if name=='original':
+  folder=rt.OUT/'posterior_kl_history'
+  return (folder/'selection/step_000400.json').exists() and json.loads((folder/'train_manifest.json').read_text()).get('status')=='COMPLETE'
+ return (rt.OUT/'posterior_kl_second_runout/selection/step_000300.json').exists()
 
 def cached_solve(s):
  source=hashlib.sha256((rt.ROOT/'scripts/phase4_symmetric_exact.py').read_bytes()).hexdigest()
@@ -34,8 +40,13 @@ def summarize():
  rows=[]
  for (cap,menu,j),worlds in sorted(grouped.items()):
   for name in ('original','second'):
+   data=[r for r in worlds if name in r['posterior']]
+   if not data:continue
+   saved_worlds=worlds;worlds=data
    em=float(np.mean([r['posterior']['exact']['mse'] for r in worlds]));nm=float(np.mean([r['posterior'][name]['mse'] for r in worlds]))
    rows.append(dict(label='known initial stock',capacity=cap,menu=menu,J=j,decoder=name,worlds=len(worlds),histories=sum(r['histories'] for r in worlds),complete_world_count=len(worlds)>=8,basket_size_extrapolation=j>3,exact_RMSE=em**.5,neural_RMSE=nm**.5,absolute_added_MSE=nm-em,fractional_added_MSE=(nm-em)/em if em>1e-12 else None,exact_coverage=float(np.mean([r['posterior']['exact']['coverage'] for r in worlds])),neural_coverage=float(np.mean([r['posterior'][name]['coverage'] for r in worlds])),signed_displacement=float(np.mean([r['posterior'][name]['signed_displacement_vs_exact'] for r in worlds])),action_TV=float(np.mean([r['action_TV'][name]['mean'] for r in worlds]))))
+   rows[-1]['checkpoint_sha256']=worlds[0]['checkpoints'][name]['sha256'];rows[-1]['checkpoint_step']=worlds[0]['checkpoints'][name]['step']
+   worlds=saved_worlds
  rt.dump(OUT/'curves.json',dict(label='known initial stock',rows=rows))
  if rows:
   with (OUT/'curves.csv').open('w',newline='') as f:
@@ -61,12 +72,15 @@ def summarize():
     parts.append(f'<text x="{x}" y="{y+285}" font-size="11">vertical scale: {low:.4g} to {high:.4g}</text>')
    parts.append('</svg>');(OUT/f'{metric}_by_J.svg').write_text('\n'.join(parts))
 
-def snapshot():
- out={}
- for name,source in [('original',rt.OUT/'posterior_kl_history/best.pt'),('second',rt.OUT/'posterior_kl_second_runout/latest.pt')]:
+def snapshot(names):
+ out=json.loads((OUT/'snapshots.json').read_text()) if (OUT/'snapshots.json').exists() else {}
+ for name in names:
+  if not ready(name):raise RuntimeError(f'{name} selection has not completed; do not use a stale checkpoint')
+  source=rt.OUT/('posterior_kl_history/best.pt' if name=='original' else 'posterior_kl_second_runout/checkpoints/step_000300.pt')
+  selection=rt.OUT/('posterior_kl_history/selection/step_000400.json' if name=='original' else 'posterior_kl_second_runout/selection/step_000300.json')
   target=OUT/'snapshots'/f'{name}.pt';target.parent.mkdir(parents=True,exist_ok=True)
   if not target.exists():target.write_bytes(source.read_bytes())
-  out[name]=dict(path=str(target),sha256=hashlib.sha256(target.read_bytes()).hexdigest(),source=str(source))
+  out[name]=dict(path=str(target),sha256=hashlib.sha256(target.read_bytes()).hexdigest(),source=str(source),selection=str(selection),selection_sha256=hashlib.sha256(selection.read_bytes()).hexdigest())
  rt.dump(OUT/'snapshots.json',out);return out
 
 def posterior(logs,truth):
@@ -76,14 +90,17 @@ def posterior(logs,truth):
  low=GRID[(cdf<.05).sum(1)];high=GRID[(cdf<.95).sum(1)]
  return dict(mean=mean.tolist(),low=low.tolist(),high=high.tolist(),coverage=float(np.mean((low<=truth)&(truth<=high))),mse=float(np.mean((mean-truth)**2)),mean_width=float(np.mean(high-low)))
 
-def load_actors():
+def load_actors(names):
  import torch
  from phase4_runout_product import RunoutProductPolicy
  from phase4_runout_second import RunoutSecondPolicy
  torch.set_num_threads(1);torch.set_float32_matmul_precision('highest')
- actors={};snapshots=snapshot()
+ actors={};snapshots=snapshot(names)
  for name,cls in [('original',RunoutProductPolicy),('second',RunoutSecondPolicy)]:
+  if name not in names:continue
   state=torch.load(snapshots[name]['path'],weights_only=True,map_location='cpu');a=cls(state['width']);a.load_state_dict(state['state_dict']);a.eval();actors[name]=a;snapshots[name]['step']=state['step']
+  if name=='second' and state['step']!=300:raise RuntimeError('Second snapshot must be checkpoint300')
+  a._checkpoint_metadata=dict(snapshots[name])
  rt.dump(OUT/'snapshots.json',snapshots);return actors
 
 def world(s):
@@ -124,7 +141,7 @@ def visited_TV(actor,w,m,data):
  return dict(mean=total/data['prices'].size,max=maximum,unique_visited_states=len(frequencies),max_normalization_error=normalization,weighting='Exact-history visitation, all macro actions with labelled multiplicities')
 
 def run_cell(cap,j,menu,index,actors,pilot=False):
- path=OUT/'worlds'/f'{cap}_{menu}_{j}_{index}.json'
+ path=OUT/'worlds'/f'{"_".join(actors)}_{cap}_{menu}_{j}_{index}.json'
  if path.exists():return
  started=time.perf_counter();usage=(.5,1.,1.5,2.)[index%4];truth=float(GRID[(0,1,2,3,4,5,7,8)[index]])
  s=scenario(j,cap,menu);s=replace(s,items=tuple(replace(it,usage=usage) for it in s.items),shared_order_cost=truth)
@@ -142,21 +159,26 @@ def run_cell(cap,j,menu,index,actors,pilot=False):
   post[name]['signed_displacement_vs_exact']=float(np.mean(np.asarray(post[name]['mean'])-post['exact']['mean']))
  result=dict(status='PASS',label='known initial stock',known_initial_stock=True,capacity=cap,J=j,menu=menu,index=index,true_K=truth,usage=usage,scenario=asdict(s),K_grid=GRID.tolist(),prior='uniform over K grid',histories=8,weeks=156,initial_stock=data['initial_stock'].tolist(),posterior=post,loglikelihood={n:v.tolist() for n,v in curves.items()},action_TV=tv,basket_size_extrapolation=j>3,usage_above_training_capacity_half=usage>cap/2,seconds=time.perf_counter()-started,pilot=pilot)
  rt.dump(path,result);print(json.dumps({k:result[k] for k in ('capacity','J','menu','index','seconds','posterior','action_TV')}),flush=True)
+ result['checkpoints']={name:actor._checkpoint_metadata for name,actor in actors.items()};rt.dump(path,result)
  summarize()
 
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--pilot',action='store_true');a=ap.parse_args()
- if json.loads((OUT/'cpu_check.json').read_text())['status']!='PASS':raise RuntimeError('Known-stock CPU correctness required')
- if a.pilot:run_cell(2,3,'flat',0,load_actors(),True);return
+ if json.loads((rt.OUT/'symmetric_known_stock/cpu_check.json').read_text())['status']!='PASS':raise RuntimeError('Known-stock CPU correctness required')
+ if a.pilot:run_cell(2,3,'flat',0,load_actors(['original']),True);return
  # Serial CPU work: wait for scaling to release its workspace. No GPU job
  # is signalled, inspected for model outputs, or modified here.
  while json.loads((rt.OUT/'symmetric_domain_scaling/manifest.json').read_text())['status']!='COMPLETE':time.sleep(30)
- actors=load_actors()
  table=json.loads((rt.OUT/'symmetric_domain_scaling/table.json').read_text())['rows']
- rt.dump(OUT/'manifest.json',dict(status='RUNNING',label='known initial stock',CPU_only=True))
- for row in table:
-  if row['status']!='PASS':continue
-  for index in range(8):run_cell(row['capacity'],row['J'],row['menu'],index,actors)
+ for name in ('original','second'):
+  rt.dump(OUT/'manifest.json',dict(status='WAITING_SELECTION',decoder=name,label='known initial stock',CPU_only=True))
+  while not ready(name):time.sleep(15)
+  actors=load_actors([name])
+  rt.dump(OUT/'manifest.json',dict(status='RUNNING',decoder=name,label='known initial stock',CPU_only=True,checkpoint=actors[name]._checkpoint_metadata))
+  for row in table:
+   if row['status']!='PASS':continue
+   for index in range(8):run_cell(row['capacity'],row['J'],row['menu'],index,actors)
+  del actors
  rt.dump(OUT/'manifest.json',dict(status='COMPLETE',label='known initial stock',CPU_only=True))
 if __name__=='__main__':
  try:main()

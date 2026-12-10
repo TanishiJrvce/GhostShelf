@@ -2,6 +2,10 @@
 
 ## Revised approved recovery track: known initial stock
 
+### Superseding checkpoint rule
+
+The production sweep now writes `results/p4/symmetric_known_stock_selected`, separate from the earlier mechanical pilot. It waits for the original's step400 selection and trainer COMPLETE manifest before copying the selected `best.pt` (which may remain200). It then runs the original's cells first. The second pass waits for completion of the second run's step300 selection and copies exactly `checkpoints/step_000300.pt`, never `latest.pt`. Production snapshots cannot be silently replaced after evaluation starts. Each per-world report records decoder step, checkpoint SHA256, source path and selection-file SHA256; CSV/JSON curves also carry the checkpoint SHA256 and step. The original-only report path is CPU-tested. The old200/250 pilot remains preserved separately and is not reused as a production result.
+
 The owner subsequently approved known-initial-stock recovery. Active entry point is `scripts/run_phase4_known_stock.py`, outputs under `results/p4/symmetric_known_stock`. Every table/curve is labelled **known initial stock**. The initial stocks are drawn uniformly on the product grids, recorded, and supplied to all three likelihood calculations. Usage and other primitives are fixed at their known values; only K is inferred on0,0.5,...,4 with a uniform discrete prior and equal-tailed discrete90% intervals. Zero-width intervals and near-zero exact MSE are grid limitations: relative added MSE is unavailable when the exact denominator is below1e-12; absolute MSE remains reported.
 
 For each history and candidate K, exact log likelihood is the sum of log macro-action mass minus log labelled multiplicity at the deterministic stock path. Macro sampling randomly assigns listings within each same-stock group, preserving labelled action odds. Exact scores remain in log space before exponentiation. CPU checks against the joint solver pass for J2/3 (maximum log-likelihood errors2.18e-12/6.39e-13). This does not validate hidden-stock inference.
