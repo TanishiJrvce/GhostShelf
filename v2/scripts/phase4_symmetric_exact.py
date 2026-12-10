@@ -66,7 +66,12 @@ def solve(scenario,store_keys=True):
   updated,soft=improve(v);residual=float(np.max(abs(soft-v)))
   tv=float(np.max(np.add.reduceat(abs(updated-mass),m['starts'][:-1],axis=1))/2)
   if residual<1e-8 and tv<1e-9:
-   m.update(value=v,mass=updated,iterations=iteration+1,residual=residual,seconds=time.perf_counter()-start);return m
+   # Likelihood scoring must retain tiny positive choices in log space;
+   # taking log(mass) later would turn floating underflow into impossible data.
+   logits=-(m['cost']+beta*(p@(v-v[0,0]))[:,m['dst']])/sig+m['logmult']
+   maxima=np.maximum.reduceat(logits,m['starts'][:-1],axis=1)
+   z=maxima+np.log(np.add.reduceat(np.exp(logits-maxima[:,m['src']]),m['starts'][:-1],axis=1))
+   m.update(value=v,mass=updated,logmass=logits-z[:,m['src']],iterations=iteration+1,residual=residual,seconds=time.perf_counter()-start);return m
  raise RuntimeError(f'Symmetric solver not converged: residual={residual}, TV={tv}')
 
 def labelled_policy(m,reference):
