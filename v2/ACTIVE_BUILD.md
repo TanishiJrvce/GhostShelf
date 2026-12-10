@@ -1,5 +1,11 @@
 # Current continuation
 
+10 December2026,12:29:43 IST — New distillation pilot launched (PID33900),
+exclusively on GPU. Verified CPU Adam step and checkpoint roundtrip PASS.
+Initial pilot checkpoint0 is saved; preparing fresh policy block4 before
+the first update. Target100; no intermediate held-out network evaluation.
+Entry point and artifacts are isolated under projection_distillation.
+
 10 December2026 — Projection-distillation preflights PASS: one global supervised
 weight0.012883068269834128; identical1/32 state coefficients for tied and untied
 current stocks. Only the existing target-quality mask excludes supervised fits;
