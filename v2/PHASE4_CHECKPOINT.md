@@ -1,5 +1,13 @@
 # Phase 4 checkpoint
 
+10 December2026 — Distillation pilot remains stopped at its designated update100
+(three-product displacement0.687785). Four requested CPU diagnostics COMPLETE;
+no new training or objective change. Fixed-state errors remain nearly flat;
+three-product posterior gradients often dominate supervised gradients.
+All G support is reachable;50 accepted refit pairs yield stable basket policies
+(max TV8.51e-11) despite some tied potential-coordinate variation. Full report:
+results/p4/projection_distillation/stop_diagnostics/report.md. No decoder freeze.
+
 Posterior-only step325 fixed40-world probes measured; see results/p4/posterior_kl_second_runout/probe_reports/step_000325.report.json. Same baseline200; no final gate claim.
 
 Posterior-only step300 fixed40-world probes measured; see results/p4/posterior_kl_second_runout/probe_reports/step_000300.report.json. Same baseline200; no final gate claim.

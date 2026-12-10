@@ -1,5 +1,18 @@
 # Current continuation
 
+10 December2026 — All four owner-requested CPU stop diagnostics are complete:
+fixed-state G/phi at0/25/50/75/100; reachable/exact-probability-weighted G error;
+50 two-initialization refits; and basket TV. All100 component gradient norms
+are reconstructed from saved Adam moments plus CPU policy/supervision replay,
+validated against direct full-history replay. Three-product median norms:
+policy+pair0.916, weighted supervision1.865, posterior30.557;33/48 updates clipped.
+All stored G entries are reachable. Both refits accepted on50/50 states;
+tied G/phi RMS differences0.1591/0.1572 sigma but maximum policy TV8.51e-11.
+Fixed-state network errors/TV barely moved. No training, objective change,
+selection or fix was started. See projection_distillation/stop_diagnostics/report.md.
+The small update50 normalization-check residual is exposed; production
+probabilities are unchanged, with diagnostic-TV correction bounded by5.3e-8.
+
 10 December2026 — Distillation final update100 COMPLETE and STOPPED per locked
 rule. Three-product pooled K RMS displacement0.687784673 vs original400
 0.702875254 (2.147% reduction); above0.50, so NO32-world selection or extension.
