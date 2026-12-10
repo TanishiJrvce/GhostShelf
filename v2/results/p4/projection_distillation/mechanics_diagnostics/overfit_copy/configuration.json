@@ -1,0 +1,22 @@
+{
+  "initial_checkpoint": "projection_distillation/checkpoints/step_000000.pt",
+  "steps": 300,
+  "states": 64,
+  "tied": 32,
+  "untied": 32,
+  "loss": "Only the unchanged gauge-fixed supervised loss",
+  "global_supervised_weight": 0.012883068269834128,
+  "optimizer": "Fresh Adam matching the normal saved optimizer settings",
+  "lr": 0.0001,
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "eps": 1e-08,
+  "gradient_clipping": false,
+  "other_losses": false,
+  "CPU_only": true,
+  "production_changed": false,
+  "isolated_copy": true,
+  "metric_protocol": "Equal-state G/phi MSE; TV normalizes enumerated native basket energies for diagnostics only and records raw mass residual"
+}

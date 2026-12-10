@@ -1,5 +1,12 @@
 # Phase 4 checkpoint
 
+10 December2026 — Mechanical follow-up diagnostics complete. No missing/frozen
+optimizer parameters or coordinate mismatch; phi gradients nonzero and head
+updates. Phi hidden layers unsaturated; G hidden near-bound fraction50.71%
+at production100. Supervised-only diagnostic COPY at300 still has G/phi
+RMSE8.743/3.417 and TV.2222 on64 fixed training states. No production fix,
+new frozen decoder or gate revision. See mechanics_diagnostics/report.md.
+
 10 December2026 — Distillation pilot remains stopped at its designated update100
 (three-product displacement0.687785). Four requested CPU diagnostics COMPLETE;
 no new training or objective change. Fixed-state errors remain nearly flat;

@@ -1,5 +1,17 @@
 # Current continuation
 
+10 December2026 — Owner's four mechanical checks COMPLETE; no fix adopted.
+All29 parameters are trainable/in Adam at LR1e-4 throughout; no scheduler.
+Grouped gradients reach phi; phi head changed1.827% from0 to100. Direct oracle
+insertion into the trainer's original decoder/loss passes(max injected/free
+TV1.28e-14; max supervised loss2.89e-31). Phi hidden tanh saturation is absent
+on990 training states; G |tanh|>=.99 share47.19% at0 and50.71% at100.
+The separately authorized supervised-only64-state COPY completed300 CPU
+steps: G RMSE12.702→8.743; phi3.467→3.417; network/free TV.2564→.2222.
+It does not fit easily without posterior loss, so imbalance alone is not
+established as the fix. No copy is promoted; original runs/pilot remain stopped.
+Full report: results/p4/projection_distillation/mechanics_diagnostics/report.md.
+
 10 December2026 — All four owner-requested CPU stop diagnostics are complete:
 fixed-state G/phi at0/25/50/75/100; reachable/exact-probability-weighted G error;
 50 two-initialization refits; and basket TV. All100 component gradient norms
