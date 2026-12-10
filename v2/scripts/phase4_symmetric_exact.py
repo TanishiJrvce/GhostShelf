@@ -18,7 +18,7 @@ def compositions(n,k):
  for first in range(n+1):
   for rest in compositions(n-first,k-1):yield (first,)+rest
 
-def prepare(scenario):
+def prepare(scenario,store_keys=True):
  item=scenario.items[0];j=len(scenario.items)
  if any(x!=item for x in scenario.items):raise ValueError('Symmetry requires identical primitives')
  levels=round(item.capacity/item.quantum)+1;stock=np.arange(levels)*item.quantum
@@ -35,17 +35,19 @@ def prepare(scenario):
  for si,counts in enumerate(states):
   choices=[list(compositions(n,len(local[l][0]))) for l,n in enumerate(counts)]
   for allocation in itertools.product(*choices):
-   target=np.zeros(levels,int);charge=np.zeros(r);trip=False;logmult=0.;key=np.zeros((levels,a),int)
+   target=np.zeros(levels,int);charge=np.zeros(r);trip=False;logmult=0.;key=np.zeros((levels,a),int) if store_keys else None
    for l,counts_a in enumerate(allocation):
     logmult+=math.lgamma(counts[l]+1)-sum(math.lgamma(v+1) for v in counts_a)
     for ai,n in zip(local[l][0],counts_a):
-     target[local[l][1][ai]]+=n;charge+=n*local[l][2][:,ai];trip=trip or (n>0 and q[ai]>0);key[l,ai]=n
-   sources.append(si);destinations.append(lookup[tuple(target)]);costs.append(charge+scenario.shared_order_cost*trip);multiplicity.append(logmult);keys.append(tuple(key.ravel()))
+     target[local[l][1][ai]]+=n;charge+=n*local[l][2][:,ai];trip=trip or (n>0 and q[ai]>0)
+     if store_keys:key[l,ai]=n
+   sources.append(si);destinations.append(lookup[tuple(target)]);costs.append(charge+scenario.shared_order_cost*trip);multiplicity.append(logmult)
+   if store_keys:keys.append(tuple(key.ravel()))
   starts.append(len(sources))
  return dict(scenario=scenario,states=states,lookup=lookup,starts=np.array(starts),src=np.array(sources),dst=np.array(destinations),cost=np.array(costs).T,logmult=np.array(multiplicity),keys=keys,actions=a)
 
-def solve(scenario):
- start=time.perf_counter();m=prepare(scenario);s=len(m['states']);r=len(scenario.price_transition);p=np.asarray(scenario.price_transition);v=np.zeros((r,s));beta=scenario.beta;sig=scenario.sigma
+def solve(scenario,store_keys=True):
+ start=time.perf_counter();m=prepare(scenario,store_keys);s=len(m['states']);r=len(scenario.price_transition);p=np.asarray(scenario.price_transition);v=np.zeros((r,s));beta=scenario.beta;sig=scenario.sigma
  def improve(v):
   origin=v[0,0]
   logits=-(m['cost']+beta*(p@(v-origin))[:,m['dst']])/sig+m['logmult']
@@ -56,8 +58,8 @@ def solve(scenario):
   mass,_=improve(v);rows=[];cols=[];data=[]
   for price in range(r):
    for future in range(r):
-    rows.extend(price*s+m['src']);cols.extend(future*s+m['dst']);data.extend(mass[price]*p[price,future])
-  kernel=coo_matrix((data,(rows,cols)),shape=(r*s,r*s)).tocsr()
+    rows.append(price*s+m['src']);cols.append(future*s+m['dst']);data.append(mass[price]*p[price,future])
+  kernel=coo_matrix((np.concatenate(data),(np.concatenate(rows),np.concatenate(cols))),shape=(r*s,r*s)).tocsr()
   loglabel=np.log(np.maximum(mass,np.finfo(float).tiny))-m['logmult']
   immediate=np.add.reduceat(mass*(m['cost']+sig*loglabel),m['starts'][:-1],axis=1)
   v=spsolve(eye(r*s,format='csr')-beta*kernel,immediate.ravel()).reshape(r,s)
