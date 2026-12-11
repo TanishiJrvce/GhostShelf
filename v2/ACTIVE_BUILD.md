@@ -248,3 +248,8 @@ Next requested generalisation test is recorded but NOT STARTED: copy-only 2b/hea
 ## Policy rebuild resumed after owner-reported shutdown
 
 2026-12-11T10:30:33.535703+00:00: All203 complete policy worlds passed fresh SHA256 verification, including32 fresh and8 historical. No completed data lost. Old worker absent. Same unchanged data-only script resumed hidden as PID19544, skipping verified completed worlds;134 worlds remained at launch. Confirmed current world1553934 advanced to10/18 candidates, stderr empty, system/execution requests active. No actor training started. Existing30-minute recovery automation remains the scheduled mechanism.
+
+
+## Rebuild power-loss recovery:325 saved worlds verified
+
+2026-12-11T12:15:30.871818+00:00: Old worker absent after owner-reported shutdown. All325 complete policy files matched their SHA256 checksums. Same unchanged data-only rebuild resumed as PID20620,12 worlds remaining at restart. All32 fresh and8 historical worlds intact. No actor training,K recovery or selection has started;30-minute auto-recovery remains configured.
