@@ -57,10 +57,11 @@ def main():
                        optimizer_entries=len(opt.state),CPU_references=refs,source=original.sources(),
                        resume_source_sha256=hashlib.sha256(Path(recovery.__file__).read_bytes()).hexdigest(),
                        note='No next-step log survived; CPU full gradient/update reference will be compared with GPU before continuation')
+            archive_suffix='.before_recovery_'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
             for name in ('resume_cpu_check.json','progress.json','progress_before_resume.json','resume_manifest.json'):
                 old=folder/name
                 if old.exists():
-                    archived=folder/(name+'.before_recovery_7500')
+                    archived=folder/(name+archive_suffix)
                     if archived.exists():raise RuntimeError(f'Preserve existing recovery archive: {archived}')
                     old.replace(archived)
             original.rt.dump(folder/'resume_cpu_check.json',check)
@@ -75,7 +76,7 @@ def main():
                           queue=['resume A1', 'A2', 'A3'], excluded=['A4', 'A4 latency benchmark'],
                           resume_step=state['step'], optimizer_reset=False, RNG_restored=True,
                           source=original.sources(), projected_remaining_seconds=seconds,
-                          estimate_reported_to_owner_minutes='75–80 before restricted queue launch',
+                          estimate_minutes=seconds/60,
                           next_action_after_A3='Report and wait for owner confirmation',
                           production_changed=False, selection_worlds_used=False)
             original.rt.dump(path, record)
