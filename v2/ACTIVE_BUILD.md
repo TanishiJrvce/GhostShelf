@@ -238,3 +238,8 @@ Next requested generalisation test is recorded but NOT STARTED: copy-only 2b/hea
 ## Generalisation data preparation; actor training ON HOLD
 
 2026-12-11T07:46:53.202057+00:00: Owner approved missing full-policy rebuild. Fixed pool152J2/145J3; fresh16+16; zero required seed overlap. CPU/GPU preflights PASS. Data-only worker31096 is running, no training launcher exists in that worker. No6-hour cap. Literal10000visits/state implies78,534,144 updates (~17461/21007 compute hours for2b/head4); owner must review estimates and approve training. See docs/phase4_generalisation_protocol.md. A1–A3 remain COMPLETE; A4 not run. No K recovery or selection.
+
+
+## Owner replacement: head4 only,30000 updates; scheduled data recovery
+
+2026-12-11T08:00:11.386715+00:00: Previous generalisation prompt entirely superseded; no visits-per-state repetition or2b run. Record head4_30000_plan.json and docs/phase4_generalisation_protocol.md. Current data worker31096 must finish unchanged. All32 fresh grids complete; total337 data grids. Verified active30-minute heartbeat26a8a4c9-ee7d-4938-ae3c-1c74d3437adf resumes the SAME data-only rebuild after confirmed worker exit, never duplicates/restarts a live worker, and disables itself on completion. No actor training has started. Head4 compute-only projection~8h for30000; total runtime/memory pending data and evaluation timing before owner go-ahead. No automatic shrinking.
