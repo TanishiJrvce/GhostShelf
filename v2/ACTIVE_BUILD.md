@@ -243,3 +243,8 @@ Next requested generalisation test is recorded but NOT STARTED: copy-only 2b/hea
 ## Owner replacement: head4 only,30000 updates; scheduled data recovery
 
 2026-12-11T08:00:11.386715+00:00: Previous generalisation prompt entirely superseded; no visits-per-state repetition or2b run. Record head4_30000_plan.json and docs/phase4_generalisation_protocol.md. Current data worker31096 must finish unchanged. All32 fresh grids complete; total337 data grids. Verified active30-minute heartbeat26a8a4c9-ee7d-4938-ae3c-1c74d3437adf resumes the SAME data-only rebuild after confirmed worker exit, never duplicates/restarts a live worker, and disables itself on completion. No actor training has started. Head4 compute-only projection~8h for30000; total runtime/memory pending data and evaluation timing before owner go-ahead. No automatic shrinking.
+
+
+## Policy rebuild resumed after owner-reported shutdown
+
+2026-12-11T10:30:33.535703+00:00: All203 complete policy worlds passed fresh SHA256 verification, including32 fresh and8 historical. No completed data lost. Old worker absent. Same unchanged data-only script resumed hidden as PID19544, skipping verified completed worlds;134 worlds remained at launch. Confirmed current world1553934 advanced to10/18 candidates, stderr empty, system/execution requests active. No actor training started. Existing30-minute recovery automation remains the scheduled mechanism.
