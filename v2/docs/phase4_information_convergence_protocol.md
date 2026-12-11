@@ -73,3 +73,8 @@ Next requested generalisation test is recorded but NOT STARTED: copy-only 2b/hea
 ## Power-loss recovery at A1 step 8000
 
 2026-12-11T05:07:09.070206+00:00: Owner confirmed laptop power loss. Worker5400 stopped; A1 progress JSON was unreadable. Latest checkpoint8000 and best7998 (TV0.013847755258295907) loaded successfully, including30 Adam states and RNG. Last valid log reached8200; about200 updates are replayed. CPU parameter/gradient checks passed before continuation. Recovery metadata is archived with unique timestamps, preserving earlier interrupted attempts. New restricted worker PID14256: resume A1, then A2/A3, then exit and wait. A4/generalisation/K recovery remain unstarted. Estimate roughly60–65min remaining, not a wall-clock guarantee. AC power was connected, battery50percent.
+
+
+## A1–A3 COMPLETE — stopped for owner confirmation
+
+2026-12-11T05:58:54.422652+00:00: A1 finalTV0.013576401059941503, best0.013576354893710134 at9998; A2 final/best0.016675646402595896 at10000; A3 final/best0.017843968566427552 at10000. All10,000 updates completed; queue status COMPLETE_WAITING_FOR_OWNER. GPU worker exited, GPU memory0MiB. Full curves and interpretation are in docs/phase4_information_convergence_results.md. All embeddings beat2b final0.01812337175911417, but head4 final0.011399282439565004 remains best. No A1<=0.005 result, so prescribed missing-information pattern is not established; fixed-state optimisation succeeds. A4 not run. Generalisation and K recovery NOT STARTED; wait for owner confirmation. Checkpoints remain local, no production change.

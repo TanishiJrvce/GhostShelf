@@ -72,6 +72,9 @@ def report():
     if restricted:
         queue=read(OUT/'embedding_only_queue.json')
         lines += ['',f"Revised queue: A1 resume, A2, A3 only; {queue['projected_remaining_seconds']/60:.1f}min estimated before restricted launch. Resume preserves Adam, RNG and cosine position. After A3: report and wait for owner confirmation. A4 and its benchmark are excluded."]
+        for v in active_variants:
+            done=cases[v]['completed']
+            if done and 'timing_note' in done:lines += ['',v+' timing limitation: '+done['timing_note']]
     elif (OUT/'timing_projection.json').exists():
         t=read(OUT/'timing_projection.json');lines += ['',f"First measured run: {t['first_run_seconds']/60:.2f}min. Pre-remaining estimate: {t['remaining_seconds']/3600:.2f}h remaining, {t['total_training_seconds']/3600:.2f}h total active training. External downtime excluded. This estimate was recorded before the remaining runs."]
     c=read(OUT/'C/results.json');lines+=['','## Part C — information audit','',
@@ -89,6 +92,7 @@ def report():
     else:lines+=['PartB convergence result is pending; no diagnosis is assigned from an incomplete run.']
     if restricted and all(cases[v]['completed'] for v in active_variants):
         lines += [f"A1 bestTV={cases['A1']['completed']['best_TV']:.8f}; A2 bestTV={cases['A2']['completed']['best_TV']:.8f}; A3 bestTV={cases['A3']['completed']['best_TV']:.8f}.",
+                  'All three embedding copies reached the working0.02 TV target, but A1 did not reach0.005. The prescribed missing-information pattern is therefore not established. A1 improves more than either single-head embedding; G-only improves more than phi-only. These comparisons alone do not isolate a uniquely missing economic input. Head4 remains best among the completed copies, without per-state identity embeddings. The PartB optimisation pattern already holds for2b.',
                   'A4 was not run. Shared-trunk capacity is therefore untested. C has local target/reference outliers and gauge dependence; these alone do not prove missing economic information. No next experiment or production change is authorized.']
         rt.dump(OUT/'completion.json',dict(status='COMPLETE_WAITING_FOR_OWNER',cases={v:dict(best_TV=cases[v]['completed']['best_TV'],best_step=cases[v]['completed']['best_step'],final_TV=cases[v]['completed']['final_TV']) for v in active_variants},excluded=['A4','A4 latency benchmark'],optimisation_pattern=bool(passingB),production_changed=False,selection_worlds_used=False))
     elif not restricted and all(cases[v]['completed'] for v in VARIANTS):

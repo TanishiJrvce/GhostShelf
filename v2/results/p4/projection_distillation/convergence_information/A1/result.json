@@ -1,0 +1,172 @@
+{
+  "status": "COMPLETE",
+  "configuration": {
+    "variant": "A1",
+    "steps": 10000,
+    "full_batch": 64,
+    "loss": "exact-policy KL only",
+    "gradient_clipping": false,
+    "optimizer": "Adam",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "cosine_start": 0.001,
+    "cosine_end": 1e-05,
+    "lr_definition": "eta(step)=eta_min+0.5*(eta_max-eta_min)*(1+cos(pi*(step-1)/(10000-1)))",
+    "activation": "tanh",
+    "source": {
+      "run_phase4_information_convergence.py": "608c633879548b984851760c84f5404ab9b40c3434668c7153618423abee73f9",
+      "phase4_information_models.py": "39547c6e3ac8b89a3f8152597558f42da03219f01c98a098acc28f786b97a9ff",
+      "phase4_copy_keepawake.py": "3c502a3316ce490001a878d05e8558254d84e1b3e0ed2613262c9a5a6950d272",
+      "phase4_overfit_sweep_data.py": "da60a47c9e5cd6399f909e0f936c9d83af0f8ac36058d656ddb8faaf3cc7bf6b"
+    },
+    "production_changed": false,
+    "selection_worlds_used": false,
+    "best_TV": "Evaluated from every pre-update training forward at steps0..9999, plus the final10000 forward. No held-out metric chooses it.",
+    "parameters": 68210,
+    "trunk_width": 64,
+    "G_hidden_width": 64,
+    "phi_hidden_width": 64,
+    "diagnostic_only": true
+  },
+  "reports": [
+    {
+      "step": 1000,
+      "G_RMSE_sigma": 12.434944789939586,
+      "phi_RMSE_sigma": 2.569457180049488,
+      "G_exact_probability_weighted_RMSE_sigma": 8.631387582343097,
+      "phi_exact_probability_weighted_RMSE_sigma": 1.5905542455054347,
+      "mean_TV_network_free": 0.05688215492661984,
+      "mean_TV_network_exact": 0.057181448746071936,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "G_hidden_abs_ge_099_fraction": 0.2461153314917127,
+      "max_native_mass_error": 1.277693959922388e-05,
+      "diagnostic_TV_normalization_only": true,
+      "hidden_saturation": {
+        "G_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.2461153314917127
+        },
+        "phi_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.41172126745435017
+        },
+        "phi_3": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.18083713748657357
+        }
+      },
+      "parameter_count": 68210
+    },
+    {
+      "step": 2000,
+      "G_RMSE_sigma": 10.807493857608458,
+      "phi_RMSE_sigma": 2.796918794804807,
+      "G_exact_probability_weighted_RMSE_sigma": 7.499979226251193,
+      "phi_exact_probability_weighted_RMSE_sigma": 1.7000167896258525,
+      "mean_TV_network_free": 0.032014658362954335,
+      "mean_TV_network_exact": 0.0327040433156627,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "G_hidden_abs_ge_099_fraction": 0.2172824585635359,
+      "max_native_mass_error": 2.7227452824685194e-05,
+      "diagnostic_TV_normalization_only": true,
+      "hidden_saturation": {
+        "G_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.2172824585635359
+        },
+        "phi_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.3416017722878625
+        },
+        "phi_3": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.1326530612244898
+        }
+      },
+      "parameter_count": 68210
+    },
+    {
+      "step": 5000,
+      "G_RMSE_sigma": 10.949517232979352,
+      "phi_RMSE_sigma": 3.1110541553119173,
+      "G_exact_probability_weighted_RMSE_sigma": 5.063502078218461,
+      "phi_exact_probability_weighted_RMSE_sigma": 1.4099352945774375,
+      "mean_TV_network_free": 0.018356242907008713,
+      "mean_TV_network_exact": 0.019456355710589544,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "G_hidden_abs_ge_099_fraction": 0.20528314917127072,
+      "max_native_mass_error": 2.0005088752772515e-05,
+      "diagnostic_TV_normalization_only": true,
+      "hidden_saturation": {
+        "G_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.20528314917127072
+        },
+        "phi_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.31448039742212675
+        },
+        "phi_3": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.18112244897959184
+        }
+      },
+      "parameter_count": 68210
+    },
+    {
+      "step": 10000,
+      "G_RMSE_sigma": 12.131586984457948,
+      "phi_RMSE_sigma": 3.1498452548761775,
+      "G_exact_probability_weighted_RMSE_sigma": 5.091364971237376,
+      "phi_exact_probability_weighted_RMSE_sigma": 0.9949293031206885,
+      "mean_TV_network_free": 0.01220276316666911,
+      "mean_TV_network_exact": 0.013576401059941503,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "G_hidden_abs_ge_099_fraction": 0.2274689226519337,
+      "max_native_mass_error": 2.6690706943832687e-05,
+      "diagnostic_TV_normalization_only": true,
+      "hidden_saturation": {
+        "G_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.2274689226519337
+        },
+        "phi_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.299828813104189
+        },
+        "phi_3": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.21072771213748656
+        }
+      },
+      "parameter_count": 68210
+    }
+  ],
+  "best_TV": 0.013576354893710134,
+  "best_step": 9998,
+  "final_TV": 0.013576401059941503,
+  "seconds": 302.8136266,
+  "resumed_from": 8000,
+  "original_segment_seconds": 0,
+  "resume_seconds": 302.81362839999997,
+  "timing_note": "Seconds include this final recovery segment only; previous elapsed metadata was corrupted. TV reports retain the valid earlier checkpoints.",
+  "median_update_seconds": 0.15019554999994966,
+  "max_update_seconds": 0.2856565999999816,
+  "keep_awake": {
+    "system_required": true,
+    "execution_required": true,
+    "reason": "GhostShelf authorized diagnostic runs in progress",
+    "pid": 14256,
+    "power_plan_modified": false,
+    "explicit_request_types": {
+      "SystemRequired": 1,
+      "ExecutionRequired": 3
+    },
+    "display_request": false,
+    "numerical_worker_modified": false,
+    "wait_method": "Kernel WaitForSingleObject; no polling"
+  }
+}

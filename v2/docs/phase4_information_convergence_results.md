@@ -15,9 +15,9 @@ Common settings: same64 fixed states, exact-policy KL only, full batch, no clipp
 
 | Copy | TV1000 | TV2000 | TV5000 | TV10000 | Best TV | Best step | Status |
 |:---|---:|---:|---:|---:|---:|---:|:---|
-| A1 | 0.05718145 | 0.03270404 | 0.01945636 | — | 0.01393048 | 7699 | RUNNING/last saved 7700 |
-| A2 | — | — | — | — | — | — | NOT STARTED |
-| A3 | — | — | — | — | — | — | NOT STARTED |
+| A1 | 0.05718145 | 0.03270404 | 0.01945636 | 0.01357640 | 0.01357635 | 9998 | COMPLETE |
+| A2 | 0.05184971 | 0.06781104 | 0.02371193 | 0.01667565 | 0.01667565 | 10000 | COMPLETE |
+| A3 | 0.05033160 | 0.03630520 | 0.02430553 | 0.01784397 | 0.01784397 | 10000 | COMPLETE |
 
 ## Architecture and cost
 
@@ -25,11 +25,15 @@ Common settings: same64 fixed states, exact-policy KL only, full batch, no clipp
 |:---|---:|---:|---:|---:|---:|---:|
 | B2b | 62066 | 64 | 64 | 64 | 1331.52 | 0.125293 |
 | Bhead4 | 158066 | 64 | 256 | 256 | 3025.15 | 0.301014 |
-| A1 | 68210 | 64 | 64 | 64 | — | — |
-| A2 | 66162 | 64 | 64 | 64 | — | — |
-| A3 | 66162 | 64 | 64 | 64 | — | — |
+| A1 | 68210 | 64 | 64 | 64 | 302.81 | 0.150196 |
+| A2 | 66162 | 64 | 64 | 64 | 1372.16 | 0.136462 |
+| A3 | 66162 | 64 | 64 | 64 | 1256.20 | 0.124535 |
 
-Revised queue: A1 resume, A2, A3 only; 59.7min estimated before restricted launch. Resume preserves Adam, RNG and cosine position. After A3: report and wait for owner confirmation. A4 and its benchmark are excluded.
+Revised queue: A1 resume, A2, A3 only; 58.3min estimated before restricted launch. Resume preserves Adam, RNG and cosine position. After A3: report and wait for owner confirmation. A4 and its benchmark are excluded.
+
+B2b timing limitation: Original measured segment plus resumed segment; excludes external downtime, includes replayed updates
+
+A1 timing limitation: Seconds include this final recovery segment only; previous elapsed metadata was corrupted. TV reports retain the valid earlier checkpoints.
 
 ## Part C — information audit
 
@@ -44,6 +48,9 @@ See [full input, pair and economic-difference report](phase4_information_audit.m
 ## Interpretation
 
 The owner’s **optimisation pattern is observed**: at least one PartB copy reached TV≤0.02. Which copy passed and whether the final checkpoint also passed are reported above. This establishes the fixed64-state result; no production recovery pass is claimed.
+A1 bestTV=0.01357635; A2 bestTV=0.01667565; A3 bestTV=0.01784397.
+All three embedding copies reached the working0.02 TV target, but A1 did not reach0.005. The prescribed missing-information pattern is therefore not established. A1 improves more than either single-head embedding; G-only improves more than phi-only. These comparisons alone do not isolate a uniquely missing economic input. Head4 remains best among the completed copies, without per-state identity embeddings. The PartB optimisation pattern already holds for2b.
+A4 was not run. Shared-trunk capacity is therefore untested. C has local target/reference outliers and gauge dependence; these alone do not prove missing economic information. No next experiment or production change is authorized.
 
 All states remain simulation-only. State embeddings are diagnostic identities and cannot be deployed. Production weights, pilot artifacts and prior selection results are preserved.
 

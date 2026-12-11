@@ -1,24 +1,18 @@
 {
   "status": "PASS",
-  "restored_step": 1000,
+  "restored_step": 8000,
   "optimizer_reset": false,
   "optimizer_entries": 30,
-  "rows": [
+  "CPU_references": [
     {
-      "step": 1001,
-      "errors": {
-        "KL": 6.409039674803996e-07,
-        "TV": 1.0371026086530843e-08
-      },
-      "lr": 0.0009757681693658206
+      "step": 8001,
+      "KL_before_update": 0.008694553343991432,
+      "TV_before_update": 0.013847418514915746
     },
     {
-      "step": 1002,
-      "errors": {
-        "KL": 4.846391321311483e-07,
-        "TV": 7.949069673329756e-09
-      },
-      "lr": 0.0009757200818040615
+      "step": 8002,
+      "KL_before_update": 0.008694324261052962,
+      "TV_before_update": 0.013846905360690272
     }
   ],
   "source": {
@@ -27,5 +21,6 @@
     "phase4_copy_keepawake.py": "3c502a3316ce490001a878d05e8558254d84e1b3e0ed2613262c9a5a6950d272",
     "phase4_overfit_sweep_data.py": "da60a47c9e5cd6399f909e0f936c9d83af0f8ac36058d656ddb8faaf3cc7bf6b"
   },
-  "resume_source_sha256": "b3a240bca90adfbfd7bfb061a9232993c193b70ea317f86bb21e4166a7224d75"
+  "resume_source_sha256": "b3a240bca90adfbfd7bfb061a9232993c193b70ea317f86bb21e4166a7224d75",
+  "note": "No next-step log survived; CPU full gradient/update reference will be compared with GPU before continuation"
 }
