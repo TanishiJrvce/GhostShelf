@@ -1,0 +1,31 @@
+{
+  "variant": "B2b",
+  "steps": 10000,
+  "full_batch": 64,
+  "loss": "exact-policy KL only",
+  "gradient_clipping": false,
+  "optimizer": "Adam",
+  "betas": [
+    0.9,
+    0.999
+  ],
+  "epsilon": 1e-08,
+  "cosine_start": 0.001,
+  "cosine_end": 1e-05,
+  "lr_definition": "eta(step)=eta_min+0.5*(eta_max-eta_min)*(1+cos(pi*(step-1)/(10000-1)))",
+  "activation": "tanh",
+  "source": {
+    "run_phase4_information_convergence.py": "608c633879548b984851760c84f5404ab9b40c3434668c7153618423abee73f9",
+    "phase4_information_models.py": "39547c6e3ac8b89a3f8152597558f42da03219f01c98a098acc28f786b97a9ff",
+    "phase4_copy_keepawake.py": "3c502a3316ce490001a878d05e8558254d84e1b3e0ed2613262c9a5a6950d272",
+    "phase4_overfit_sweep_data.py": "da60a47c9e5cd6399f909e0f936c9d83af0f8ac36058d656ddb8faaf3cc7bf6b"
+  },
+  "production_changed": false,
+  "selection_worlds_used": false,
+  "best_TV": "Evaluated from every pre-update training forward at steps0..9999, plus the final10000 forward. No held-out metric chooses it.",
+  "parameters": 62066,
+  "trunk_width": 64,
+  "G_hidden_width": 64,
+  "phi_hidden_width": 64,
+  "diagnostic_only": false
+}
