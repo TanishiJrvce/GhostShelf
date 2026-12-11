@@ -38,7 +38,7 @@ def main():
           'Unperturbed free fitting on the new histories is not uniformly exact: world1551934 has d=0.2338056; its d at TV0.005 is0.2736944. This baseline is retained in each per-world report, rather than attributing all displacement to noise.','',
           '## Step 1 — current network','',f"Total trainable parameters: **{architecture['parameter_count']}**.",'']
     for name,layer in architecture['layers'].items():text += [f'### {name}','', '```text',layer,'```','']
-    text+=['All coordinate statistics (minimum, median, maximum, population SD) are in `results/p4/projection_distillation/scaling_copies/input_scales.csv` and `step1_architecture_inputs.json`. The additive exact-condition coordinates are reported separately.','',
+    text+=['All coordinate statistics (minimum, median, maximum, population SD) are in `results/p4/projection_distillation/scaling_copies/input_scales.csv` and `results/p4/projection_distillation/scaling_copies/physical_inputs/step1_architecture_inputs.json`. The additive exact-condition coordinates are reported separately.','',
           '## Step 2 — fixed physical units','',
           'Bounds come from the small-world design: K0–4, sigma0.05–0.3, product money0.8–1.2, capacity2–4, usage0.5–2, and the complete menu generator. Context sigma is sigma/product-money. No observed input statistics set a scale or clamp.',
           'The head cover support includes infeasible menu-event queries: (stock_max+quantity_max)/usage_min=16 (feasible baskets ≤8). Scalar cover transforms retain their original meaning. Scale units are powers of two; first-layer columns are multiplied by the same units to preserve the initial function. Bounds include a fixed FP32 endpoint-rounding allowance.',
@@ -59,7 +59,7 @@ def main():
     for path in sorted(RUNS.glob('*/result.json')):
         r=json.loads(path.read_text());last=r['metrics'][-1];c=r['configuration']
         completed.append(dict(run=path.parent.name,variant=c['variant'],lr=c['lr'],parameters=last['parameter_count'],seconds=r['seconds'],median_update_seconds=r['median_update_seconds'],TV=last['mean_TV_network_exact']))
-    text+=['','## Completed run costs','','Wall clock includes the tool/machine interruption during wide2_lr3e-03; median update time is reported separately.','',
+    text+=['','## Completed run costs','','Wall clock includes interruptions during the capacity track; median update time is reported separately. The tool connection failed twice. Windows Kernel-Power events506/507 separately confirm Modern Standby from01:31:47 (Idle Timeout) to06:08:31 (Input Keyboard) on11December2026, affecting deep_lr3e-03. Training resumed in the same process and completed2000 updates; none of these pauses restarted training. See `interruption.json`.','',
         '| Run | Parameters | Wall seconds | Median update seconds | Final exact TV |','|:---|---:|---:|---:|---:|']
     for r in completed:text.append(f"| {r['run']} | {r['parameters']} | {r['seconds']:.2f} | {r['median_update_seconds']:.5f} | {r['TV']:.7f} |")
     if (RUNS/'step3_edges.json').exists():
@@ -72,6 +72,23 @@ def main():
         'Before a production run: verify warm-start/checkpoint loading; full-menu normalizer against enumerated2/3-product probabilities (including tied runouts); K=0 independent identity; same-quantity pack cash odds; money/sigma scaling; finite and precision-consistent gradients; CPU/GPU history-filter and likelihood precision; memory/runtime at intended batch and basket sizes.',
         'Then restore and validate the full-history posterior-KL/policy/matched-pair training path with its fixed data separation and optimizer/RNG saves. Recheck K-response diagnostics against the exact reference, two-product no-regression, excluded-world recovery and canary, the unchanged32-world selection, untouched final recovery, SequenceV1, and explicit large-basket extrapolation limitations. Existing primary coverage/MSE criteria are unchanged. No decoder is frozen by this copy experiment.',
         'Measure old/new3-product basket-evaluation latency with identical menus/stock/precision, then project Phase5 decoder-call cost. A constant-factor timing at3 products does not establish accuracy or runtime at44–96 products.']
+    if len(completed)==12:
+        passing=sorted([r for r in completed if r['TV']<=target],key=lambda r:(r['parameters'],r['TV']))
+        best=min(completed,key=lambda r:r['TV'])
+        snapshots=min(all_rows,key=lambda r:r['mean_TV_network_exact'])
+        completion=dict(status='COMPLETE',copy_tests=12,steps_each=2000,target_TV=target,
+            best_final=best,best_reported_snapshot=dict(run=snapshots['run'],step=snapshots['step'],TV=snapshots['mean_TV_network_exact']),
+            qualifying_final_runs=passing,smallest_qualifying_change=passing[0] if passing else None,
+            decision_basis='Final2000 exact TV on64 training states, then smallest parameter count; all snapshots reported',
+            full_pool_training_started=False,heldout_state_TV_evaluated=False,
+            production_changed=False,selection_worlds_used_for_choice=False)
+        rt.dump(OUT/'completion.json',completion)
+        conclusion=['## Result','',f"All12 prescribed copy experiments are complete. Noise-calibrated target: TV{target}. Best final: **{best['TV']:.7f}**, {best['run']}.",'']
+        if passing:
+            conclusion += [f"Smallest qualifying copy: {passing[0]['run']} ({passing[0]['parameters']} parameters). Full accepted-pool training and excluded-world generalization remain pending its measured resource check.",'']
+        else:
+            conclusion += ['**No tested change met the target.** The conditional32-world full-pool training, held-out state evaluation and passing-model latency comparison were not triggered. No production decoder was adopted. This establishes failure under the specified2000-step settings, not a mathematical inability to fit these states.','']
+        text[2:2]=conclusion
     csv_rows=[]
     for r in all_rows:
         row={k:r[k] for k in ('run','variant','lr','step','parameter_count','mean_TV_network_exact','mean_TV_network_free','G_RMSE_sigma','phi_RMSE_sigma','G_exact_probability_weighted_RMSE_sigma','phi_exact_probability_weighted_RMSE_sigma','max_native_mass_error')}

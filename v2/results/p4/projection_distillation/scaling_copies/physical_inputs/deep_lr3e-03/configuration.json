@@ -1,0 +1,22 @@
+{
+  "variant": "deep",
+  "lr": 0.003,
+  "steps": 2000,
+  "loss": "exact-policy KL only",
+  "full_batch": 64,
+  "gradient_clipping": false,
+  "Adam_betas": [
+    0.9,
+    0.999
+  ],
+  "Adam_epsilon": 1e-08,
+  "initialization": "2b",
+  "production_changed": false,
+  "target_TV": 0.02,
+  "layer_structure": {
+    "G": "Sequential(\n  (0): ScaledLinear(in_features=68, out_features=64, bias=True)\n  (1): SiLU()\n  (2): Linear(in_features=64, out_features=64, bias=True)\n  (3): SiLU()\n  (4): Linear(in_features=64, out_features=1, bias=True)\n)",
+    "phi": "Sequential(\n  (0): ScaledLinear(in_features=104, out_features=64, bias=True)\n  (1): SiLU()\n  (2): Linear(in_features=64, out_features=64, bias=True)\n  (3): SiLU()\n  (4): Linear(in_features=64, out_features=64, bias=True)\n  (5): SiLU()\n  (6): Linear(in_features=64, out_features=1, bias=True)\n)"
+  },
+  "widening": null,
+  "deep_initialization": "Identity linear then SiLU; not an exact functional identity"
+}

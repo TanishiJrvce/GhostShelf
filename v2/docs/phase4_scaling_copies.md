@@ -1,5 +1,11 @@
 # Copy-only input-scaling and capacity experiments
 
+## Result
+
+All12 prescribed copy experiments are complete. Noise-calibrated target: TV0.02. Best final: **0.0257906**, wide4_lr1e-03.
+
+**No tested change met the target.** The conditional32-world full-pool training, held-out state evaluation and passing-model latency comparison were not triggered. No production decoder was adopted. This establishes failure under the specified2000-step settings, not a mathematical inability to fit these states.
+
 No production weights, decoder source, pilot checkpoints or selection settings were changed. No selection worlds are used to choose these experiments. Update0 is used only as the expressly requested initialization/identity reference.
 
 ## Step 0 — accuracy needed for recovery
@@ -100,7 +106,7 @@ Linear(in_features=192, out_features=64, bias=True)
 Linear(in_features=3, out_features=64, bias=False)
 ```
 
-All coordinate statistics (minimum, median, maximum, population SD) are in `results/p4/projection_distillation/scaling_copies/input_scales.csv` and `step1_architecture_inputs.json`. The additive exact-condition coordinates are reported separately.
+All coordinate statistics (minimum, median, maximum, population SD) are in `results/p4/projection_distillation/scaling_copies/input_scales.csv` and `results/p4/projection_distillation/scaling_copies/physical_inputs/step1_architecture_inputs.json`. The additive exact-condition coordinates are reported separately.
 
 ## Step 2 — fixed physical units
 
@@ -139,6 +145,14 @@ Initialization scheme and architecture choices use final2000 training-state exac
 | 3 | 0.003 | 500 | 0.0439807 | 0.0434583 | 12.65270 | 3.21120 | 10.52116 | 1.78434 |
 | 3 | 0.003 | 1000 | 0.0330897 | 0.0326721 | 11.70236 | 3.19216 | 7.99569 | 1.47379 |
 | 3 | 0.003 | 2000 | 0.0723913 | 0.0721759 | 11.06171 | 4.21335 | 8.99892 | 4.40610 |
+| deep | 0.001 | 0 | 0.2839708 | 0.2832793 | 13.86936 | 3.46984 | 10.87818 | 4.69068 |
+| deep | 0.001 | 500 | 0.0755886 | 0.0749624 | 12.27606 | 2.45025 | 11.89511 | 1.81129 |
+| deep | 0.001 | 1000 | 0.0635614 | 0.0631328 | 15.18465 | 3.16092 | 18.61165 | 3.11089 |
+| deep | 0.001 | 2000 | 0.0331873 | 0.0327403 | 13.59128 | 2.89431 | 14.63761 | 2.30564 |
+| deep | 0.003 | 0 | 0.2839708 | 0.2832793 | 13.86936 | 3.46984 | 10.87818 | 4.69068 |
+| deep | 0.003 | 500 | 0.0446190 | 0.0446020 | 13.77997 | 2.67594 | 13.63399 | 2.10164 |
+| deep | 0.003 | 1000 | 0.0363261 | 0.0363148 | 12.54286 | 2.61620 | 12.48248 | 2.06822 |
+| deep | 0.003 | 2000 | 0.0552964 | 0.0548809 | 13.50573 | 5.15765 | 13.02720 | 5.68434 |
 | wide2 | 0.001 | 0 | 0.2838679 | 0.2831755 | 13.87042 | 3.46961 | 10.87982 | 4.69057 |
 | wide2 | 0.001 | 500 | 0.0831193 | 0.0824994 | 11.96476 | 2.71300 | 10.42922 | 1.81643 |
 | wide2 | 0.001 | 1000 | 0.0517741 | 0.0515941 | 12.72344 | 2.60876 | 8.96150 | 1.58539 |
@@ -148,12 +162,19 @@ Initialization scheme and architecture choices use final2000 training-state exac
 | wide2 | 0.003 | 1000 | 0.0364004 | 0.0360335 | 15.34260 | 3.41523 | 12.15527 | 1.60646 |
 | wide2 | 0.003 | 2000 | 0.0442904 | 0.0440107 | 14.31058 | 2.92035 | 8.56211 | 1.99143 |
 | wide4 | 0.001 | 0 | 0.2838679 | 0.2831755 | 13.87042 | 3.46961 | 10.87982 | 4.69057 |
+| wide4 | 0.001 | 500 | 0.0465843 | 0.0462170 | 16.28889 | 3.04089 | 18.15159 | 2.12693 |
+| wide4 | 0.001 | 1000 | 0.0372086 | 0.0368826 | 15.04547 | 2.79089 | 16.02583 | 1.64939 |
+| wide4 | 0.001 | 2000 | 0.0257906 | 0.0254853 | 15.62339 | 2.81925 | 16.04901 | 1.53149 |
+| wide4 | 0.003 | 0 | 0.2838679 | 0.2831755 | 13.87042 | 3.46961 | 10.87982 | 4.69057 |
+| wide4 | 0.003 | 500 | 0.0746700 | 0.0745016 | 12.57811 | 2.27101 | 10.35593 | 1.83553 |
+| wide4 | 0.003 | 1000 | 0.0331096 | 0.0326285 | 12.87955 | 2.34415 | 7.61664 | 0.96587 |
+| wide4 | 0.003 | 2000 | 0.0499447 | 0.0497484 | 8.65630 | 3.25688 | 2.89253 | 3.44396 |
 
 Native probability-mass residuals and hidden saturation are retained in every metric JSON. TV diagnostics normalize enumerated native logits, as in the prior accepted sweep; they do not alter the production normalizer. All intermediate and final saved checkpoints remain copies.
 
 ## Completed run costs
 
-Wall clock includes the tool/machine interruption during wide2_lr3e-03; median update time is reported separately.
+Wall clock includes interruptions during the capacity track; median update time is reported separately. The tool connection failed twice. Windows Kernel-Power events506/507 separately confirm Modern Standby from01:31:47 (Idle Timeout) to06:08:31 (Input Keyboard) on11December2026, affecting deep_lr3e-03. Training resumed in the same process and completed2000 updates; none of these pauses restarted training. See `interruption.json`.
 
 | Run | Parameters | Wall seconds | Median update seconds | Final exact TV |
 |:---|---:|---:|---:|---:|
@@ -163,8 +184,12 @@ Wall clock includes the tool/machine interruption during wide2_lr3e-03; median u
 | 2b_lr3e-03 | 62066 | 241.52 | 0.11994 | 0.0438865 |
 | 3_lr1e-03 | 62066 | 241.34 | 0.12057 | 0.0474652 |
 | 3_lr3e-03 | 62066 | 241.90 | 0.12058 | 0.0723913 |
+| deep_lr1e-03 | 70386 | 331.91 | 0.16456 | 0.0331873 |
+| deep_lr3e-03 | 70386 | 16929.22 | 0.16353 | 0.0552964 |
 | wide2_lr1e-03 | 85874 | 353.75 | 0.17657 | 0.0354435 |
 | wide2_lr3e-03 | 85874 | 1430.70 | 0.17701 | 0.0442904 |
+| wide4_lr1e-03 | 158066 | 876.30 | 0.30233 | 0.0257906 |
+| wide4_lr3e-03 | 158066 | 635.14 | 0.31523 | 0.0499447 |
 
 ## SiLU edge stress test
 
