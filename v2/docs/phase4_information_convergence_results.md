@@ -15,7 +15,7 @@ Common settings: same64 fixed states, exact-policy KL only, full batch, no clipp
 
 | Copy | TV1000 | TV2000 | TV5000 | TV10000 | Best TV | Best step | Status |
 |:---|---:|---:|---:|---:|---:|---:|:---|
-| A1 | 0.05718145 | — | — | — | 0.05325844 | 822 | RUNNING/last saved 1100 |
+| A1 | 0.05718145 | 0.03270404 | 0.01945636 | — | 0.01393048 | 7699 | RUNNING/last saved 7700 |
 | A2 | — | — | — | — | — | — | NOT STARTED |
 | A3 | — | — | — | — | — | — | NOT STARTED |
 
@@ -29,7 +29,7 @@ Common settings: same64 fixed states, exact-policy KL only, full batch, no clipp
 | A2 | 66162 | 64 | 64 | 64 | — | — |
 | A3 | 66162 | 64 | 64 | 64 | — | — |
 
-Revised queue: A1 resume, A2, A3 only; 77.4min estimated before restricted launch. Resume preserves Adam, RNG and cosine position. After A3: report and wait for owner confirmation. A4 and its benchmark are excluded.
+Revised queue: A1 resume, A2, A3 only; 59.7min estimated before restricted launch. Resume preserves Adam, RNG and cosine position. After A3: report and wait for owner confirmation. A4 and its benchmark are excluded.
 
 ## Part C — information audit
 
