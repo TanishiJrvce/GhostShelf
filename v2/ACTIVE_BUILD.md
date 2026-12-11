@@ -263,3 +263,8 @@ Next requested generalisation test is recorded but NOT STARTED: copy-only 2b/hea
 ## Head4 pretraining report: runtime exceeds24h; WAIT
 
 2026-12-11T12:32:51.211635+00:00: Actual mixed-world sampler/memory-mapped loading/collation/CUDA timing plus fixed evaluation estimates39.2–44.6hours for unchanged head4/30000 updates/1024-state batches. Prior8h number excluded real heterogeneous data-loading and evaluation. Peak allocated1104.5MiB,reserved1462MiB. CPU/GPU precision PASS; no training launched, no shrinking. Full section1 data report and seeds in docs/phase4_head4_pretraining_report.md. User go-ahead/decision required; no K recovery or selection.
+
+
+## Owner approved>24h; head4 launch preparation PASS
+
+Head4 remains30000updates/32worlds/1024examples, no clipping or size change. Full GPU residency3399.5MiB;20 reference/resident pairs have exact zero loss/FP64/FP32 gradient differences. Allocated peak4789.2MiB,reserved5124MiB. Updated projection27.0h plus required archive overhead. CPU checkpoint/RNG/optimizer resume and compressed-evaluation tests PASS. CPU exact156/reference/IPF tests PASS. See docs/phase4_head4_launch_preflight.md. All1000 andquarter checkpoints retained; per-update and100-step diagnostics; low-priority CPU background and5-minute system logs; automatic Windows-task recovery. Source/actual scaling snapshot recorded. Automatic launch is authorized; no K recovery or selection.
