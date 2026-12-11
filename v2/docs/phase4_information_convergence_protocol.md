@@ -50,3 +50,12 @@ After both B2b and A4 finish, compare their native basket-distribution forward t
 Report the owner's four diagnostic patterns using measured best and final TV, with A2/A3 locating which head benefits from state identity. The C steepness distributions and pair differences accompany the interpretation. No numeric definition of "extreme" steepness is invented after seeing results; report target/reference ratios and any judgement explicitly. These diagnostic patterns may overlap and are not a production acceptance gate.
 
 All outputs: `results/p4/projection_distillation/convergence_information/`. Entry points: `audit_phase4_head_information.py`, `run_phase4_information_convergence.py`, its checkpoint-preserving `resume_phase4_information_convergence.py`, and `benchmark_phase4_wide_trunk.py`.
+
+
+## Owner scope revision — A1–A3 only
+
+Recorded at 2026-12-11T02:30:39.983503+00:00. B2b and Bhead4 are COMPLETE. Final/best TV: B2b 0.01812337175911417 / 0.01812334136660466 (best step 9999); Bhead4 0.011399282439565004 / 0.011399282439565004 (best step 10000). Both meet the copy-only working TV target, not a downstream recovery gate.
+
+The owner excludes A4 and its latency benchmark. Only A1 (embedding both heads), A2 (G only), A3 (phi only) continue; then report and wait for owner confirmation. A1 had already started under the earlier authorization. To remove the old automatic A4 queue without changing numerical source hashes, worker 19940 was stopped after its saved step-1000 checkpoint and logged progress 1100. A1 resumes from 1000 with all Adam/RNG/cosine state preserved; 100 unsaved updates are replayed, with original logs retained. CPU replay maximum KL error 6.41e-7, TV error 1.04e-8; GPU replay KL/TV errors both zero.
+
+Restricted worker PID 29244 uses scripts/run_phase4_embedding_queue.py, with explicit SystemRequired/ExecutionRequired protection, no polling guard. Queue contains no A4. Estimated remaining active time reported before restricted launch: 75–80 minutes (manifest 77.36). Production weights and selection worlds remain untouched. The only action after A3 is reporting; no new experiment, benchmark or production change is authorized.

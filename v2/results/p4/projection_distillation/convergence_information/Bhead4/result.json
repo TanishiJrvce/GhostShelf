@@ -1,0 +1,161 @@
+{
+  "status": "COMPLETE",
+  "configuration": {
+    "variant": "Bhead4",
+    "steps": 10000,
+    "full_batch": 64,
+    "loss": "exact-policy KL only",
+    "gradient_clipping": false,
+    "optimizer": "Adam",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "cosine_start": 0.001,
+    "cosine_end": 1e-05,
+    "lr_definition": "eta(step)=eta_min+0.5*(eta_max-eta_min)*(1+cos(pi*(step-1)/(10000-1)))",
+    "activation": "tanh",
+    "source": {
+      "run_phase4_information_convergence.py": "608c633879548b984851760c84f5404ab9b40c3434668c7153618423abee73f9",
+      "phase4_information_models.py": "39547c6e3ac8b89a3f8152597558f42da03219f01c98a098acc28f786b97a9ff",
+      "phase4_copy_keepawake.py": "3c502a3316ce490001a878d05e8558254d84e1b3e0ed2613262c9a5a6950d272",
+      "phase4_overfit_sweep_data.py": "da60a47c9e5cd6399f909e0f936c9d83af0f8ac36058d656ddb8faaf3cc7bf6b"
+    },
+    "production_changed": false,
+    "selection_worlds_used": false,
+    "best_TV": "Evaluated from every pre-update training forward at steps0..9999, plus the final10000 forward. No held-out metric chooses it.",
+    "parameters": 158066,
+    "trunk_width": 64,
+    "G_hidden_width": 256,
+    "phi_hidden_width": 256,
+    "diagnostic_only": false
+  },
+  "reports": [
+    {
+      "step": 1000,
+      "G_RMSE_sigma": 11.214244145462295,
+      "phi_RMSE_sigma": 2.7655762121790013,
+      "G_exact_probability_weighted_RMSE_sigma": 8.069771851501846,
+      "phi_exact_probability_weighted_RMSE_sigma": 1.7378639209491198,
+      "mean_TV_network_free": 0.04503207063253675,
+      "mean_TV_network_exact": 0.04531648216945568,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "G_hidden_abs_ge_099_fraction": 0.07611792127071823,
+      "max_native_mass_error": 7.301035063966843e-06,
+      "diagnostic_TV_normalization_only": true,
+      "hidden_saturation": {
+        "G_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.07611792127071823
+        },
+        "phi_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.019963412996777657
+        },
+        "phi_3": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.18572519468313642
+        }
+      },
+      "parameter_count": 158066
+    },
+    {
+      "step": 2000,
+      "G_RMSE_sigma": 11.025232375392335,
+      "phi_RMSE_sigma": 2.697292441199144,
+      "G_exact_probability_weighted_RMSE_sigma": 7.806475432007034,
+      "phi_exact_probability_weighted_RMSE_sigma": 1.5067595735105859,
+      "mean_TV_network_free": 0.03458490036007478,
+      "mean_TV_network_exact": 0.03527332935559312,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "G_hidden_abs_ge_099_fraction": 0.07078729281767955,
+      "max_native_mass_error": 1.1291450575323658e-05,
+      "diagnostic_TV_normalization_only": true,
+      "hidden_saturation": {
+        "G_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.07078729281767955
+        },
+        "phi_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.01619142722878625
+        },
+        "phi_3": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.20599909371643393
+        }
+      },
+      "parameter_count": 158066
+    },
+    {
+      "step": 5000,
+      "G_RMSE_sigma": 9.985387261399499,
+      "phi_RMSE_sigma": 3.2586259981552743,
+      "G_exact_probability_weighted_RMSE_sigma": 5.852695012488785,
+      "phi_exact_probability_weighted_RMSE_sigma": 0.929827036060784,
+      "mean_TV_network_free": 0.01401124988660015,
+      "mean_TV_network_exact": 0.015156193416530019,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "G_hidden_abs_ge_099_fraction": 0.07616108425414364,
+      "max_native_mass_error": 1.4364863894167357e-05,
+      "diagnostic_TV_normalization_only": true,
+      "hidden_saturation": {
+        "G_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.07616108425414364
+        },
+        "phi_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.014500537056928034
+        },
+        "phi_3": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.40869193071965626
+        }
+      },
+      "parameter_count": 158066
+    },
+    {
+      "step": 10000,
+      "G_RMSE_sigma": 9.108651543475064,
+      "phi_RMSE_sigma": 3.1696057086812934,
+      "G_exact_probability_weighted_RMSE_sigma": 5.386452493119798,
+      "phi_exact_probability_weighted_RMSE_sigma": 1.0030834033017932,
+      "mean_TV_network_free": 0.009875812460597662,
+      "mean_TV_network_exact": 0.011399282439565004,
+      "mean_TV_free_exact": 0.002134000372487326,
+      "G_hidden_abs_ge_099_fraction": 0.08142696823204419,
+      "max_native_mass_error": 1.6936859353888778e-05,
+      "diagnostic_TV_normalization_only": true,
+      "hidden_saturation": {
+        "G_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.08142696823204419
+        },
+        "phi_1": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.015230598818474758
+        },
+        "phi_3": {
+          "activation": "Tanh",
+          "saturation_fraction": 0.4798142118689581
+        }
+      },
+      "parameter_count": 158066
+    }
+  ],
+  "best_TV": 0.011399282439565004,
+  "best_step": 10000,
+  "final_TV": 0.011399282439565004,
+  "seconds": 3025.1537155999995,
+  "median_update_seconds": 0.30101410000020223,
+  "max_update_seconds": 0.8680980999999974,
+  "keep_awake": {
+    "system_required": true,
+    "execution_required": true,
+    "reason": "GhostShelf authorized diagnostic runs in progress",
+    "pid": 19940,
+    "power_plan_modified": false
+  }
+}

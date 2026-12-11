@@ -40,6 +40,8 @@ def projection():
 
 def report():
     cases={};rows=[];cpu=read(OUT/'cpu_preflight.json')
+    restricted = (OUT/'embedding_only_queue.json').exists()
+    active_variants = VARIANTS[:-1] if restricted else VARIANTS
     for variant in VARIANTS:
         folder=OUT/variant;completed=read(folder/'result.json') if (folder/'result.json').exists() else None
         snapshots=[read(p) for p in sorted(folder.glob('metrics_*.json'))]
@@ -48,7 +50,7 @@ def report():
         for row in snapshots:rows.append(dict(variant=variant,step=row['step'],TV=row['mean_TV_network_exact'],
             native_mass_error=row['max_native_mass_error']))
     lines=['# Copy-only convergence, information and trunk experiments','',
-        'No production change. SiLU is rejected. Earlier width tests changed only the heads; this study separately tests shared-trunk width. No32 selection worlds choose a run or checkpoint.','',
+        'No production change. SiLU is rejected. Earlier width tests changed only the heads. No32 selection worlds choose a run or checkpoint. Shared-trunk A4 is excluded by the owner’s revised scope; no A4 training or latency benchmark will run.' if restricted else 'No production change. SiLU is rejected. Earlier width tests changed only the heads; this study separately tests shared-trunk width. No32 selection worlds choose a run or checkpoint.','',
         'Common settings: same64 fixed states, exact-policy KL only, full batch, no clipping, fresh Adam(0.9,0.999;eps1e-8),10000 updates; cosine learning rate exactly0.001→0.00001. All-update best TV is tracked from training logits. See [protocol](phase4_information_convergence_protocol.md).','',
         '## Part B — convergence','', '| Copy | TV1000 | TV2000 | TV5000 | TV10000 | Best TV | Best step | Status |',
         '|:---|---:|---:|---:|---:|---:|---:|:---|']
@@ -60,13 +62,17 @@ def report():
         return '| '+variant+' | '+' | '.join('—' if x is None else str(x) if isinstance(x,int) else f'{x:.8f}' for x in values)+' | '+status+' |'
     lines += [case_line(v) for v in ('B2b','Bhead4')]
     lines += ['','## Part A — limiting factor','', '| Copy | TV1000 | TV2000 | TV5000 | TV10000 | Best TV | Best step | Status |',
-        '|:---|---:|---:|---:|---:|---:|---:|:---|']+[case_line(v) for v in ('A1','A2','A3','A4')]
+        '|:---|---:|---:|---:|---:|---:|---:|:---|']+[case_line(v) for v in active_variants if v.startswith('A')]
     lines += ['','## Architecture and cost','', '| Copy | Parameters | Trunk width | G hidden | Phi hidden | Run seconds | Median update seconds |',
         '|:---|---:|---:|---:|---:|---:|---:|']
     for row in cpu['rows']:
+        if row['variant'] not in active_variants:continue
         d=row['dimensions'];done=cases[row['variant']]['completed']
         lines.append(f"| {row['variant']} | {row['parameters']} | {d['trunk']} | {d['G_hidden']} | {d['phi_hidden']} | "+('— | — |' if done is None else f"{done['seconds']:.2f} | {done['median_update_seconds']:.6f} |"))
-    if (OUT/'timing_projection.json').exists():
+    if restricted:
+        queue=read(OUT/'embedding_only_queue.json')
+        lines += ['',f"Revised queue: A1 resume, A2, A3 only; {queue['projected_remaining_seconds']/60:.1f}min estimated before restricted launch. Resume preserves Adam, RNG and cosine position. After A3: report and wait for owner confirmation. A4 and its benchmark are excluded."]
+    elif (OUT/'timing_projection.json').exists():
         t=read(OUT/'timing_projection.json');lines += ['',f"First measured run: {t['first_run_seconds']/60:.2f}min. Pre-remaining estimate: {t['remaining_seconds']/3600:.2f}h remaining, {t['total_training_seconds']/3600:.2f}h total active training. External downtime excluded. This estimate was recorded before the remaining runs."]
     c=read(OUT/'C/results.json');lines+=['','## Part C — information audit','',
         'See [full input, pair and economic-difference report](phase4_information_audit.md). Distances use fixed physical scaling and matched canonical potentials; native and known-gate controls are retained. Free potentials are not uniquely identified by policies.','',
@@ -81,14 +87,18 @@ def report():
     if passingB:lines += ['The owner’s **optimisation pattern is observed**: at least one PartB copy reached TV≤0.02. Which copy passed and whether the final checkpoint also passed are reported above. This establishes the fixed64-state result; no production recovery pass is claimed.']
     elif all(cases[v]['completed'] for v in ('B2b','Bhead4')):lines+=['PartB did not reach0.02 in these10000-step runs.']
     else:lines+=['PartB convergence result is pending; no diagnosis is assigned from an incomplete run.']
-    if all(cases[v]['completed'] for v in VARIANTS):
+    if restricted and all(cases[v]['completed'] for v in active_variants):
+        lines += [f"A1 bestTV={cases['A1']['completed']['best_TV']:.8f}; A2 bestTV={cases['A2']['completed']['best_TV']:.8f}; A3 bestTV={cases['A3']['completed']['best_TV']:.8f}.",
+                  'A4 was not run. Shared-trunk capacity is therefore untested. C has local target/reference outliers and gauge dependence; these alone do not prove missing economic information. No next experiment or production change is authorized.']
+        rt.dump(OUT/'completion.json',dict(status='COMPLETE_WAITING_FOR_OWNER',cases={v:dict(best_TV=cases[v]['completed']['best_TV'],best_step=cases[v]['completed']['best_step'],final_TV=cases[v]['completed']['final_TV']) for v in active_variants},excluded=['A4','A4 latency benchmark'],optimisation_pattern=bool(passingB),production_changed=False,selection_worlds_used=False))
+    elif not restricted and all(cases[v]['completed'] for v in VARIANTS):
         a1=cases['A1']['completed'];a4=cases['A4']['completed']
         lines += [f"A1 bestTV={a1['best_TV']:.8f} (≤0.005: {a1['best_TV']<=.005}); A4 bestTV={a4['best_TV']:.8f} (≤0.02: {a4['best_TV']<=.02}).",
             f"A2 bestTV={cases['A2']['completed']['best_TV']:.8f}; A3 bestTV={cases['A3']['completed']['best_TV']:.8f}.",
             'C has local target/reference outliers and gauge dependence, so it does not supply a newly invented scalar definition of “extreme.” Interpret trunk/missing-information patterns jointly with the measured A/B outcomes and the five pairs, rather than treating coordinate steepness alone as a proof.']
         rt.dump(OUT/'completion.json',dict(status='COMPLETE',cases={v:dict(best_TV=cases[v]['completed']['best_TV'],best_step=cases[v]['completed']['best_step'],
             final_TV=cases[v]['completed']['final_TV']) for v in VARIANTS},optimisation_pattern=bool(passingB),production_changed=False,selection_worlds_used=False))
-    if (OUT/'A4_latency.json').exists():
+    if not restricted and (OUT/'A4_latency.json').exists():
         timing=read(OUT/'A4_latency.json');lines+=['','## A4 forward timing','',timing['scope'],'',
             '| Device | Products | Current median ms | A4 median ms | A4/current |','|:---|---:|---:|---:|---:|']
         for ratio in timing['ratios']:

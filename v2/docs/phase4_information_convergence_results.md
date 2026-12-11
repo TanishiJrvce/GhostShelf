@@ -1,6 +1,6 @@
 # Copy-only convergence, information and trunk experiments
 
-No production change. SiLU is rejected. Earlier width tests changed only the heads; this study separately tests shared-trunk width. No32 selection worlds choose a run or checkpoint.
+No production change. SiLU is rejected. Earlier width tests changed only the heads. No32 selection worlds choose a run or checkpoint. Shared-trunk A4 is excluded by the owner’s revised scope; no A4 training or latency benchmark will run.
 
 Common settings: same64 fixed states, exact-policy KL only, full batch, no clipping, fresh Adam(0.9,0.999;eps1e-8),10000 updates; cosine learning rate exactly0.001→0.00001. All-update best TV is tracked from training logits. See [protocol](phase4_information_convergence_protocol.md).
 
@@ -9,29 +9,27 @@ Common settings: same64 fixed states, exact-policy KL only, full batch, no clipp
 | Copy | TV1000 | TV2000 | TV5000 | TV10000 | Best TV | Best step | Status |
 |:---|---:|---:|---:|---:|---:|---:|:---|
 | B2b | 0.05072675 | 0.03798609 | 0.02459026 | 0.01812337 | 0.01812334 | 9999 | COMPLETE |
-| Bhead4 | 0.04531648 | 0.03527333 | — | — | 0.01636583 | 4392 | RUNNING/last saved 4400 |
+| Bhead4 | 0.04531648 | 0.03527333 | 0.01515619 | 0.01139928 | 0.01139928 | 10000 | COMPLETE |
 
 ## Part A — limiting factor
 
 | Copy | TV1000 | TV2000 | TV5000 | TV10000 | Best TV | Best step | Status |
 |:---|---:|---:|---:|---:|---:|---:|:---|
-| A1 | — | — | — | — | — | — | NOT STARTED |
+| A1 | 0.05718145 | — | — | — | 0.05325844 | 822 | RUNNING/last saved 1100 |
 | A2 | — | — | — | — | — | — | NOT STARTED |
 | A3 | — | — | — | — | — | — | NOT STARTED |
-| A4 | — | — | — | — | — | — | NOT STARTED |
 
 ## Architecture and cost
 
 | Copy | Parameters | Trunk width | G hidden | Phi hidden | Run seconds | Median update seconds |
 |:---|---:|---:|---:|---:|---:|---:|
 | B2b | 62066 | 64 | 64 | 64 | 1331.52 | 0.125293 |
-| Bhead4 | 158066 | 64 | 256 | 256 | — | — |
+| Bhead4 | 158066 | 64 | 256 | 256 | 3025.15 | 0.301014 |
 | A1 | 68210 | 64 | 64 | 64 | — | — |
 | A2 | 66162 | 64 | 64 | 64 | — | — |
 | A3 | 66162 | 64 | 64 | 64 | — | — |
-| A4 | 667250 | 256 | 64 | 64 | — | — |
 
-First measured run: 22.19min. Pre-remaining estimate: 3.15h remaining, 3.52h total active training. External downtime excluded. This estimate was recorded before the remaining runs.
+Revised queue: A1 resume, A2, A3 only; 77.4min estimated before restricted launch. Resume preserves Adam, RNG and cosine position. After A3: report and wait for owner confirmation. A4 and its benchmark are excluded.
 
 ## Part C — information audit
 
