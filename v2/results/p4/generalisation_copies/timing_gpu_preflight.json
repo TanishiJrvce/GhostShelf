@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "precision": [
+    {
+      "products": 2,
+      "exact_policy_max_TV": 2.700373121455282e-12
+    },
+    {
+      "products": 3,
+      "exact_policy_max_TV": 5.9678963160170184e-12
+    },
+    {
+      "variant": "B2b",
+      "products": 2,
+      "gradient_relative_error": 5.707326485016552e-06,
+      "KL_absolute_error": 3.963058325950897e-09,
+      "TV_absolute_error": 5.794275614867672e-10
+    },
+    {
+      "variant": "B2b",
+      "products": 3,
+      "gradient_relative_error": 1.5997077591717298e-05,
+      "KL_absolute_error": 1.2498687973483413e-08,
+      "TV_absolute_error": 3.1038156766971525e-09
+    },
+    {
+      "variant": "Bhead4",
+      "products": 2,
+      "gradient_relative_error": 6.277565590068592e-06,
+      "KL_absolute_error": 2.093362638788676e-08,
+      "TV_absolute_error": 8.236944459838469e-10
+    },
+    {
+      "variant": "Bhead4",
+      "products": 3,
+      "gradient_relative_error": 1.5244815686635364e-05,
+      "KL_absolute_error": 1.2499877244387392e-09,
+      "TV_absolute_error": 2.7359560728079657e-09
+    }
+  ],
+  "timing": [
+    {
+      "variant": "B2b",
+      "timed_update_seconds": [
+        1.1207562999989023,
+        0.7854404999998224,
+        0.8004307999999583
+      ],
+      "median_seconds": 0.8004307999999583,
+      "max_seconds": 1.1207562999989023,
+      "requested_updates": 78534144,
+      "estimated_hours": 17461.42991923109,
+      "estimated_hours_using_max": 24449.343514728054,
+      "mean_exposures_per_state": {
+        "2": 64147.14266023432,
+        "3": 10000.000429749402
+      },
+      "GPU_peak_allocated_MiB": 86.169921875,
+      "caveat": "Compute timing from representative repeated worlds; excludes disk/world loading and periodic evaluation, so full runtime may be higher. These are disposable timing updates, not a training run."
+    },
+    {
+      "variant": "Bhead4",
+      "timed_update_seconds": [
+        0.9646271999990859,
+        0.9474958999999217,
+        0.9629421999998158
+      ],
+      "median_seconds": 0.9629421999998158,
+      "max_seconds": 0.9646271999990859,
+      "requested_updates": 78534144,
+      "estimated_hours": 21006.62261068398,
+      "estimated_hours_using_max": 21043.38095306806,
+      "mean_exposures_per_state": {
+        "2": 64147.14266023432,
+        "3": 10000.000429749402
+      },
+      "GPU_peak_allocated_MiB": 154.94970703125,
+      "caveat": "Compute timing from representative repeated worlds; excludes disk/world loading and periodic evaluation, so full runtime may be higher. These are disposable timing updates, not a training run."
+    }
+  ],
+  "cap_hours": null,
+  "training_started": false,
+  "decision": "Report these estimates and wait for owner go-ahead before any training",
+  "source_sha256": "f600a1d09076e6dbd0bad587c8c6fa3170150a2dcabda17439741dff919d42f7"
+}

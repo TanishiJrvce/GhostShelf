@@ -233,3 +233,8 @@ Next requested generalisation test is recorded but NOT STARTED: copy-only 2b/hea
 ## A1–A3 COMPLETE — stopped for owner confirmation
 
 2026-12-11T05:58:54.422652+00:00: A1 finalTV0.013576401059941503, best0.013576354893710134 at9998; A2 final/best0.016675646402595896 at10000; A3 final/best0.017843968566427552 at10000. All10,000 updates completed; queue status COMPLETE_WAITING_FOR_OWNER. GPU worker exited, GPU memory0MiB. Full curves and interpretation are in docs/phase4_information_convergence_results.md. All embeddings beat2b final0.01812337175911417, but head4 final0.011399282439565004 remains best. No A1<=0.005 result, so prescribed missing-information pattern is not established; fixed-state optimisation succeeds. A4 not run. Generalisation and K recovery NOT STARTED; wait for owner confirmation. Checkpoints remain local, no production change.
+
+
+## Generalisation data preparation; actor training ON HOLD
+
+2026-12-11T07:46:53.202057+00:00: Owner approved missing full-policy rebuild. Fixed pool152J2/145J3; fresh16+16; zero required seed overlap. CPU/GPU preflights PASS. Data-only worker31096 is running, no training launcher exists in that worker. No6-hour cap. Literal10000visits/state implies78,534,144 updates (~17461/21007 compute hours for2b/head4); owner must review estimates and approve training. See docs/phase4_generalisation_protocol.md. A1–A3 remain COMPLETE; A4 not run. No K recovery or selection.
