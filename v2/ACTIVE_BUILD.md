@@ -258,3 +258,8 @@ Next requested generalisation test is recorded but NOT STARTED: copy-only 2b/hea
 ## Policy rebuild COMPLETE, verified337/337
 
 2026-12-11T12:23:59.315065+00:00: Every expected policy file has a COMPLETE record and matching SHA256; no missing/extra world or checksum failure. Training152J2/145J3, fresh16+16, historical8. Required overlap counts zero. Fresh policy/occupancy/sample generation785.864seconds (13.10min), excluding earlier separately unmeasured grid compilation. Head4-only30000-update compute projection8.0245hours; total loading/evaluation runtime remains unmeasured. Worker exited normally and GPU memory0MiB. Scheduled rebuild automation26a8a4c9-ee7d-4938-ae3c-1c74d3437adf deleted on completion. WAIT for owner; no actor training,K recovery or selection run started. See results/p4/generalisation_copies/data_completion_report.json.
+
+
+## Head4 pretraining report: runtime exceeds24h; WAIT
+
+2026-12-11T12:32:51.211635+00:00: Actual mixed-world sampler/memory-mapped loading/collation/CUDA timing plus fixed evaluation estimates39.2–44.6hours for unchanged head4/30000 updates/1024-state batches. Prior8h number excluded real heterogeneous data-loading and evaluation. Peak allocated1104.5MiB,reserved1462MiB. CPU/GPU precision PASS; no training launched, no shrinking. Full section1 data report and seeds in docs/phase4_head4_pretraining_report.md. User go-ahead/decision required; no K recovery or selection.
