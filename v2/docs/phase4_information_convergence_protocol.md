@@ -25,7 +25,7 @@ All start from the same update-0-based 2b initialization, with freshly reset tan
 
 New head-input columns initially have zero weights. The state codes use identical seeded nonzero Gaussian initializations in A1/A2/A3; zero codes and zero outgoing weights together would block their learning, so that initialization is deliberately avoided. CPU checks confirm nonzero code gradients on the second update. State codes require private fixed-state IDs and are explicitly invalid for production inference.
 
-A4 retains the original 64-coordinate blocks and initializes additional hidden units independently; extra head-input connections start at zero. Heads remain 64-wide, with input dimensions expanded to 260 (G) and 296 (phi) to accept the 256-coordinate trunk. The initial potential discrepancy is 1.06e-7 sigma units from FP32 matrix-shape rounding, not a claim of bit identity. CPU checks confirm gradients reach the added trunk units.
+A4 retains the original 64-coordinate blocks and initializes additional hidden units independently; extra head-input connections start at zero. Heads remain 64-wide, with input dimensions expanded to 260 (G) and 296 (phi) to accept the 256-coordinate trunk. The initial potential discrepancy is below 1.06e-7 sigma units from FP32 matrix-shape rounding, not a claim of bit identity. CPU checks confirm gradients reach the added trunk units.
 
 Common training: same 64 states (32 tied, 32 untied); exact-policy KL only; full batch; no gradient clipping; Adam betas (0.9, 0.999), epsilon 1e-8. All ten thousand optimizer updates use
 
@@ -41,7 +41,7 @@ CPU checks and CPU/GPU precision checks for all six copies passed. Only the full
 
 The first command-session worker was externally terminated after logged step 2100, without a Python/CUDA traceback. Its durable checkpoint 2000 and best checkpoint 1992 were retained. CPU replay at 2001/2002 passed; the restored GPU forward matched the old log exactly (KL and TV differences zero). Adam was not reset. The recovered worker runs as a hidden native Windows process with separate resume logs; original logs remain preserved. Timing reports distinguish active segments, replay and external downtime.
 
-The worker holds Windows SystemRequired and ExecutionRequired requests while active, releases them at exit, and changes no power-plan settings. Both API requests and cleanup were tested. The administrator-only `powercfg /requests` listing was unavailable; this does not change the successful API return values. AC connection was requested after measuring battery-only operation at 86%.
+The worker holds scoped Windows power requests and changes no power-plan settings. A label correction was identified: the original frozen helper requests type0(DisplayRequired), not type1(SystemRequired), plus type3(ExecutionRequired). The requested explicit SystemRequired protection is now provided by `hold_phase4_system_awake.py`, bound to the live worker handle with a zero-polling kernel wait; it releases requests automatically when that worker exits. Its explicit SystemRequired=1 and ExecutionRequired=3 API calls and cleanup passed. Numerical sources, weights, optimizer and schedules were not changed or restarted for this correction. See [Microsoft’s request types](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-powersetrequest). The administrator-only `powercfg /requests` listing was unavailable. AC was subsequently confirmed connected/battery100%.
 
 ## A4 latency and interpretation
 

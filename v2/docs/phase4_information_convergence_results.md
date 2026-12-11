@@ -8,8 +8,8 @@ Common settings: same64 fixed states, exact-policy KL only, full batch, no clipp
 
 | Copy | TV1000 | TV2000 | TV5000 | TV10000 | Best TV | Best step | Status |
 |:---|---:|---:|---:|---:|---:|---:|:---|
-| B2b | 0.05072675 | 0.03798609 | 0.02459026 | — | 0.01927770 | 7083 | RUNNING/last saved 7100 |
-| Bhead4 | — | — | — | — | — | — | NOT STARTED |
+| B2b | 0.05072675 | 0.03798609 | 0.02459026 | 0.01812337 | 0.01812334 | 9999 | COMPLETE |
+| Bhead4 | 0.04531648 | 0.03527333 | — | — | 0.01636583 | 4392 | RUNNING/last saved 4400 |
 
 ## Part A — limiting factor
 
@@ -24,12 +24,14 @@ Common settings: same64 fixed states, exact-policy KL only, full batch, no clipp
 
 | Copy | Parameters | Trunk width | G hidden | Phi hidden | Run seconds | Median update seconds |
 |:---|---:|---:|---:|---:|---:|---:|
-| B2b | 62066 | 64 | 64 | 64 | — | — |
+| B2b | 62066 | 64 | 64 | 64 | 1331.52 | 0.125293 |
 | Bhead4 | 158066 | 64 | 256 | 256 | — | — |
 | A1 | 68210 | 64 | 64 | 64 | — | — |
 | A2 | 66162 | 64 | 64 | 64 | — | — |
 | A3 | 66162 | 64 | 64 | 64 | — | — |
 | A4 | 667250 | 256 | 64 | 64 | — | — |
+
+First measured run: 22.19min. Pre-remaining estimate: 3.15h remaining, 3.52h total active training. External downtime excluded. This estimate was recorded before the remaining runs.
 
 ## Part C — information audit
 
@@ -43,6 +45,8 @@ See [full input, pair and economic-difference report](phase4_information_audit.m
 
 ## Interpretation
 
-PartB convergence result is pending; no diagnosis is assigned from an incomplete run.
+The owner’s **optimisation pattern is observed**: at least one PartB copy reached TV≤0.02. Which copy passed and whether the final checkpoint also passed are reported above. This establishes the fixed64-state result; no production recovery pass is claimed.
 
 All states remain simulation-only. State embeddings are diagnostic identities and cannot be deployed. Production weights, pilot artifacts and prior selection results are preserved.
+
+![Copy-only convergence](../results/p4/projection_distillation/convergence_information/convergence.svg)

@@ -2,6 +2,9 @@
 import argparse
 import csv
 import json
+import math
+import os
+import sys
 from pathlib import Path
 import phase4_runtime as rt
 
@@ -94,6 +97,41 @@ def report():
             lines.append(f"| {ratio['device']} | {ratio['products']} | {old['median_seconds']*1000:.3f} | {new['median_seconds']*1000:.3f} | {ratio['A4_over_current_decoder_component']:.3f} |")
         lines += ['',timing['phase5_projection']]
     lines+=['','All states remain simulation-only. State embeddings are diagnostic identities and cannot be deployed. Production weights, pilot artifacts and prior selection results are preserved.']
+    # Read-only trajectory plot. Splice resumed segments at their actual
+    # checkpoint; never plot discarded original updates as a continuation.
+    trajectories={}
+    for variant,case in cases.items():
+        folder=OUT/variant;parts=[(0,folder/'training.jsonl')]
+        parts += sorted((int(p.stem.split('_')[-1]),p) for p in folder.glob('training_resume_*.jsonl'))
+        points={}
+        for index,(start,p) in enumerate(parts):
+            if not p.exists():continue
+            end=parts[index+1][0] if index+1<len(parts) else 10000
+            content=p.read_text().splitlines()
+            for line_index,line in enumerate(content):
+                try:r=json.loads(line)
+                except json.JSONDecodeError:
+                    if line_index==len(content)-1 and not case['completed']:continue
+                    raise RuntimeError(f'Malformed durable training row: {p}:{line_index+1}')
+                if start<r['step']<=end:points[r['step']-1]=r['TV_before_update']
+        if case['completed']:points[10000]=case['completed']['final_TV']
+        if points:trajectories[variant]=sorted(points.items())
+    if trajectories:
+        sys.path.insert(0,str(rt.ROOT/'.deps-plot'));os.environ.setdefault('MPLCONFIGDIR',str(OUT/'plot_cache'))
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot as plt
+        fig,axes=plt.subplots(2,1,figsize=(9,7),gridspec_kw=dict(height_ratios=[3,1]),sharex=True)
+        for variant,points in trajectories.items():
+            xs=[p[0] for p in points];ys=[max(p[1],1e-10) for p in points]
+            axes[0].plot(xs,ys,alpha=.75,linewidth=1,label=variant)
+        axes[0].axhline(.02,color='firebrick',linestyle='--',label='Working TV target0.02')
+        axes[0].set(yscale='log',ylabel='Exact-policy TV on fixed64 states',title='Copy-only cosine convergence; no selection-world results')
+        axes[0].legend(fontsize=8);axes[0].grid(alpha=.2)
+        xs=list(range(1,10001));ys=[1e-5+.5*(1e-3-1e-5)*(1+math.cos(math.pi*(x-1)/9999)) for x in xs]
+        axes[1].plot(xs,ys,color='gray');axes[1].set(xlabel='Optimizer update',ylabel='Learning rate');axes[1].grid(alpha=.2)
+        fig.tight_layout();fig.savefig(OUT/'convergence.svg');fig.savefig(OUT/'convergence.png',dpi=140);plt.close(fig)
+        lines+=['','![Copy-only convergence](../results/p4/projection_distillation/convergence_information/convergence.svg)']
     path=rt.ROOT/'docs/phase4_information_convergence_results.md';path.write_text('\n'.join(lines)+'\n',encoding='utf-8')
     with (OUT/'reported_TV.csv').open('w',newline='') as f:
         writer=csv.DictWriter(f,fieldnames=['variant','step','TV','native_mass_error']);writer.writeheader();writer.writerows(rows)

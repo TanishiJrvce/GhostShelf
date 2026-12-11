@@ -11,7 +11,7 @@ import numpy as np
 import torch
 import phase4_runtime as rt
 from phase4_information_models import model
-from phase4_copy_keepawake import KeepAwake
+from hold_phase4_system_awake import SystemAwake as KeepAwake
 from phase4_conditioned_runout import single_conditions
 from phase4_history_data import independent_world,full_menus
 from phase4_complete_world import complete_world
