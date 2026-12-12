@@ -400,3 +400,7 @@ All24history+9pairtimingscomplete,nooptimizerupdates,oldmeasurementworker5208exi
 ## B timing pause and permitted resume — 2026-12-12T17:07:32.103742+00:00
 
 Head4healthy28800/30000,checkpoint28000saved. GuardpausedBproduceragain16:50UTC;latest200ratio1.024466 permitsresumeONLYproducer6832withverifiedcreationtime,363policiespreserved. Compact2456historiesstillheld,C1active25/27currentJ3candidategrid,noerrors. C2complete/delivered;GPUpreflightandscaleheldforhead4final. No numericalchanges.
+
+## C1 posterior precision comparison complete — 2026-12-12T17:38:27.827070+00:00
+
+All16fresh156weekhistoriesPASSpredeclaredmeanK/KLcomparison: maxabsdeltaK.000172906,maxKpostKL1.29667e-7,maxjointLLdiff.001177717;combinedGPUpeak5426MiB. ExistingmixedpathvsCPUFP64reference,nooptimizer. PROPOSEONLYposteriorgradientguard1e-3;ownerconfirmationpending;otherguardsunchangedincludinglossabs1e-5;noGPU64fallbackneededbyconditionalrule. Fulltable docs/phase4_C1_precision_comparison.md. C1workernormalexit. Head4healthy29325/30000,checkpoint29000saved;ratio1.022166 permittedresumeONLYcompactconsumer3904from2456histories;B411policiesalreadyrunning. GPU40helduntilmainfinal+ownerprecisionconfirmation.
