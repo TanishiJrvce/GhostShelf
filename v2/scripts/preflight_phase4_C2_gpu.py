@@ -74,7 +74,8 @@ def cpu_check(spec,index,plan,path,manifest):
         limit=1e-12 if path=='full_fp64' else 1e-6
         if relative>limit or abs(value-l['posterior'])>1e-12:raise RuntimeError('Streamed history adjoint differs from validated CPU reference')
         with (OUT/f'cpu_gradients_J{j}.npz').open('wb') as f:np.savez_compressed(f,**vectors(g))
-        rows.append(dict(products=j,loss=l,raw_norms={k:core.norm(v) for k,v in g.items()},stream_reference_gradient_relative=relative,**d))
+        if d['products']!=j:raise RuntimeError('CPU fixture basket metadata mismatch')
+        rows.append(dict(d,loss=l,raw_norms={k:core.norm(v) for k,v in g.items()},stream_reference_gradient_relative=relative))
     result=dict(status='PASS',manifest=manifest,fixtures=rows,optimizer_updates=0,small_CPU_dry_run=True)
     dump(OUT/'cpu_check.json',result);return result
 
@@ -120,7 +121,8 @@ def timing(a,spec,index,plan,path):
                 torch.cuda.synchronize();start=time.perf_counter();g,l,d=objective.compute(a,spec,index,20000+repeat*2+j-2,plan,'cuda',path,h_override=h)
                 opt=torch.optim.Adam(a.parameters(),lr=0.,betas=(.9,.999),eps=1e-8);tick=time.perf_counter()
                 core.apply(a,opt,g,{k:1. for k in g});torch.cuda.synchronize();optimizer_seconds=time.perf_counter()-tick
-                row=dict(repeat=repeat,products=j,histories=h,loss=l,optimizer_seconds=optimizer_seconds,total_seconds=time.perf_counter()-start,**d,**memory())
+                if d['products']!=j or d['histories']!=h:raise RuntimeError('Timing fixture basket/history metadata mismatch')
+                row=dict(d,repeat=repeat,loss=l,optimizer_seconds=optimizer_seconds,total_seconds=time.perf_counter()-start,**memory())
                 dump(dest,row);rows.append(row);dump(OUT/'progress.json',dict(stage='UNSHARED_GPU_TIMING',done=len(rows),total=12))
     groups={f'J{j}_H{h}':metrics.dist([r['total_seconds'] for r in rows if r['products']==j and r['histories']==h]) for j in (2,3) for h in (8,16)}
     chosen=[groups[f"J{j}_H{plan['history_settings'][str(j)]['histories']}"]['median'] for j in (2,3)]

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\jtani\.codex\worktrees\7b3c\POME_EL_v2\v2\scripts\preflight_phase4_C2_gpu.py", line 220, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "C:\Users\jtani\.codex\worktrees\7b3c\POME_EL_v2\v2\scripts\preflight_phase4_C2_gpu.py", line 194, in main
+    cpu_file=OUT/'cpu_check.json';cpu=json.loads(cpu_file.read_text()) if cpu_file.exists() else cpu_check(spec,index,plan,path,manifest)
+                                                                                                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\jtani\.codex\worktrees\7b3c\POME_EL_v2\v2\scripts\preflight_phase4_C2_gpu.py", line 77, in cpu_check
+    rows.append(dict(products=j,loss=l,raw_norms={k:core.norm(v) for k,v in g.items()},stream_reference_gradient_relative=relative,**d))
+                ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: dict() got multiple values for keyword argument 'products'

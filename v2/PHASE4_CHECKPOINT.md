@@ -112,3 +112,7 @@ Reproduce the saved build from the repository root:
 `--stage reference` runs CPU tests/theory only; `--stage finalize --resume` repeats sequence validation and freezing using saved weights. These commands require the project-isolated `.deps-phase4` environment, which `phase4_runtime.py` loads automatically under the available CPython3.13 interpreter.
 
 The public API is `scripts/phase4_decoder.py`. Preserve its range/accuracy flags. `single_tensor` is differentiable; `basket_grid` provides the validated small-basket hybrid; `scalable_distribution` returns the raw actor with an explicit failed-accuracy flag. Inference must not silently clamp parameters into the training range or substitute the raw actor for the validated hybrid. The core whole-trip architecture has not been replaced by conditioning on observed trip weeks. Phase 5 and real-data inference have not started.
+
+## Current head4 final result —13December2026
+
+Head4 policy-only30k run and337world final evaluation COMPLETE. FreshJ3occupancyTV0.05108495,maxworld0.16647950: fixed0.02/0.05generalisationcriteria NOTMET. FreshJ2occupancy0.03099148 vsstep4000.05358985; no-regressionguardPASS. Final30000remainssole result; no retrospectivecheckpointchoice orscalablefreeze. See docs/phase4_head4_final_results.md. Preflight/scale diagnostics are authorized; no productionfine-tune. Older refined-decoder results below/above do not establish a head4neural recovery pass.
