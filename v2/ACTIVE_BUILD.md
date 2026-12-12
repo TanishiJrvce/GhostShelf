@@ -344,3 +344,13 @@ CPUcheckPASS directANOVAexact;negativeBretained. J2complete64gradients: B3429.51
 ## Head4 scheduled evaluation22500 COMPLETE — 2026-12-12T10:51:23.947682+00:00
 
 All337worlds/8964compressedcandidate archives complete,989.86s. CheckpointSHA e3ac7b912b73669bc5b36acc4370a7187106eaae7a96bb2090a1d4412c6a18e0. FreshJ3 occupancyTV.04692621 (15000 .05105817),uniform.11797173,worldmax.14265780 (prior.13282986);trainingJ3 occupancy.02713193/uniform.09131173. FreshJ2 occupancy.03233658/uniform.05960503;trainingJ2 occupancy.01563378/uniform.04573704. FreshJ3 mean/max criteria stillnotmet (.02/.05),targetgapto.01 .03692621;bothJ2guardsPASSvsstep400. Averageimprovementdoesnoteraseworseworstworld. Allper-world/K/tie/P90strata andnative/exact perstatearchives saved. Monitoringnotselection:continueunchanged30000final;noneuralKrecovery/newtraining launched. See docs/phase4_head4_generalisation_results.md andresult_metrics.json.
+
+
+## Timing recovery: C1 alone resumed — 2026-12-12T12:03:04.346709+00:00
+
+Head4 healthy23750/30000,checkpoint23000saved;unchanged. GuardhadpausedoldC2 at10:49UTC(15/30timings),thenC1at10:59UTC;Bjobsandgradientbuilderremainpaused. Latestrolling200 ratio1.016875 (1.7percentabovefixedbaseline) permitsonehighestpriorityresume. C1PID24540 resumedwithcreation-timeverifiednativehandle;no restart or newoptimizer. C2gradient79/128andB243policies/1832historiespreserved. No otherjobresumed. Scheduled22500evaluation alreadyreported/backedup7ce89fa;donotduplicate.
+
+
+## C2 sweep resume and pause-adjusted operational timing — 2026-12-12T12:35:33.427877+00:00
+
+Head4healthy24250/30000,checkpoint24000saved;rollingratio1.038728. ResumedONLYoldC2sweepPID25740at12:33:57UTC from15/30,verifiedcreationtime;C1continues,otherjobsremainpaused. No running source or modelchanged. Perf-countermeasurementincludesnativeprocesssuspension;rawtimerrecordsarepreserved. Newphase4_pause_timing.py subtractsonlydocumentednativepauseoverlap intoSEPARATEactive-timingartifacts (contention/I/Oremain). FiveintervaltestsPASS. Retrospectiveendpointsusefilemtime,withwrite-laglimitationexplicit;newselectedpreflightusesdirectstart/endclocks.600s cutoffunchanged. Newselectedsourcewasnotrunning/noexistingmanifest;future sourceguardincludeshelper. Variancecomponentsstillgoverngrouping,noextraqueries/updates.

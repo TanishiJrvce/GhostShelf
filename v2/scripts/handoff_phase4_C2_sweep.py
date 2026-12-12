@@ -33,14 +33,24 @@ def main():
     try:
         while not target.exists():
             event=api.WaitForMultipleObjects(2,handles,False,0xffffffff)
-            if event==0:raise RuntimeError('Old C2 exited before finishing timings; inspect stderr')
+            if event==0:
+                if target.exists():break
+                raise RuntimeError('Old C2 exited before finishing timings; inspect stderr')
             if event!=1:raise ctypes.WinError(ctypes.get_last_error())
             # Reset before checking path, so atomic renames cannot be missed.
             if not api.FindNextChangeNotification(notification):raise ctypes.WinError(ctypes.get_last_error())
         summary=json.loads(target.read_text())
-        if summary['status']!='COMPLETE':raise RuntimeError('Old timing sweep failed, not a handoff')
+        complete_cases=len(list(OUT.glob('timing_?_?_?.json')))
+        allowed=summary['status']=='COMPLETE' or (summary['status']=='NO_HISTORY_COUNT_UNDER_TEN_MINUTES' and complete_cases==30)
+        if not allowed:raise RuntimeError('Old timing sweep failed before closing30cases; inspect stderr')
+        # The old raw wall-clock cutoff may include native suspension. Preserve
+        # its status, never relabel it PASS. The new preflight has its own
+        # pause-adjusted combined600s check before any optimizer movement.
+        api.GetExitCodeProcess.argtypes=[ctypes.c_void_p,ctypes.POINTER(ctypes.c_uint)]
+        exit_code=ctypes.c_uint()
+        if not api.GetExitCodeProcess(process,ctypes.byref(exit_code)):raise ctypes.WinError(ctypes.get_last_error())
         record=json.loads(record_path.read_text())
-        if not record['paused']:
+        if exit_code.value==259 and not record['paused']:
             native=ctypes.WinDLL('ntdll');native.NtSuspendProcess.argtypes=[ctypes.c_void_p];native.NtSuspendProcess.restype=ctypes.c_long
             if native.NtSuspendProcess(process):raise RuntimeError('Could not hold superseded C2 at timing boundary')
             record['paused']=True;record['paused_UTC']=datetime.now(timezone.utc).isoformat()
@@ -48,7 +58,9 @@ def main():
         record_path.write_text(json.dumps(record,indent=2))
         progress=json.loads((OUT/'progress.json').read_text())
         result=dict(status='OLD_SWEEP_COMPLETE_HELD_FOR_NEW_CHOICES',PID=pid,creation_FILETIME=values[0].value,
-            time_UTC=datetime.now(timezone.utc).isoformat(),progress_at_boundary=progress,old_optimizer_updates_started=(OUT/'update_01.json').exists())
+            time_UTC=datetime.now(timezone.utc).isoformat(),progress_at_boundary=progress,old_optimizer_updates_started=(OUT/'update_01.json').exists(),
+            raw_timing_status=summary['status'],closed_timing_cases=complete_cases,process_already_exited=exit_code.value!=259,
+            raw_limit_check_not_overridden=True,new_combined_pause_adjusted_check_required=True)
         if result['old_optimizer_updates_started']:raise RuntimeError('Old optimizer began before handoff; report, do not mix results')
         additions=OUT/'additions';additions.mkdir(exist_ok=True);(additions/'old_sweep_boundary.json').write_text(json.dumps(result,indent=2))
     finally:api.FindCloseChangeNotification(notification);api.CloseHandle(process)

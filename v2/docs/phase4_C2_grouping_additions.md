@@ -56,6 +56,14 @@ The new preflight first considers H8, then H4, using the grouping favored by the
 
 Component-sum timing estimates are verified with full combined CPU updates of each basket size before calibration. The combined check must pass the600-second rule. Then40 frozen-initializer calibration batches set fixed weights from raw-gradient medians; fresh Adam and40 disposable CPU updates follow, with the previously requested per-component5x past-median cap (window50, seeded with40 calibration norms). No global clip. All cap events, norm distributions, cosines and largest posterior-loss histories remain required. Sources, settings, optimizer/RNG and cap histories are saved. No scientific gate changes.
 
+### Operational suspension is separate from compute time
+
+Native suspension is included in the original workers' wall-clock timers. Preserve those raw readings. `phase4_pause_timing.py` writes separate active-timing artifacts subtracting only the overlap with documented native suspend/resume intervals. Contention, loading and I/O remain included. The suspended sweep case J3/H1/repeat2 recorded6368.840586seconds raw, including6243.444619seconds of intentional suspension:125.395967seconds active. Its policy/posterior sub-timers remain explicitly labelled raw where exact component endpoints were not stored.
+
+Retrospective timings infer the endpoint from the atomic result file's modification time, with small write-lag uncertainty stated. The future selected preflight uses direct UTC/performance-clock endpoints and records both raw and pause-adjusted durations. The600-second cutoff is unchanged. Preserve any old raw runtime-limit failure as such; it is not a numerical/hash guard pass and does not replace the new combined CPU check. The event waiter accepts a closed30-case raw timing sweep without declaring its raw resource check passed. It never permits an old optimizer update to begin.
+
+Worker-name journal matching follows restarts without assuming a fixed PID. Direct prospective timers use their actual current PID. Interval unions avoid duplicate/overlapping pause counts. Five CPU interval tests pass. Running sweep/gradient/model sources are unchanged; the selected preflight had not started when its timing instrumentation was updated.
+
 Scripts: `measure_phase4_C2_grouping.py`, `phase4_gradient_variance_components.py`, `handoff_phase4_C2_sweep.py`, `preflight_phase4_C2_selected.py`. Results live under `results/p4/head4_generalisation_30000/followup_ABC/C2/additions/`.
 
 ## Planning after head4

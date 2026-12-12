@@ -17,13 +17,14 @@ from diagnose_phase4_fresh_recovery15000 import setup,sha
 from prepare_phase4_generalisation import dump
 from phase4_io import save_torch
 from run_phase4_sigma_test import peak_memory_mb
+from phase4_pause_timing import PauseTimer,corrected_added_summary
 
 OUT=added.OUT/'selected_preflight'
 SEED=20270405
 
 
 def choose_settings():
-    timing=json.loads((added.OUT/'timing_summary.json').read_text());ps=timing['policy'];hs=timing['histories'];settings={}
+    timing=corrected_added_summary(added.OUT);ps=timing['policy'];hs=timing['histories'];settings={}
     for j in (2,3):
         variance=json.loads((added.OUT/f'variance_components_J{j}.json').read_text());selected=None;feasible=[]
         for h in (8,4):
@@ -54,7 +55,7 @@ def choose_settings():
         decision_rule='TryH8 thenH4, large-pool unbiased variance-components preference first, additive pairs thenreplacement then small if budget requires; higher-variance grouping only if preferred groupings all exceed600s',
         variance_estimator='Unbiased balanced random-effects B/W; bootstrap is diagnostic only',
         variance_component_SHA256={str(j):sha(added.OUT/f'variance_components_J{j}.json') for j in (2,3)},
-        source_measurement_SHA256=sha(added.OUT/'timing_summary.json'))
+        source_measurement_SHA256=sha(added.OUT/'timing_summary_active.json'),raw_measurement_SHA256=sha(added.OUT/'timing_summary.json'))
     dump(OUT/'choices.json',value);return value
 
 
@@ -69,16 +70,17 @@ def select_groups(index,rng,j,choice):
 
 
 def compute(a,spec,index,step,settings):
-    j=2+step%2;choice=settings[str(j)];rng=np.random.default_rng(SEED+step);tick=time.perf_counter()
+    j=2+step%2;choice=settings[str(j)];rng=np.random.default_rng(SEED+step);timer=PauseTimer()
     master=added.master_batch(spec,rng)
     # Each basket size keeps its own selected policy variant on EVERY update;
     # the alternating history size must not change the policy batch contract.
     b=[added.variant(master,settings[str(jj)]['pair_variant'])[jj-2] for jj in (2,3)]
     g,l=core.policy_components(a,b,'cpu',4);groups=select_groups(index,rng,j,choice);pg,pl,details=old.posterior(a,groups,j)
     g['posterior']=pg;l['posterior']=pl
+    timing=timer.finish()
     return g,l,dict(products=j,choice=choice,history_worlds=[x['seed'] for x in groups],posterior_details=details,
         policy_examples=sum(len(x['records'])*32 for x in b),distinct_policy_worlds_per_size=[len({i['seed'] for i in x['identities']}) for x in b],
-        compute_seconds=time.perf_counter()-tick,batch_seed=SEED+step,numpy_rng_end=rng.bit_generator.state)
+        compute_seconds=timing['active_wall_seconds'],pause_timing=timing,batch_seed=SEED+step,numpy_rng_end=rng.bit_generator.state)
 
 
 def cap_journal(rows):
@@ -113,7 +115,7 @@ def main():
     settings=choices['settings'];spec=json.loads((core.DATA/'inventory.json').read_text());index=json.loads((core.RUN/'aligned_training_tv/full_history_index.json').read_text())
     manifest=dict(checkpoint=15000,checkpoint_sha256=sha(core.RUN/'checkpoints/step_015000.pt'),settings=settings,
         calibration_batches=40,preflight_updates=40,seed=SEED,window=50,cap=5,production_training_authorized=False,
-        sources={s:sha(core.ROOT/'scripts'/s) for s in ('preflight_phase4_C2_selected.py','phase4_gradient_variance_components.py','measure_phase4_C2_grouping.py','preflight_phase4_C2_balanced.py','phase4_head4_full_objective.py')})
+        sources={s:sha(core.ROOT/'scripts'/s) for s in ('preflight_phase4_C2_selected.py','phase4_pause_timing.py','phase4_gradient_variance_components.py','measure_phase4_C2_grouping.py','preflight_phase4_C2_balanced.py','phase4_head4_full_objective.py')})
     path=OUT/'manifest.json'
     if path.exists() and json.loads(path.read_text())!=manifest:raise RuntimeError('Selected CPU preflight source/settings changed')
     dump(path,manifest)
