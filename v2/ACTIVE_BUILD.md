@@ -388,3 +388,7 @@ Owner authorized CPU-only test after head4final30k+evaluation, capacities2/flat,
 ## Timing-budget pauses preserved — 2026-12-12T15:37:40.487113+00:00
 
 Head4healthy27275/30000,checkpoint27000saved,noerrors. GuardpausedONLYBproducer6832at15:20UTCafter20.77percentrolling slowdown;thenONLYC2measurement5208at15:30after13.49percent. Latestregisteredbudgetstillabove10percent,so noresume. C1continueswithoutguardchange. B351/2000policies;compact2456historiesremainheld;C2historytimings23/24saved plusall9paircases. No source,objective,weights,batch,RNG or precisionchange. ResumehighestprioritypausedCPUworkeronlywhenbudgetpermits;newscalequeuesstillhelduntilmainfinal.
+
+## C2 final timing case resumed — 2026-12-12T16:07:33.632569+00:00
+
+Head4healthy27800/30000,checkpoint27000saved,noerrors. Latestrolling200ratio1.025111 within10percent; resumedONLYhighestprioritypausedC2worker5208 withverifiedcreationtime from23/24closedhistorytimings. Bproducer351policies andcompact2456historiesremainpaused. C1continues. No numericalsource,objective,optimizer,config orGPUpreflightchanges.
