@@ -354,3 +354,13 @@ Head4 healthy23750/30000,checkpoint23000saved;unchanged. GuardhadpausedoldC2 at1
 ## C2 sweep resume and pause-adjusted operational timing — 2026-12-12T12:35:33.427877+00:00
 
 Head4healthy24250/30000,checkpoint24000saved;rollingratio1.038728. ResumedONLYoldC2sweepPID25740at12:33:57UTC from15/30,verifiedcreationtime;C1continues,otherjobsremainpaused. No running source or modelchanged. Perf-countermeasurementincludesnativeprocesssuspension;rawtimerrecordsarepreserved. Newphase4_pause_timing.py subtractsonlydocumentednativepauseoverlap intoSEPARATEactive-timingartifacts (contention/I/Oremain). FiveintervaltestsPASS. Retrospectiveendpointsusefilemtime,withwrite-laglimitationexplicit;newselectedpreflightusesdirectstart/endclocks.600s cutoffunchanged. Newselectedsourcewasnotrunning/noexistingmanifest;future sourceguardincludeshelper. Variancecomponentsstillgoverngrouping,noextraqueries/updates.
+
+
+## C2 gradient build resumed — 2026-12-12T13:03:12.409686+00:00
+
+Head4healthy24750/30000,checkpoint24000saved;rollingratio1.013757. ResumedONLYnextpausedgradientworker5208 from79/128 usingverifiedcreationhandle. C1andoldtimingsweepcontinue;old27/30cases. Bjobsandoldalignedworkremainpaused. No model,objective,optimizer orsourcechange. J3variancecomponentsawaitall64storedgradients;nativepausesremainseparatefromcomputationtimings.
+
+
+## C2 original timing sweep complete; B producer resumed — 2026-12-12T13:35:48.042040+00:00
+
+Head4healthy25250/30000,checkpoint25000saved;rollingratio1.031449. OldC2all30timingsclosed,nooptimizerupdates;handoffverified. Pause-adjustedmedian/maxseconds J2 H1 109.58/158.46,H4 111.85/179.09,H8 124.15/190.61;J3 H1 160.70/280.18,H4 432.25/901.77,H8 535.46/1221.04. RawcutoffNO_HISTORY_COUNT retained;H1rawpauseinflationdoesnotreflectcompute,butJ3H4/H8genuinelyexceed600s in somecases. Newgrouping/additivecostsremainpending;nofinalpreflightchoiceyet. ReleasedonlysupersededpausedoldCPUworker25740 afterallartifacts/nooptimizercheck;resumedONLYnextBproducer6832from243worlds. Compact1832historiesstillpaused;C1andgradientbuildcontinue106/128. Docs/phase4_C2_original_timing_results.md.
