@@ -29,7 +29,7 @@ def components(v):
     within_ss=max(within_ss,0.)
     W=within_ss/(m*(n-1));MS_between=n*group_ss/(m-1);B=(MS_between-W)/n
     mean_norm=float(np.linalg.norm(mean));pred={}
-    for h in (4,8):
+    for h in (4,8,16):
         one=B+W/h;distinct=(B+W)/h
         preferred='distinct_worlds' if B>0 else 'one_world' if B==0 else None
         pred[str(h)]=dict(one_world_variance=one,distinct_worlds_variance=distinct,

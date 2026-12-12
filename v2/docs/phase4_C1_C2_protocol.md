@@ -1,5 +1,7 @@
 # C1/C2 measurements and compact histories
 
+> Owner update12December: the CPU600-second selection rule and CPU40-update preflight below are superseded. Current selection uses variance components/matched pair evidence; the40-update preflight runs on an unshared GPU only after head4 completes, C1 is reported and the owner confirms precision. See `phase4_C2_GPU_preflight_plan.md`. CPU timing remains diagnostic.
+
 Owner authorization: 12 December 2026. Head4 continues unchanged to30,000. Its final checkpoint remains the result. All new work is low priority under the10% timing budget, with lowest-priority-first pausing above budget. No full-objective production training is authorized; no numerical guard change is authorized.
 
 ## B: compact history consumer

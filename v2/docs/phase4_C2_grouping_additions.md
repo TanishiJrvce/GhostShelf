@@ -1,5 +1,7 @@
 # C2 additions and subsequent training order
 
+> Owner update12December: CPU runtime no longer chooses history count, grouping or pair variant. The historical600-second selection/check rules below are superseded by `phase4_C2_GPU_preflight_plan.md`. The CPU measurement workers continue unchanged; their bootstrap/runtime proposals are not the authoritative preflight settings.
+
 Owner authorization12December2026. The existing1/4/8 timing sweep continues unchanged. New work uses isolated CPU copies at checkpoint15,000, IDLE priority under the10% main-training budget. No full-objective production training is authorized.
 
 ## History-gradient variation

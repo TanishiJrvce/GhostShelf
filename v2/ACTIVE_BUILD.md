@@ -364,3 +364,15 @@ Head4healthy24750/30000,checkpoint24000saved;rollingratio1.013757. ResumedONLYne
 ## C2 original timing sweep complete; B producer resumed — 2026-12-12T13:35:48.042040+00:00
 
 Head4healthy25250/30000,checkpoint25000saved;rollingratio1.031449. OldC2all30timingsclosed,nooptimizerupdates;handoffverified. Pause-adjustedmedian/maxseconds J2 H1 109.58/158.46,H4 111.85/179.09,H8 124.15/190.61;J3 H1 160.70/280.18,H4 432.25/901.77,H8 535.46/1221.04. RawcutoffNO_HISTORY_COUNT retained;H1rawpauseinflationdoesnotreflectcompute,butJ3H4/H8genuinelyexceed600s in somecases. Newgrouping/additivecostsremainpending;nofinalpreflightchoiceyet. ReleasedonlysupersededpausedoldCPUworker25740 afterallartifacts/nooptimizercheck;resumedONLYnextBproducer6832from243worlds. Compact1832historiesstillpaused;C1andgradientbuildcontinue106/128. Docs/phase4_C2_original_timing_results.md.
+
+
+## Compact-target consumer resumed — 2026-12-12T14:03:00.835178+00:00
+
+Head4healthy25750/30000,checkpoint25000saved;rollingratio1.085351withintarget. ResumedONLYnextpausedconsumer3904from1832histories,verifiednativecreationtime. Policyproducer285/2000worlds;gradientbuilder124/128(J3 60/64),C1continues. No scientificsource/math/config change. All otherpausedoldalignedjobsremainheld. J3variancecomponentspendingfourstoredgradients;noextraqueriesforanalysis.
+
+
+## Owner removes CPU runtime selection; GPU40 held for confirmed path — 2026-12-12T14:30:48.898129+00:00
+
+CPU600s rule REMOVED from active selection; CPU40 entrydisabled and originalsourcearchivedunderrevisions. No CPU optimization preflight will start. NewGPUentryeligibilityHELD withCUDAuninitialized;requireshead4finalcompletion,C1reported,explicitprecisionpathconfirmationandmatchedpairevidence. PreparedunsharedGPUtiming8/16distinctworlds,40median-calibrationbatchesand40cappeddisposableupdates;NOactualfull-objectivetraining authorization. B/CPUmeasurementscontinueunder10percentguard.
+
+All128storedgradientsavailable;pureCPUANOVAaddsH16withoutnewneuralqueries. J3 B859.254672,W2958.575257,betweenfraction.225064;normalizeddistinctRMS H8 1.783729,H16 1.261287. J2 H8 1.319537,H16 .933054. Proposal16distinctworldsbothsizes fromvariance, pairchoicependingcomplete3-repeatmatchedmeasurements. Sampler8/16unique-world/prefix/RNGcheckPASS,zeroqueries/updates/CUDA. GPUimplementationpreparedbutnumericalCPU/GPUvalidationdeferreduntilownerconditions. Currentdocphase4_C2_GPU_preflight_plan.md.
