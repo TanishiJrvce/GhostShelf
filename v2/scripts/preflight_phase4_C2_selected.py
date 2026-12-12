@@ -25,9 +25,9 @@ SEED=20270405
 def choose_settings():
     timing=json.loads((added.OUT/'timing_summary.json').read_text());ps=timing['policy'];hs=timing['histories'];settings={}
     for j in (2,3):
-        variance=json.loads((added.OUT/f'variance_J{j}.json').read_text());selected=None;feasible=[]
+        variance=json.loads((added.OUT/f'variance_components_J{j}.json').read_text());selected=None;feasible=[]
         for h in (8,4):
-            evidence=variance['results'][str(h)];preferred=evidence['clearly_lower_variance_grouping']
+            evidence=variance['predictions'][str(h)];preferred=evidence['preferred_grouping']
             if preferred is None:continue
             for pair in ('additive','replacement','small'):
                 pmax=max(r['seconds'] for r in ps if r['variant']==pair)
@@ -40,7 +40,7 @@ def choose_settings():
             # Only use the higher-variance grouping when every preferred
             # grouping exceeds the ten-minute budget. No silent tie choice.
             for h in (8,4):
-                e=variance['results'][str(h)];preferred=e['clearly_lower_variance_grouping']
+                e=variance['predictions'][str(h)];preferred=e['preferred_grouping']
                 if preferred is None:continue
                 other='one_world' if preferred=='distinct_worlds' else 'distinct_worlds'
                 for pair in ('additive','replacement','small'):
@@ -51,7 +51,9 @@ def choose_settings():
             if feasible:selected=feasible[0]
         settings[str(j)]=selected
     value=dict(status='CHOSEN_PENDING_COMBINED_CHECK' if all(settings.values()) else 'NO_CLEAR_FEASIBLE_CHOICE',settings=settings,
-        decision_rule='TryH8 thenH4, clearlylower grouping first, additive pairs thenreplacement then small if budget requires; higher-variance grouping only if preferred groupings all exceed600s',
+        decision_rule='TryH8 thenH4, large-pool unbiased variance-components preference first, additive pairs thenreplacement then small if budget requires; higher-variance grouping only if preferred groupings all exceed600s',
+        variance_estimator='Unbiased balanced random-effects B/W; bootstrap is diagnostic only',
+        variance_component_SHA256={str(j):sha(added.OUT/f'variance_components_J{j}.json') for j in (2,3)},
         source_measurement_SHA256=sha(added.OUT/'timing_summary.json'))
     dump(OUT/'choices.json',value);return value
 
@@ -111,7 +113,7 @@ def main():
     settings=choices['settings'];spec=json.loads((core.DATA/'inventory.json').read_text());index=json.loads((core.RUN/'aligned_training_tv/full_history_index.json').read_text())
     manifest=dict(checkpoint=15000,checkpoint_sha256=sha(core.RUN/'checkpoints/step_015000.pt'),settings=settings,
         calibration_batches=40,preflight_updates=40,seed=SEED,window=50,cap=5,production_training_authorized=False,
-        sources={s:sha(core.ROOT/'scripts'/s) for s in ('preflight_phase4_C2_selected.py','measure_phase4_C2_grouping.py','preflight_phase4_C2_balanced.py','phase4_head4_full_objective.py')})
+        sources={s:sha(core.ROOT/'scripts'/s) for s in ('preflight_phase4_C2_selected.py','phase4_gradient_variance_components.py','measure_phase4_C2_grouping.py','preflight_phase4_C2_balanced.py','phase4_head4_full_objective.py')})
     path=OUT/'manifest.json'
     if path.exists() and json.loads(path.read_text())!=manifest:raise RuntimeError('Selected CPU preflight source/settings changed')
     dump(path,manifest)

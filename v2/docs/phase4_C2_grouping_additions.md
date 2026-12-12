@@ -8,7 +8,33 @@ Select16 existing training worlds per basket size, recording seeds and four hist
 
 For each basket size, let the overall mean be the mean of its64 stored gradients. Report the expected norm of `(group mean - overall mean)/norm(overall mean)` for H4 and8 using10,000 resamples. One-world samples choose a world uniformly and resample its four stored histories **with replacement**. Thus H8 here is a bootstrap, not eight distinct observed gradients from that world. Distinct-world samples choose H worlds without replacement and one of the four histories from each. This estimates variation in the empirical16-world population, not uncertainty about all possible worlds.
 
-Compute the resampling norms through the centred64x64 Gram matrix, avoiding a huge draws-by-parameters tensor. The CPU check agrees with direct vector calculations to2.22e-16. Report Monte Carlo uncertainty: a grouping is clearly lower when the95% Monte Carlo interval for the difference of expected relative errors excludes zero. This interval concerns simulation error only; it is not a scientific gate or a generalization confidence interval.
+Compute the resampling norms through the centred64x64 Gram matrix, avoiding a huge draws-by-parameters tensor. The CPU check agrees with direct vector calculations to2.22e-16. Report Monte Carlo uncertainty, but **bootstrap results are diagnostics only** after the owner's finite-population correction. They do not choose the preflight grouping.
+
+### Owner correction: unbiased variance components govern grouping
+
+For M=16 worlds and n=4 histories/world, let g_ih be the full gradient vector, g_i its world mean and g the overall mean. Using the same stored gradients and their Gram matrix:
+
+```
+MS_within  = sum_i,h ||g_ih - g_i||^2 / [M(n-1)]
+MS_between = n * sum_i ||g_i - g||^2 / (M-1)
+W_hat = MS_within
+B_hat = (MS_between - MS_within) / n
+```
+
+Under independent histories conditional on world, E[MS_within]=W and E[MS_between]=W+nB. Thus these are unbiased **traces** of within-world and between-world gradient covariance. No independence of weeks within a history is assumed. Keep signed B estimates; do not silently truncate negative estimates or take square roots of negative predicted variances.
+
+For a large pool, report `sqrt(B+W/H)/||g||` for histories from one world and `sqrt((B+W)/H)/||g||` for H distinct worlds, at H4 and8. Use these component predictions for grouping, not the bootstrap. The B/W estimates are unbiased; nonlinear RMS predictions and the normalization by estimated mean norm are plug-in estimates, not unbiased estimates or confidence statements.
+
+The old H8 distinct-world bootstrap's finite-world correction is8/15=0.5333 for its world-sampling component. Resampling four observed within-world residuals uses variance3/4 of their unbiased sample variance. The ANOVA decomposition addresses these directly; do not multiply the entire bootstrap variance by one blanket factor.
+
+The two-product64-gradient result is B=3429.514304, W=318.022537, B/(B+W)=0.915138, and overall mean norm16.402358. B and W have squared-gradient-norm units.
+
+| H | One-world predicted relative RMS | Distinct-world predicted relative RMS |
+| --- | ---: | ---: |
+| 4 | 3.611492 | 1.866108 |
+| 8 | 3.590977 | 1.319537 |
+
+These point estimates favor distinct worlds subject to the runtime check;16 worlds do not establish population certainty. Three-product results wait for its64 stored gradients. No extra neural evaluations are needed. The estimator's CPU check exactly matches direct ANOVA; a seeded5,000-replicate reference gives mean B1.00613 (true1, MCSE0.00364) and mean W0.70156 (true0.7, MCSE0.00132). A negative-B fixture confirms signed estimates are retained.
 
 Measure actual posterior computations separately for both groupings, H4/H8 and both basket sizes, with three recorded repeats. Within-world H8 timing uses eight actual cached histories, unlike the four-history bootstrap. Distinct-world timing uses H actual worlds and one history each. Candidate grids and hidden starting-stock sums remain complete.
 
@@ -26,11 +52,11 @@ Construct one additive master batch and retain subsets for both controls. Shared
 
 An OS-directory-event waiter observes the old timing summary and holds that disposable worker only AFTER the full old sweep finishes. It uses no polling loop and changes none of that sweep's source/configuration. It records that no old optimizer update began. The old automatic calibration/preflight is superseded. Do not resume the held old worker as generic budget recovery.
 
-The new preflight first considers H8, then H4, using the clearly lower-variance grouping whenever feasible. Prefer additive pairs; if their measured CPU update exceeds600seconds, consider the replacement and then small-pair option. Use the higher-variance grouping only when preferred groupings exceed the budget. If no grouping is clearly lower or none fits, report that instead of silently guessing. Per-size pair settings remain fixed on every policy batch; alternating the history size does not alter that policy contract.
+The new preflight first considers H8, then H4, using the grouping favored by the **large-pool unbiased variance-components estimates** whenever feasible. Prefer additive pairs; if their measured CPU update exceeds600seconds, consider the replacement and then small-pair option. Use the higher-variance grouping only when preferred groupings exceed the budget. A negative B holds automatic grouping choice for reporting rather than silently constraining the unbiased estimator. Per-size pair settings remain fixed on every policy batch; alternating the history size does not alter that policy contract.
 
 Component-sum timing estimates are verified with full combined CPU updates of each basket size before calibration. The combined check must pass the600-second rule. Then40 frozen-initializer calibration batches set fixed weights from raw-gradient medians; fresh Adam and40 disposable CPU updates follow, with the previously requested per-component5x past-median cap (window50, seeded with40 calibration norms). No global clip. All cap events, norm distributions, cosines and largest posterior-loss histories remain required. Sources, settings, optimizer/RNG and cap histories are saved. No scientific gate changes.
 
-Scripts: `measure_phase4_C2_grouping.py`, `handoff_phase4_C2_sweep.py`, `preflight_phase4_C2_selected.py`. Results live under `results/p4/head4_generalisation_30000/followup_ABC/C2/additions/`.
+Scripts: `measure_phase4_C2_grouping.py`, `phase4_gradient_variance_components.py`, `handoff_phase4_C2_sweep.py`, `preflight_phase4_C2_selected.py`. Results live under `results/p4/head4_generalisation_30000/followup_ABC/C2/additions/`.
 
 ## Planning after head4
 
