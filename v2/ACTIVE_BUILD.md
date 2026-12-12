@@ -392,3 +392,7 @@ Head4healthy27275/30000,checkpoint27000saved,noerrors. GuardpausedONLYBproducer6
 ## C2 final timing case resumed — 2026-12-12T16:07:33.632569+00:00
 
 Head4healthy27800/30000,checkpoint27000saved,noerrors. Latestrolling200ratio1.025111 within10percent; resumedONLYhighestprioritypausedC2worker5208 withverifiedcreationtime from23/24closedhistorytimings. Bproducer351policies andcompact2456historiesremainpaused. C1continues. No numericalsource,objective,optimizer,config orGPUpreflightchanges.
+
+## C2 timings complete; B producer resumed — 2026-12-12T16:38:07.858292+00:00
+
+All24history+9pairtimingscomplete,nooptimizerupdates,oldmeasurementworker5208exitednormally. Pause-adjustedCPUmedians H4/H8distinct:J2 56.876/110.871s,J3 349.950/543.726s;lastJ3H8raw2798.134s minus2249.051s documentedpause =549.083s active. Rawfilespreserved,separatechecksum-linkedcorrections. Settingsremain16distinctworlds+additivepairs,noCPUcutoff. Head4healthy28300/30000,checkpoint28000saved;ratio1.038445 permitsresumeONLYBproducer6832from351worlds;compact2456historiesstillheld,C1active/decisionpending. GPUpreflightheldunchanged. Docs/phase4_C2_history_timing_results.md.
