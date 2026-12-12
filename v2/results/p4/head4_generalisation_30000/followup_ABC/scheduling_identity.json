@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "checkpoints": [
+    16000,
+    17000
+  ],
+  "replayed_updates": 1000,
+  "checks": {
+    "learning_source_hashes_unchanged": true,
+    "numpy_RNG_exact_match": true,
+    "world_counts_exact_match": true,
+    "candidate_counts_exact_match": true,
+    "torch_RNG_exact_match": true,
+    "cuda_RNG_exact_match": true
+  },
+  "loss_definition": "exact-policy KL only",
+  "batch_worlds": 32,
+  "batch_examples": 1024,
+  "state_selection": "Same immutable occupancy CDF and32 uniform variates per selected candidate. Final NumPy RNG and world/candidate exposure counts match; per-state counts were not replayed in this lightweight check.",
+  "numerical_reference": {
+    "comparisons": 20,
+    "max_float64_loss_relative": 0.0,
+    "max_float64_gradient_relative": 0.0,
+    "max_float32_gradient_relative": 0.0
+  },
+  "limitation": "This verifies code/batch/RNG scheduling and cites the prior numerical-reference test. It does not claim that a second complete unshared GPU trajectory has been run. Training time is logging only, never a sampler/loss/optimizer input."
+}

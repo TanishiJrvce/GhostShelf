@@ -295,3 +295,14 @@ Owner additionally authorizes diagnostic K recovery at fixed15000 and400 on the 
 ## Fresh fixed-checkpoint CPU recovery complete — 2026-12-12T05:12:17.220403+00:00
 
 All32 fresh worlds x8 histories x156 weeks complete, checkpoints400 and15000 compared to exact on identical histories. J2 RMS displacement0.481162 ->0.462969; signed bias+0.082646 ->+0.028196; nominal90 coverage0.890625 ->0.984375; width1.750000 ->1.722656 (exact1.699219). J3 RMS1.051119 ->0.954713; signed bias-0.083651 ->-0.309266; coverage0.710938 ->0.828125; width1.394531 ->1.539063 (exact2.230469). Neural K0 mass>0.5/exact<0.1 attraction counts J2 2->0; J3 9->5, all remaining5 in world840000004. Fresh noise-aligned TV400/7500/15000: J2 .112665/.076128/.068818; J3 .180111/.147005/.140337. See docs/phase4_fresh_K_recovery15000.md and per-world CSV/JSON. Diagnostic only; final30000 unchanged, no selection or run changes. Training aligned-TV still running and combined report pending.
+
+
+## Owner A/C/B follow-up and revised operational timing budget — 2026-12-12T06:05:18.408172+00:00
+
+Head4 unchanged; latest checked17750/30000. Owner raised background slowdown target from5percent to10percent; >15percent pauses lowest-priority job first, never all/main. Fixed baseline3.406937697s, target3.747631467s, emergency3.917978352s. Initial5percent pause preserved; onlyA resumed first, nowcomplete6worlds. Prefix recomputation active601.779s excludes382.612s intentionalpause. Terminal curve/sigma-bin report and six-worldprefix report complete. World7/14 errorgrowth exponents.915/.928 withnegativeKslopes; goodworld11also.934, world5nearconstant.
+
+Scheduling identity PASS: learninghashesunchanged; NumPy/Torch/CUDARNG andworld/candidatecounts match1000-update16000->17000 replay. Prior20reference comparisons loss,FP64 andFP32grad differences0. No claim of a second complete unshared GPU trajectory. See followup_ABC/scheduling_identity.json.
+
+C prepared prototype has no production launch mode. DisposableCPUoneupdatecheckPASS;20CPUupdatesrunning, followed by pacedsharedGPU20 onlyifCPUsource/precisionguardPASS. Initialglobalweights policy1,pair1.5482273591,posterior.03321647912 equalizeinitialRMSgradient1.1135868494;noclip. GPUcombined<=5800MiB,sharedtimingprovisional,unsharedretimingrequiredafterhead4completionbeforelaunchdecision. Original32world/1024example andfull156historysamplers preserved.
+
+NativeABCcoordinator PID18800 ownsA->Ccpu->Cgpu->resumeBpilot17184. Bpolicyestimate pausedafterJ2complete/J3 35of36candidates;2kdisjointseedregistry recorded. NoBbulkpolicies untilestimatesreported;noBbulkhistories(ii)untilownerapproves. Oldaligned29928 andparent5540 remainpausedlowerpriority;preserveallprogress. Existing30minautomationupdatedfornewscope; no duplicate monitor or production training.
