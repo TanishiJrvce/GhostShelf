@@ -1,5 +1,5 @@
 {
-  "time_UTC": "2026-12-12T05:44:46.051820+00:00",
+  "time_UTC": "2026-12-12T09:25:40.717911+00:00",
   "owner_authorized": true,
   "target_ratio": 1.1,
   "emergency_ratio": 1.15,
@@ -13,8 +13,12 @@
     "expanded_worlds_estimate": 3,
     "expanded_worlds_build_policies": 3,
     "aligned_training_tv": 4,
-    "existing_cpu_queue": 4
+    "existing_cpu_queue": 4,
+    "precision_path_diagnostic": 2,
+    "C1_precision_measurement": 1,
+    "C2_cpu_preflight": 2,
+    "expanded_compact_histories": 3
   },
-  "sequence": "ResumeA only; thenC CPU and sharedGPU preflights; thenB estimates/report/policy generation. Other paused workers retain progress.",
+  "sequence": "C1 precision measurement; C2 CPU timing/calibration/preflight; B policies and compact history targets at low priority. Main unchanged; pause lowest priority first.",
   "baseline_unchanged": true
 }
