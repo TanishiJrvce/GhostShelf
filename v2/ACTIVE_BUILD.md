@@ -306,3 +306,8 @@ Scheduling identity PASS: learninghashesunchanged; NumPy/Torch/CUDARNG andworld/
 C prepared prototype has no production launch mode. DisposableCPUoneupdatecheckPASS;20CPUupdatesrunning, followed by pacedsharedGPU20 onlyifCPUsource/precisionguardPASS. Initialglobalweights policy1,pair1.5482273591,posterior.03321647912 equalizeinitialRMSgradient1.1135868494;noclip. GPUcombined<=5800MiB,sharedtimingprovisional,unsharedretimingrequiredafterhead4completionbeforelaunchdecision. Original32world/1024example andfull156historysamplers preserved.
 
 NativeABCcoordinator PID18800 ownsA->Ccpu->Cgpu->resumeBpilot17184. Bpolicyestimate pausedafterJ2complete/J3 35of36candidates;2kdisjointseedregistry recorded. NoBbulkpolicies untilestimatesreported;noBbulkhistories(ii)untilownerapproves. Oldaligned29928 andparent5540 remainpausedlowerpriority;preserveallprogress. Existing30minautomationupdatedfornewscope; no duplicate monitor or production training.
+
+
+## C CPU20 preflight complete — 2026-12-12T07:11:59.008519+00:00
+
+PASS on disposable20update copy, no production training. Median139.004s,max535.110s,peak1019.973MiB. Fixedweights policy1,pair1.548227359,posterior.033216479 unchanged. Weightedposteriorgradient ranges2.38e-69–213.178, so initial normbalancing doesnotpromise persistentbalance; noretuning. Source-guarded GPU20preflight started07:00:49UTC atpaced3percent duty, combinedGPUcurrently5464MiB<5800; noGPUresultyet. Head4 healthy19050/30000, timingratio.9482ofbaseline. BstillpausedbehindC, asownerordered. ClosedCPUreport andCSVpreserved.
