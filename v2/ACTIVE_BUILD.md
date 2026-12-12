@@ -278,3 +278,8 @@ Head4 remains30000updates/32worlds/1024examples, no clipping or size change. Ful
 ## Head4 update 7500 report — 2026-12-11T20:42:33.817872+00:00
 
 Scheduled evaluation complete: 337 worlds, 8964 compressed candidate archives. Fresh J3 occupancy TV 0.05606202, uniform 0.13985508, occupancy world maximum 0.14357911. Fresh J3 remains above mean 0.02 and max-world 0.05 requirements; gap to 0.01 target is 0.04606202. Fresh J2 occupancy TV 0.03822203; both J2 guards improve vs step400. Training J3 occupancy 0.04407503; training J2 occupancy 0.02761791. See docs/phase4_head4_generalisation_results.md and completed evaluation summary for all strata. Monitoring is not selection: continue unchanged to final30000; no neural K recovery authorized. Checkpoint7500 SHA256 11269cdee30292bc5fafbc7302b6bf9e3d93b257823445051b8dbfceadfbd0ec.
+
+
+## Head4 update 15000 report — 2026-12-12T03:26:49.807925+00:00
+
+Scheduled evaluation complete:337 worlds,8964 compressed candidate archives; runtime 786.93s. Fresh J3 occupancy TV 0.05105817, uniform 0.13015952, occupancy world maximum 0.13282986. Fresh J3 remains above mean0.02 and max-world0.05; gap to target0.01 is0.04105817. Fresh J2 occupancy TV 0.03323964, uniform 0.06331535; both guards pass vs step400. Training J3 occupancy 0.03253534; J2 occupancy 0.02083701. Training continues unchanged to final30000; monitoring is not selection. No neural K recovery authorized. Checkpoint15000 SHA256 80708b8253524942789cd19e7541c3e945bb226ae26a4be7e6c2d9073ebc8b6b. Full strata in completed summary and docs/phase4_head4_generalisation_results.md.
