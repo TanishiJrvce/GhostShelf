@@ -384,3 +384,7 @@ All9 matched policy/pair measurements complete, shared draws/importance exact an
 ## Identical-product scale diagnostic queued — 2026-12-12T15:18:01.200957+00:00
 
 Owner authorized CPU-only test after head4final30k+evaluation, capacities2/flat, J3/5/10/15,4worlds each,8x156histories, full KxCOMMONusage grid9x2. Known stocks reconstructed separately per candidateusage; exact labelled multiplicity retained. Protocol/16world seeds pinned withzero registryoverlap; CPUJ2/J3 policyTV<=2.7e-12, candidatehistoryLLerror<=3.8e-10, stationaryresidual<1e-12. No scalesweepstarted. Existingchecker queues first J3/5/10 then reports per-size times beforeJ15. Frequenttie stress test; J>3extrapolation; rerunfinaldecoderlater. Docs/phase4_head4_identical_scale_plan.md.
+
+## Timing-budget pauses preserved — 2026-12-12T15:37:40.487113+00:00
+
+Head4healthy27275/30000,checkpoint27000saved,noerrors. GuardpausedONLYBproducer6832at15:20UTCafter20.77percentrolling slowdown;thenONLYC2measurement5208at15:30after13.49percent. Latestregisteredbudgetstillabove10percent,so noresume. C1continueswithoutguardchange. B351/2000policies;compact2456historiesremainheld;C2historytimings23/24saved plusall9paircases. No source,objective,weights,batch,RNG or precisionchange. ResumehighestprioritypausedCPUworkeronlywhenbudgetpermits;newscalequeuesstillhelduntilmainfinal.
