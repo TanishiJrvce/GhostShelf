@@ -1,0 +1,445 @@
+{
+  "status": "COMPLETE",
+  "seed": 1000001731,
+  "products": 2,
+  "coordinates": [
+    [
+      0.5,
+      1.0
+    ],
+    [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0
+    ]
+  ],
+  "scenario": {
+    "items": [
+      {
+        "capacity": 2,
+        "usage": 1.0,
+        "prices": [
+          0.837035007040977,
+          0.6013599497940079,
+          0.837035007040977
+        ],
+        "line_cost": 0.38093462357459895,
+        "holding_rate": 0.026369327712448886,
+        "shortage_cost": 13.511946313688025,
+        "quantum": 0.5,
+        "schedule": "incremental",
+        "breakpoint": 2.0,
+        "discount_fraction": 0.15041029366966008,
+        "order_multiple": 1.0,
+        "packs": []
+      },
+      {
+        "capacity": 3,
+        "usage": 1.0,
+        "prices": [
+          1.1206169620917794,
+          0.9723782321668534,
+          1.1206169620917794
+        ],
+        "line_cost": 0.6913946865555838,
+        "holding_rate": 0.04534438258814354,
+        "shortage_cost": 25.947649371122655,
+        "quantum": 0.5,
+        "schedule": "pack",
+        "breakpoint": 3.0,
+        "discount_fraction": 0.15549665115039052,
+        "order_multiple": 1.0,
+        "packs": [
+          [
+            1.0,
+            1.0
+          ],
+          [
+            2.0,
+            1.6986730577086706
+          ]
+        ]
+      }
+    ],
+    "shared_order_cost": 1.5122171011608079,
+    "sigma": 0.11842635492534219,
+    "beta": 0.999,
+    "price_transition": [
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        1.0,
+        0.0,
+        0.0
+      ]
+    ]
+  },
+  "menus": [
+    [
+      {
+        "model": "incremental",
+        "base_price": 0.837035007040977,
+        "breaks": [
+          0.5,
+          1.5
+        ],
+        "discounts": [
+          0.06294934061040967,
+          0.06294934061040967
+        ]
+      },
+      {
+        "model": "incremental",
+        "base_price": 0.6013599497940079,
+        "breaks": [
+          0.5,
+          1.5
+        ],
+        "discounts": [
+          0.045225363324844385,
+          0.045225363324844385
+        ]
+      },
+      {
+        "model": "incremental",
+        "base_price": 0.837035007040977,
+        "breaks": [
+          0.5,
+          1.5
+        ],
+        "discounts": [
+          0.06294934061040967,
+          0.06294934061040967
+        ]
+      }
+    ],
+    [
+      {
+        "model": "pack",
+        "packs": [
+          {
+            "quantity": 1.0,
+            "cost": 1.1206169620917794
+          },
+          {
+            "quantity": 2.0,
+            "cost": 1.9035618415166444
+          },
+          {
+            "quantity": 3.0,
+            "cost": 2.6894807090202706
+          }
+        ]
+      },
+      {
+        "model": "pack",
+        "packs": [
+          {
+            "quantity": 1.0,
+            "cost": 0.9723782321668534
+          },
+          {
+            "quantity": 2.0,
+            "cost": 1.6517527048842204
+          },
+          {
+            "quantity": 3.0,
+            "cost": 2.333707757200448
+          }
+        ]
+      },
+      {
+        "model": "pack",
+        "packs": [
+          {
+            "quantity": 1.0,
+            "cost": 1.1206169620917794
+          },
+          {
+            "quantity": 2.0,
+            "cost": 1.9035618415166444
+          },
+          {
+            "quantity": 3.0,
+            "cost": 2.6894807090202706
+          }
+        ]
+      }
+    ]
+  ],
+  "candidates": [
+    {
+      "candidate": 0,
+      "usage": 0.5,
+      "K": 0.0,
+      "file": "candidate_000.pt",
+      "sha256": "8a22ee87a15bb07decfdb9077f9aa84db18fcdfe65273b4b30fab9f2af3841b0",
+      "bytes": 54747,
+      "seconds": 0.058443200003239326,
+      "iterations": 9,
+      "states": 105,
+      "actions": 21,
+      "stationary_residual": 5.551115123125783e-17,
+      "normalization_error": 2.220446049250313e-16
+    },
+    {
+      "candidate": 1,
+      "usage": 0.5,
+      "K": 0.5,
+      "file": "candidate_001.pt",
+      "sha256": "c269a24257175bbfad7312c9a0480e857c5efab56d8e8a55d1b674aed9d9450a",
+      "bytes": 54747,
+      "seconds": 0.050530199994682334,
+      "iterations": 9,
+      "states": 105,
+      "actions": 21,
+      "stationary_residual": 5.551115123125783e-17,
+      "normalization_error": 4.440892098500626e-16
+    },
+    {
+      "candidate": 2,
+      "usage": 0.5,
+      "K": 1.0,
+      "file": "candidate_002.pt",
+      "sha256": "88c886d4857756a1b2e561e8658d9bdf3164b5ed0d9c542775b7722fe6de9008",
+      "bytes": 54747,
+      "seconds": 0.05317859999195207,
+      "iterations": 9,
+      "states": 105,
+      "actions": 21,
+      "stationary_residual": 8.326672684688674e-17,
+      "normalization_error": 4.440892098500626e-16
+    },
+    {
+      "candidate": 3,
+      "usage": 0.5,
+      "K": 1.5,
+      "file": "candidate_003.pt",
+      "sha256": "4ef12f5e134dc4b698875360e0b3829cc845e39608938c5bbf8bae8c8a7daf83",
+      "bytes": 54747,
+      "seconds": 0.04596350000065286,
+      "iterations": 9,
+      "states": 105,
+      "actions": 21,
+      "stationary_residual": 2.7755575615628914e-17,
+      "normalization_error": 4.440892098500626e-16
+    },
+    {
+      "candidate": 4,
+      "usage": 0.5,
+      "K": 2.0,
+      "file": "candidate_004.pt",
+      "sha256": "46a67035c9e441377465f10ca2ffb086031525035911b3eab93e49c730123c17",
+      "bytes": 54747,
+      "seconds": 0.05377880000742152,
+      "iterations": 9,
+      "states": 105,
+      "actions": 21,
+      "stationary_residual": 5.551115123125783e-17,
+      "normalization_error": 3.3306690738754696e-16
+    },
+    {
+      "candidate": 5,
+      "usage": 0.5,
+      "K": 2.5,
+      "file": "candidate_005.pt",
+      "sha256": "7d0e0e75b6382733e6c0eedf5a2136f486560d7ecc1ac822b431e95cdc0e4c69",
+      "bytes": 54747,
+      "seconds": 0.04790360000333749,
+      "iterations": 9,
+      "states": 105,
+      "actions": 21,
+      "stationary_residual": 5.551115123125783e-17,
+      "normalization_error": 4.440892098500626e-16
+    },
+    {
+      "candidate": 6,
+      "usage": 0.5,
+      "K": 3.0,
+      "file": "candidate_006.pt",
+      "sha256": "df14b8daed2ee2cba87f0edaefd6e5f827661c7b7c8edfe34e754f4d24185872",
+      "bytes": 54747,
+      "seconds": 0.04830339999170974,
+      "iterations": 8,
+      "states": 105,
+      "actions": 21,
+      "stationary_residual": 8.326672684688674e-17,
+      "normalization_error": 2.220446049250313e-16
+    },
+    {
+      "candidate": 7,
+      "usage": 0.5,
+      "K": 3.5,
+      "file": "candidate_007.pt",
+      "sha256": "ec63fb3baf33f6511dc3788cabf7164288f38cede6a6648ea8645ef22997fc39",
+      "bytes": 54747,
+      "seconds": 0.04638880000857171,
+      "iterations": 8,
+      "states": 105,
+      "actions": 21,
+      "stationary_residual": 5.551115123125783e-17,
+      "normalization_error": 3.3306690738754696e-16
+    },
+    {
+      "candidate": 8,
+      "usage": 0.5,
+      "K": 4.0,
+      "file": "candidate_008.pt",
+      "sha256": "4d1235d3086f6903cb61b6e8afebe41226b923c4c840826b53cad9c01c9480fa",
+      "bytes": 54747,
+      "seconds": 0.03834410000126809,
+      "iterations": 8,
+      "states": 105,
+      "actions": 21,
+      "stationary_residual": 2.7755575615628914e-17,
+      "normalization_error": 2.220446049250313e-16
+    },
+    {
+      "candidate": 9,
+      "usage": 1.0,
+      "K": 0.0,
+      "file": "candidate_009.pt",
+      "sha256": "e7c0ecaa47412595bc71b523140441ce37d119ccfc097eef44e466fd116c1b38",
+      "bytes": 54747,
+      "seconds": 0.03772969999408815,
+      "iterations": 9,
+      "states": 105,
+      "actions": 21,
+      "stationary_residual": 5.551115123125783e-17,
+      "normalization_error": 3.3306690738754696e-16
+    },
+    {
+      "candidate": 10,
+      "usage": 1.0,
+      "K": 0.5,
+      "file": "candidate_010.pt",
+      "sha256": "57db21e729f76499342f11c9b3f581342c26dc460ba8537d2bddd59ec1ace7a1",
+      "bytes": 54747,
+      "seconds": 0.03932280000299215,
+      "iterations": 8,
+      "states": 105,
+      "actions": 21,
+      "stationary_residual": 2.7755575615628914e-17,
+      "normalization_error": 3.3306690738754696e-16
+    },
+    {
+      "candidate": 11,
+      "usage": 1.0,
+      "K": 1.0,
+      "file": "candidate_011.pt",
+      "sha256": "66f1f5b255261c1d8c824c60e35cce24f97ef8a783a26b6c8aa52b8b7766d3ea",
+      "bytes": 54747,
+      "seconds": 0.048081799992360175,
+      "iterations": 8,
+      "states": 105,
+      "actions": 21,
+      "stationary_residual": 5.551115123125783e-17,
+      "normalization_error": 4.440892098500626e-16
+    },
+    {
+      "candidate": 12,
+      "usage": 1.0,
+      "K": 1.5,
+      "file": "candidate_012.pt",
+      "sha256": "28439f149369a7361ad53e7e56c4358e07e741994c48c61f7da5593a9f00326d",
+      "bytes": 54747,
+      "seconds": 0.0376302999939071,
+      "iterations": 9,
+      "states": 105,
+      "actions": 21,
+      "stationary_residual": 2.7755575615628914e-17,
+      "normalization_error": 3.3306690738754696e-16
+    },
+    {
+      "candidate": 13,
+      "usage": 1.0,
+      "K": 2.0,
+      "file": "candidate_013.pt",
+      "sha256": "dce323cde04107043a9330cbbd93e66eb239b20669cc4325e6bb91635c8badd2",
+      "bytes": 54747,
+      "seconds": 0.044567600009031594,
+      "iterations": 9,
+      "states": 105,
+      "actions": 21,
+      "stationary_residual": 5.551115123125783e-17,
+      "normalization_error": 4.440892098500626e-16
+    },
+    {
+      "candidate": 14,
+      "usage": 1.0,
+      "K": 2.5,
+      "file": "candidate_014.pt",
+      "sha256": "fc0b1c48537892ec646f4b094ab8ebc905d196ceb48a7dd5b7b865a0e31cd52d",
+      "bytes": 54747,
+      "seconds": 0.04569199999968987,
+      "iterations": 9,
+      "states": 105,
+      "actions": 21,
+      "stationary_residual": 5.551115123125783e-17,
+      "normalization_error": 5.551115123125783e-16
+    },
+    {
+      "candidate": 15,
+      "usage": 1.0,
+      "K": 3.0,
+      "file": "candidate_015.pt",
+      "sha256": "20909d62d910a658f0baf4b489ecce0ef0a16e5f3019f5e53065d26642e93942",
+      "bytes": 54747,
+      "seconds": 0.04790520000096876,
+      "iterations": 9,
+      "states": 105,
+      "actions": 21,
+      "stationary_residual": 5.551115123125783e-17,
+      "normalization_error": 4.440892098500626e-16
+    },
+    {
+      "candidate": 16,
+      "usage": 1.0,
+      "K": 3.5,
+      "file": "candidate_016.pt",
+      "sha256": "1c022fc72d3632809937da9325ba1c64a4c1851aaf03329e117f50bbb001f7b3",
+      "bytes": 54747,
+      "seconds": 0.03980240000237245,
+      "iterations": 9,
+      "states": 105,
+      "actions": 21,
+      "stationary_residual": 3.469446951953614e-17,
+      "normalization_error": 4.440892098500626e-16
+    },
+    {
+      "candidate": 17,
+      "usage": 1.0,
+      "K": 4.0,
+      "file": "candidate_017.pt",
+      "sha256": "5eca4f78cddf698304cc2e5fc14f45bbddc9087f034304941acf3849a9f63626",
+      "bytes": 54747,
+      "seconds": 0.040502800009562634,
+      "iterations": 10,
+      "states": 105,
+      "actions": 21,
+      "stationary_residual": 5.551115123125783e-17,
+      "normalization_error": 4.440892098500626e-16
+    }
+  ],
+  "seconds": 1.1132636000111233,
+  "bytes": 985446,
+  "CPU_only": true,
+  "priority": "IDLE",
+  "baseline_reuse_max_error": 0.0,
+  "scalar_reference_max_TV": null,
+  "all_states_and_candidates_retained": true
+}
