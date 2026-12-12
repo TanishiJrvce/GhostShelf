@@ -21,6 +21,7 @@ from prepare_phase4_generalisation import dump
 from phase4_io import save_torch
 from diagnose_phase4_fresh_recovery15000 import setup
 from run_phase4_sigma_test import peak_memory_mb
+from phase4_C2_precision_guard import component_check
 
 OUT=objective.added.OUT/'gpu_preflight'
 C1=core.RUN/'followup_ABC/C1'
@@ -45,7 +46,7 @@ def eligibility(plan):
 
 
 def sources():
-    names=('preflight_phase4_C2_gpu.py','phase4_C2_device_objective.py','preflight_phase4_C2_selected.py','phase4_fp64_copy.py',
+    names=('preflight_phase4_C2_gpu.py','phase4_C2_precision_guard.py','phase4_C2_device_objective.py','preflight_phase4_C2_selected.py','phase4_fp64_copy.py',
         'phase4_head4_full_objective.py','phase4_observed_history.py','phase4_posterior_supervision.py')
     return {n:sha(core.ROOT/'scripts'/n) for n in names}
 
@@ -82,17 +83,25 @@ def precision_check(a,spec,index,plan,path,cpu,confirmation):
     results=[]
     for j in (2,3):
         g,l,d=objective.compute(a,spec,index,j-2,plan,'cuda',path,h_override=2);actual=vectors(g)
+        checks={};limits=confirmation.get('approved_limits',{})
         with np.load(OUT/f'cpu_gradients_J{j}.npz',allow_pickle=False) as z:
-            checks={k:dict(gradient_relative_L2=float(np.linalg.norm(v-z[k])/max(np.linalg.norm(z[k]),np.finfo(float).tiny)),
-                loss_absolute=abs(l[k]-cpu['fixtures'][j-2]['loss'][k])) for k,v in actual.items()}
-        limits=confirmation.get('approved_limits',{})
-        for k,v in checks.items():
-            grad_limit=limits.get(k+'_gradient_relative',1e-4);loss_limit=limits.get(k+'_loss_absolute',1e-5)
-            v.update(gradient_limit=grad_limit,loss_limit=loss_limit)
-            if v['gradient_relative_L2']>grad_limit or v['loss_absolute']>loss_limit:
-                dump(OUT/'precision_failure.json',dict(products=j,checks=checks,guard_changed_by_script=False));raise RuntimeError('Confirmed-path CPU/GPU precision check failed; do not relax limits automatically')
-        results.append(dict(products=j,components=checks))
-    dump(OUT/'precision_check.json',dict(status='PASS',results=results,owner_confirmed_path=path,guard_changed_by_script=False))
+            for k,v in actual.items():
+                if not np.isfinite(v).all() or not np.isfinite(z[k]).all():
+                    dump(OUT/'precision_failure.json',dict(products=j,component=k,reason='Nonfinite CPU/GPU gradient',optimizer_updates=0))
+                    raise RuntimeError('Nonfinite CPU/GPU gradient before any optimizer step')
+                relative=float(np.linalg.norm(v-z[k])/max(np.linalg.norm(z[k]),np.finfo(float).tiny))
+                try:checks[k]=component_check(k,relative,cpu['fixtures'][j-2]['loss'][k],l[k],limits)
+                except ValueError as e:
+                    dump(OUT/'precision_failure.json',dict(products=j,component=k,reason=str(e),optimizer_updates=0))
+                    raise RuntimeError('Nonfinite precision comparison before any optimizer step') from e
+        row=dict(products=j,components=checks,optimizer_updates=0)
+        dump(OUT/f'precision_J{j}.json',row);print(json.dumps(row),flush=True)
+        results.append(row)
+        if not all(v['passed'] for v in checks.values()):
+            dump(OUT/'precision_failure.json',dict(products=j,results=results,guard_changed_by_script=False,optimizer_updates=0))
+            raise RuntimeError('Owner-confirmed CPU/GPU precision guard failed; no optimizer step permitted')
+    dump(OUT/'precision_check.json',dict(status='PASS',results=results,owner_confirmed_path=path,guard_changed_by_script=False,
+        CPU_fixture_sha256=sha(OUT/'cpu_check.json'),owner_confirmation_sha256=sha(C1/'owner_precision_confirmation.json'),optimizer_updates=0))
 
 
 def memory():
@@ -189,7 +198,18 @@ def main():
     torch.cuda.init();context_used=memory()['GPU_MiB'];allocation_limit=5800-context_used
     if allocation_limit<=0:raise RuntimeError('No room below5800MiB; report without reducing history count')
     torch.cuda.set_per_process_memory_fraction(allocation_limit*2**20/torch.cuda.get_device_properties(0).total_memory)
-    a=objective.make_actor(path,'cuda');precision_check(a,spec,index,plan,path,cpu,confirmation)
+    a=objective.make_actor(path,'cuda');precision_file=OUT/'precision_check.json'
+    if precision_file.exists():
+        precision=json.loads(precision_file.read_text())
+        if precision.get('status')!='PASS' or precision.get('CPU_fixture_sha256')!=sha(cpu_file) or precision.get('owner_confirmation_sha256')!=sha(C1/'owner_precision_confirmation.json'):
+            raise RuntimeError('Saved precision result does not match these source-matched fixtures and approval')
+    else:precision_check(a,spec,index,plan,path,cpu,confirmation)
+    # Deliver actual numerical results to the owner before even LR0 timing
+    # steps. No further approval is needed after this reporting boundary.
+    report=OUT/'precision_reported.json'
+    if not report.exists() or not json.loads(report.read_text()).get('reported') or json.loads(report.read_text()).get('precision_sha256')!=sha(precision_file):
+        dump(OUT/'progress.json',dict(stage='REPORT_PRECISION_BEFORE_OPTIMIZER',optimizer_updates=0,precision_sha256=sha(precision_file)))
+        return
     timed=timing(a,spec,index,plan,path)
     if args.stage=='timing':return
     if timed['projected_40calibration_plus_40preflight_hours']>24 and not (OUT/'runtime_reported.json').exists():

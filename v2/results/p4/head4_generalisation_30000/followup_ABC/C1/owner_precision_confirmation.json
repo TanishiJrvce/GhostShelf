@@ -1,0 +1,20 @@
+{
+  "confirmed": true,
+  "time_UTC": "2026-12-12T17:47:06.894736+00:00",
+  "path": "existing_mixed",
+  "decision_sha256": "347fa17f00840bb1df9f1536209f1492c58d7a128483e8351be9f4f5fdeffedd",
+  "approved_limits": {
+    "posterior_gradient_relative": 0.001,
+    "posterior_loss_absolute": 0.0001,
+    "posterior_loss_relative": 0.001
+  },
+  "posterior_loss_rule": "abs(GPU-CPU)<=1e-4 OR abs(GPU-CPU)<=1e-3*abs(CPU)",
+  "relative_denominator": "absolute CPU loss; no epsilon floor; at CPU=0 only absolute branch can permit nonzero difference",
+  "nonfinite": "Always stop before optimizer update",
+  "other_guards": "Unchanged",
+  "owner_instruction": "C1 accepted. I confirm the mixed-precision GPU path; guard changes and nothing else.",
+  "path_detail": "Existing C1-validated mixed neural arithmetic retained exactly, including existing FP64 G computation; float64 likelihood/filter. No layer dtype conversions added.",
+  "before_optimizer": "Source-matched CPU/GPU gradient and loss differences must be computed, saved and reported before any optimizer update.",
+  "deferred_until": "Head4 final evaluation complete; unshared GPU",
+  "full_objective_training_authorized": false
+}

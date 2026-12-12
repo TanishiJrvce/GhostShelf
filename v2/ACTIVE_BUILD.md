@@ -404,3 +404,7 @@ Head4healthy28800/30000,checkpoint28000saved. GuardpausedBproduceragain16:50UTC;
 ## C1 posterior precision comparison complete — 2026-12-12T17:38:27.827070+00:00
 
 All16fresh156weekhistoriesPASSpredeclaredmeanK/KLcomparison: maxabsdeltaK.000172906,maxKpostKL1.29667e-7,maxjointLLdiff.001177717;combinedGPUpeak5426MiB. ExistingmixedpathvsCPUFP64reference,nooptimizer. PROPOSEONLYposteriorgradientguard1e-3;ownerconfirmationpending;otherguardsunchangedincludinglossabs1e-5;noGPU64fallbackneededbyconditionalrule. Fulltable docs/phase4_C1_precision_comparison.md. C1workernormalexit. Head4healthy29325/30000,checkpoint29000saved;ratio1.022166 permittedresumeONLYcompactconsumer3904from2456histories;B411policiesalreadyrunning. GPU40helduntilmainfinal+ownerprecisionconfirmation.
+
+## Owner confirms C1 precision path and exact guards — 2026-12-12T17:48:36.911521+00:00
+
+RecordedC1/owner_precision_confirmation.json linkedto347fa17f00840bb1df9f1536209f1492c58d7a128483e8351be9f4f5fdeffedd. Existingmixedpathretained;posteriorgradrelL2<=1e-3,posteriorlossabs<=1e-4 OR rel<=1e-3againstabsCPUloss,nofloor. Otherguardsunchanged,nonfinitealwaysstop. ScalarCPUchecksPASS10boundary+9nonfinite,zeroqueries/updates;syntaxPASS. NoactualGPUprecision/preflightyet. Source-matchedsmallCPU+GPUfixturesafterhead4final;save/reportactualcomponentdifferencesBEFOREoptimizer,thenresumeGPUtiming8/16distinctand40calibration/40disposableupdatesautomatically. Nofullobjectivetrainingauthorized. Scalequeueunchangedaftermainfinal.

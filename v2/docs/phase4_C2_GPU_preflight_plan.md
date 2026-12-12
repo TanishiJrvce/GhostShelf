@@ -45,11 +45,13 @@ Prepared GPU entry: `preflight_phase4_C2_gpu.py`. Its eligibility check currentl
 3. Explicit owner confirmation of the precision path, linked to the C1 decision checksum.
 4. Completed matched pair evidence before applying the chosen pair configuration.
 
-The owner confirmation is recorded only after the chat approval in `C1/owner_precision_confirmation.json` (`confirmed`, `path`, `decision_sha256`, and any explicitly approved numerical-limit changes). `C1/reported.json` records `reported:true` and matching `decision_sha256`. Existing numerical limits remain defaults; the code never relaxes them itself. No confirmation file has been created.
+The owner explicitly confirmed the existing mixed path on12December2026. Approval is recorded in C1/owner_precision_confirmation.json with the decision checksum. The approved posterior guards are gradient relativeL2<=1e-3; loss absolute difference<=1e-4 OR relative difference<=1e-3 using abs(CPU loss), with no denominator floor. At CPU loss0 only the absolute branch permits a nonzero difference. All other guards stay unchanged; nonfinite values always stop.
+
+The owner confirmation is recorded only after the chat approval in `C1/owner_precision_confirmation.json` (`confirmed`, `path`, `decision_sha256`, and any explicitly approved numerical-limit changes). `C1/reported.json` records `reported:true` and matching `decision_sha256`. Existing numerical limits remain defaults; the code never relaxes them itself. The confirmation file has now been created from that explicit chat approval.
 
 Once eligible, the entry first performs a small representative CPU correctness check at the same confirmed path, including streamed-vs-existing history-gradient agreement, before any GPU computation. This is not the superseded40-update CPU preflight. GPU stages then:
 
-- Check numerical agreement against those source-matched CPU fixtures.
+- Check numerical agreement against those source-matched CPU fixtures. Save CPU/GPU losses, absolute/relative differences and gradient relativeL2 per component and basket size. Exit at REPORT_PRECISION_BEFORE_OPTIMIZER until these actual numbers are delivered to the owner and precision_reported.json records the precision-result checksum. Then resume automatically without another approval; reuse the matching completed precision check. No optimizer step, including LR0 timing, precedes this reporting boundary.
 - Time three frozen-initializer updates for each basket size with8 and16 distinct posterior worlds (12 timing cases); learning rate0 measures Adam work without moving weights. Report per-component timing, memory and500/1,000/2,000-update cost projections. GPU sharing is prohibited; CPU data-job contention is disclosed in wall-clock estimates.
 - Calibrate fixed global component weights from40 raw-gradient medians at checkpoint15,000, then run40 disposable GPU optimizer updates. Apply the independent5x past-median cap (window50 initialized by calibration), without global clipping. Log all cap events, raw/weighted distributions, gradient cosines and10 largest posterior losses with exact-reference uncertainty diagnostics.
 

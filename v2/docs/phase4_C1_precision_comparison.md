@@ -35,3 +35,7 @@ The FP64 GPU fallback was not run because all16histories passed the conditional 
 These shared-GPU timings are provisional and paced. They sum timed neural-query chunks, exclude intentional pacing between chunks, and are not full optimizer/update timings. Native suspension inside a timed chunk can remain; do not infer an unshared speed ratio. Unshared full-objective timing remains pending head4 completion and owner precision-path confirmation.
 
 Source evidence: followup_ABC/C1/GPU_float32_summary.json,decision.json,cpu_check.json,manifest.json plus per-history candidate archives. Full K posterior vectors are retained in the summary.
+
+## Subsequent owner confirmation — 2026-12-12T17:48:36.911521+00:00
+
+Owner accepted C1 and explicitly approved existing_mixed with posterior-gradient relativeL2limit1e-3 and posterior-loss abs<=1e-4 OR rel<=1e-3 againstabsCPUloss. Other guards unchanged; all nonfinite values stop. Confirmation JSON is linked to decision SHA347fa17f00840bb1df9f1536209f1492c58d7a128483e8351be9f4f5fdeffedd. The original proposal and failure evidence above remain historical. No actual newCPU/GPUcomparison has run yet. Head4 final evaluation still gates preflight start; actual source-matched precision results will be reported before optimizer steps. No full-objective training authorized.
