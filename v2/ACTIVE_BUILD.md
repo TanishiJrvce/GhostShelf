@@ -311,3 +311,10 @@ NativeABCcoordinator PID18800 ownsA->Ccpu->Cgpu->resumeBpilot17184. Bpolicyestim
 ## C CPU20 preflight complete — 2026-12-12T07:11:59.008519+00:00
 
 PASS on disposable20update copy, no production training. Median139.004s,max535.110s,peak1019.973MiB. Fixedweights policy1,pair1.548227359,posterior.033216479 unchanged. Weightedposteriorgradient ranges2.38e-69–213.178, so initial normbalancing doesnotpromise persistentbalance; noretuning. Source-guarded GPU20preflight started07:00:49UTC atpaced3percent duty, combinedGPUcurrently5464MiB<5800; noGPUresultyet. Head4 healthy19050/30000, timingratio.9482ofbaseline. BstillpausedbehindC, asownerordered. ClosedCPUreport andCSVpreserved.
+
+
+## A/C/B precision failure and authorized data build — 2026-12-12T07:51:22.501442+00:00
+
+Head4 healthy19825/30000; main weights, batches, RNG, loss and schedule unchanged. C GPU preflight stopped before its first optimizer step: posterior gradient CPU/GPU relative L2 2.038e-4 >1e-4 and loss absolute difference5.021e-5 >1e-5; policy/pair comparisons passed. Failure and coordinator exit retained, no automatic retry or guard relaxation. Frozen16-query identical-weight control reduced observed-action logprob error2.606e-5 to4.765e-7 with FP64 linear layers; diagnostic only, not a full-gradient/history pass or adopted change.
+
+B estimate completed after7510.639s intentional pause excluded. Per-world policy times J2 3.381s/J3 321.300s; projected2000world policies90.19 active CPUhours/60.24GiB, disk308.15GiB free. Estimates reported BEFORE authorized data-only build launched IDLE PID6832; confirmed3/2000 complete, stderr empty. Fullcandidate grids/states retained and checksummed. History pilots8x156 project1.44CPUhours/0.00859GiB compacttargets after policies, or130.81GiB uncompressedplans; bulk history generation remains unapproved. See docs/phase4_ABC_preflight_status.md. C stopped at precision failure; main unchanged; no full-objective production launch.
