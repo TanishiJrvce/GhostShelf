@@ -1,5 +1,5 @@
 {
-  "status": "WAITING_FOR_MEASUREMENTS",
+  "status": "EVIDENCE_READY_GPU_HELD",
   "history_settings": {
     "2": {
       "histories": 16,
@@ -42,8 +42,84 @@
       ]
     }
   },
-  "pair_variant": null,
-  "pair_measurements": {},
+  "pair_variant": "additive",
+  "pair_measurements": {
+    "small": {
+      "logical_candidates_per_size": 14,
+      "distinct_parameter_worlds_per_size": 12,
+      "active_CPU_seconds_median": 80.15595380000013,
+      "active_CPU_seconds_max": 80.44225579999329,
+      "measured_losses": [
+        {
+          "policy": 0.07100669755100192,
+          "matched_pair": 0.01041648079607381
+        },
+        {
+          "policy": 0.07565159583261188,
+          "matched_pair": 0.019071954843342155
+        },
+        {
+          "policy": 0.06376837526450893,
+          "matched_pair": 0.009768851955495178
+        }
+      ],
+      "raw_file_SHA256": [
+        "c17fdfaa63460d55767c9230da3df889a3bed150e4989e023959fce02b0059f4",
+        "cbc36bad61ba0616ab0bb33df665123a1a7ce9941adabe64c69d07097405f8e6",
+        "f789828cab63bcf5760c7ce5d33c65f5727a341b29aa1a4e4a8bb17f0124880b"
+      ]
+    },
+    "replacement": {
+      "logical_candidates_per_size": 14,
+      "distinct_parameter_worlds_per_size": 8,
+      "active_CPU_seconds_median": 78.90533090000099,
+      "active_CPU_seconds_max": 81.73669950000476,
+      "measured_losses": [
+        {
+          "policy": 0.059327991251045875,
+          "matched_pair": 0.011440985688397572
+        },
+        {
+          "policy": 0.053018824765748374,
+          "matched_pair": 0.013710616952935984
+        },
+        {
+          "policy": 0.053114307094809146,
+          "matched_pair": 0.011245196151630173
+        }
+      ],
+      "raw_file_SHA256": [
+        "7bf2f66e1ce080dcac1a8bdd0bce4b35dbb8b460b6a73a58630b5e5abdc11be5",
+        "7f691a34ab44032d8de980e983e03988178a2877825877132355b058a47d3b74",
+        "de1f6cd3cf28216f33c8b4904060ab32f913187b5734258a19f6bfb91206157c"
+      ]
+    },
+    "additive": {
+      "logical_candidates_per_size": 22,
+      "distinct_parameter_worlds_per_size": 16,
+      "active_CPU_seconds_median": 128.9727075999981,
+      "active_CPU_seconds_max": 155.41063759999815,
+      "measured_losses": [
+        {
+          "policy": 0.062210466938127824,
+          "matched_pair": 0.011440985688397572
+        },
+        {
+          "policy": 0.06187842808288517,
+          "matched_pair": 0.013710616952935984
+        },
+        {
+          "policy": 0.06317866908663643,
+          "matched_pair": 0.011245196151630173
+        }
+      ],
+      "raw_file_SHA256": [
+        "a46c307332246379ee01ea8c3b0ef963886c343c759343f8c0230ea0ff234848",
+        "e327068aaf52ffaadf754c05bae5684bb84fa27a460abfe2d19672db412497e1",
+        "ec2976bd1fa6f1ff4d7a8a08ce2d63ece59c6cc40cf14633e5eab55321f4114f"
+      ]
+    }
+  },
   "history_choice_basis": "Minimize large-pool B/W predicted averaging error among8/16 distinct worlds; CPU duration does not choose settings",
   "pair_choice_basis": "Matched integrity/finite losses verified; additive retains all10 singles with4K+2usage pairs and16 distinct worlds/size. CPU duration diagnostic only.",
   "CPU_runtime_cutoff": null,
@@ -56,11 +132,7 @@
   "calibration_batches": 40,
   "preflight_updates": 40,
   "checkpoint": 15000,
-  "pending": [
-    "small matched measurements",
-    "replacement matched measurements",
-    "additive matched measurements"
-  ],
+  "pending": [],
   "variance_component_SHA256": {
     "2": "240319be3f8998e64b59d62837e44c726fd393a82159d2bdd8eb7c20d7ecfb1b",
     "3": "83406f82f8e4a33ac85b047c26ebc1c78966a13c9407d24b6af78ae7db38f941"

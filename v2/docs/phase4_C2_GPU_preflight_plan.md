@@ -30,7 +30,7 @@ The8/16 sampler check confirms16 unique worlds, exactly matching first8 worlds/h
 
 ## Pair choice
 
-The complete three-repeat matched measurements are still pending. The proposal program reports a pair choice only after all three variants finish and verify finite losses, retained states/importance and declared world counts. Additive retains4K-pairs+2usage-pairs+10singles per size (22 logical candidates,16 distinct parameter worlds). Controls have14 logical candidates with12 or8 distinct worlds. CPU duration is reported but does not trigger a fallback.
+The complete three-repeat matched measurements have finished; the additive variant is chosen. See phase4_C2_matched_pair_results.md. The proposal program reports a pair choice only after all three variants finish and verify finite losses, retained states/importance and declared world counts. Additive retains4K-pairs+2usage-pairs+10singles per size (22 logical candidates,16 distinct parameter worlds). Controls have14 logical candidates with12 or8 distinct worlds. CPU duration is reported but does not trigger a fallback.
 
 The additive choice, once integrity is verified, preserves all10 singles while increasing paired response supervision. Initial loss averages over different context mixtures are reported, not treated as a generalization ranking. Full-objective weights are still set by40 frozen-initializer median gradient norms, not by these raw loss averages.
 
