@@ -380,3 +380,7 @@ All128storedgradientsavailable;pureCPUANOVAaddsH16withoutnewneuralqueries. J3 B8
 ## C2 pair choice complete; policy producer resumed — 2026-12-12T15:08:01.291696+00:00
 
 All9 matched policy/pair measurements complete, shared draws/importance exact and finite. Chose additive4K+2usagepairs+10singles per size,22logical/16distinct worlds; CPUmedian128.973s/max155.411 vs small80.156/80.442 and replacement78.905/81.737. Times diagnostic only. Histories16distinct from B/W unchanged; GPU40 held for mainfinal/C1report/ownerprecisionconfirmation. Head4healthy26825/30000,lastsaved26000. Timingratio1.026451 permitted resumeONLYBproducer6832,verifiednativecreation;317policies saved,compact2456histories remains paused. No scientificsource/config change.
+
+## Identical-product scale diagnostic queued — 2026-12-12T15:18:01.200957+00:00
+
+Owner authorized CPU-only test after head4final30k+evaluation, capacities2/flat, J3/5/10/15,4worlds each,8x156histories, full KxCOMMONusage grid9x2. Known stocks reconstructed separately per candidateusage; exact labelled multiplicity retained. Protocol/16world seeds pinned withzero registryoverlap; CPUJ2/J3 policyTV<=2.7e-12, candidatehistoryLLerror<=3.8e-10, stationaryresidual<1e-12. No scalesweepstarted. Existingchecker queues first J3/5/10 then reports per-size times beforeJ15. Frequenttie stress test; J>3extrapolation; rerunfinaldecoderlater. Docs/phase4_head4_identical_scale_plan.md.

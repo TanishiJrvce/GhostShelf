@@ -1,0 +1,186 @@
+{
+  "status": "QUEUED_AFTER_HEAD4_FINAL",
+  "CPU_only": true,
+  "diagnostic_only": true,
+  "checkpoint_step": 30000,
+  "capacity": 2,
+  "menu": "flat",
+  "quantum": 0.5,
+  "worlds_per_size": 4,
+  "histories_per_world": 8,
+  "weeks": 156,
+  "K_grid": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0
+  ],
+  "usage_grid": [
+    0.5,
+    1.0
+  ],
+  "usage_estimand": "One common usage shared by every identical product; not focal-only usage",
+  "prior": "Uniform joint K x common-usage grid; true initial stock known",
+  "generating_prior": {
+    "K": "Uniform(0,4)",
+    "sigma": "Uniform(.05,.30)",
+    "usage": "Discrete uniform(.5,1), capacity2 design support"
+  },
+  "seed_overlap": 0,
+  "worlds": [
+    {
+      "products": 3,
+      "index": 0,
+      "seed": 1200000300,
+      "history_seed": 1210000300,
+      "K": 2.3521639970251713,
+      "sigma": 0.2713930443918241,
+      "usage": 1.0
+    },
+    {
+      "products": 3,
+      "index": 1,
+      "seed": 1200000301,
+      "history_seed": 1210000301,
+      "K": 0.4502580429282248,
+      "sigma": 0.1992338238217814,
+      "usage": 0.5
+    },
+    {
+      "products": 3,
+      "index": 2,
+      "seed": 1200000302,
+      "history_seed": 1210000302,
+      "K": 3.671773215257155,
+      "sigma": 0.2176276222556371,
+      "usage": 0.5
+    },
+    {
+      "products": 3,
+      "index": 3,
+      "seed": 1200000303,
+      "history_seed": 1210000303,
+      "K": 0.42770408969743334,
+      "sigma": 0.07921666074795998,
+      "usage": 1.0
+    },
+    {
+      "products": 5,
+      "index": 0,
+      "seed": 1200000500,
+      "history_seed": 1210000500,
+      "K": 3.4085170542499954,
+      "sigma": 0.26587777243377514,
+      "usage": 0.5
+    },
+    {
+      "products": 5,
+      "index": 1,
+      "seed": 1200000501,
+      "history_seed": 1210000501,
+      "K": 3.9762364273366453,
+      "sigma": 0.24091672316387158,
+      "usage": 1.0
+    },
+    {
+      "products": 5,
+      "index": 2,
+      "seed": 1200000502,
+      "history_seed": 1210000502,
+      "K": 1.8121293412482737,
+      "sigma": 0.2918550958801298,
+      "usage": 1.0
+    },
+    {
+      "products": 5,
+      "index": 3,
+      "seed": 1200000503,
+      "history_seed": 1210000503,
+      "K": 1.6717740369590945,
+      "sigma": 0.19244449485157566,
+      "usage": 1.0
+    },
+    {
+      "products": 10,
+      "index": 0,
+      "seed": 1200001000,
+      "history_seed": 1210001000,
+      "K": 1.3577735466464333,
+      "sigma": 0.08850505329711429,
+      "usage": 0.5
+    },
+    {
+      "products": 10,
+      "index": 1,
+      "seed": 1200001001,
+      "history_seed": 1210001001,
+      "K": 2.8405670347005776,
+      "sigma": 0.26481231065826405,
+      "usage": 0.5
+    },
+    {
+      "products": 10,
+      "index": 2,
+      "seed": 1200001002,
+      "history_seed": 1210001002,
+      "K": 0.6261838180196468,
+      "sigma": 0.24884029748660919,
+      "usage": 1.0
+    },
+    {
+      "products": 10,
+      "index": 3,
+      "seed": 1200001003,
+      "history_seed": 1210001003,
+      "K": 0.6796608842807861,
+      "sigma": 0.0519674011475139,
+      "usage": 0.5
+    },
+    {
+      "products": 15,
+      "index": 0,
+      "seed": 1200001500,
+      "history_seed": 1210001500,
+      "K": 1.9779268250265782,
+      "sigma": 0.10706920703160035,
+      "usage": 0.5
+    },
+    {
+      "products": 15,
+      "index": 1,
+      "seed": 1200001501,
+      "history_seed": 1210001501,
+      "K": 3.4264601939637234,
+      "sigma": 0.24140822955353464,
+      "usage": 0.5
+    },
+    {
+      "products": 15,
+      "index": 2,
+      "seed": 1200001502,
+      "history_seed": 1210001502,
+      "K": 3.807346424393979,
+      "sigma": 0.07065159677461803,
+      "usage": 1.0
+    },
+    {
+      "products": 15,
+      "index": 3,
+      "seed": 1200001503,
+      "history_seed": 1210001503,
+      "K": 2.153554637813909,
+      "sigma": 0.07470295741204243,
+      "usage": 0.5
+    }
+  ],
+  "source_sha256": "0d2bc5078b7fb6c7a6125d232f86cbc1963a8600ddc6609f5c7bf3dbd8911166",
+  "warning": "Identical products create frequent earliest-runout ties: stress test, not typical stores. J>3 is extrapolation.",
+  "timing_report_required_before_J15": true,
+  "final_decoder_rerun_required": true,
+  "training_or_selection_changes": false
+}
