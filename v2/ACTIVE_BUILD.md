@@ -428,3 +428,7 @@ ExplicitcontinueauthorizesmanualB+compact+disposablepreflightresumefrom509comple
 ## Actual preflight CPU/GPU precision PASS and reported — 2026-12-22T09:49:30.110940+00:00
 
 CPUstreamed/referencehistorygradientsmatch0bothsizes;actualGPUallcomponentsPASS. PosteriorJ2gradrel1.15631e-4/lossabs1.17242e-4/lossrel2.00559e-4;J3gradrel1.71881e-4/lossabs3.70246e-4/lossrel2.46020e-4. PosteriorlossusesapprovedrelativeORbranch;policy/pairunchanged. ActualnumbersdeliveredBEFOREoptimizer,precision_reported.jsonSHAlinked. Firstworkerexited0opt;newPID28860continuesapprovedunsharedtiming8/16,40calibration+40disposableupdates. Nofullobjectivetrainingauthorized. B567complete,565compactarchives/4520histories,errorlogsempty. Docs/phase4_C2_precision_preflight_results.md.
+
+## GPU timings complete; >24h cost reported before preflight — 2026-12-22T14:39:40.618202+00:00
+
+All12timingscomplete,weightsunchanged. MedianJ2H8/H16 194.846/396.848s;J3H8/H16 1147.241/2496.843s. Chosen16worldsproject40cal+40disposable32.152h;future500/1000/2000updates200.95/401.90/803.80h(notauthorized). GPUmemorymax397MiB;posteriorfilter/replaydominates,CPU/GPUportionnotisolated. WorkerpausedREPORT_PROJECTED_RUNTIME,0cal/0updates;actualruntimeNOWreported,markerSHAlinked,continuealreadyapprovedpreflightwithoutshrinking/changingsettings. B965/2000;compact963/7704histories. Docs/phase4_C2_GPU_timing_results.md.
