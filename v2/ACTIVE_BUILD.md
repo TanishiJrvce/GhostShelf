@@ -444,3 +444,7 @@ Verified2000COMPLETEm anifests:1000J2+1000J3, fullcandidategrids,53919policyshar
 ## Full compact history pool complete — 2026-12-23T03:27:29.077955+00:00
 
 ConsumerCOMPLETE2000archives/16000full156weekhistories,1000worldsperbasketsize;errorlogempty,repairedwritercompletednormally. Policy poolalreadyCOMPLETE2000. GPUcalibration37/40saved,0disposableupdates,worker27476active,395MiB/noerrors. No newproductiontraining.
+
+## GPU calibration COMPLETE — 2026-12-23T05:01:24.485496+00:00
+
+All40calibrationbatchescomplete;fixedweights policy1,pair4.354571574,posterior0.040926130 equalizerawmedian gradientnorms0.981927302,0.225493435,23.992674408. Disposablepreflightnow3/40updateswithoptimizer/RNGcheckpoints;latestupdateuncapped,worker27476healthy,stderrnoerrors. No productiontrainingoraccuracyclaim. Full2000policy+2000historypoolcomplete.
