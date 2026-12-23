@@ -436,3 +436,7 @@ All12timingscomplete,weightsunchanged. MedianJ2H8/H16 194.846/396.848s;J3H8/H16 
 ## Calibration35/40; compact consumer recovered — 2026-12-23T01:54:23.926572+00:00
 
 GPUpreflighthealthyPID27476,35/40calibrationsaved,0/40disposableupdates. B1997/2000,lastJ3candidate28/36. Consumerstopped1949archives/15592historiesonWinError5atomicprogressreplace;lasttarget/source/indexSHAandcountsverified. Preservedtrace/progress,changedONLYstoppedconsumerimporttolocalWindows-sharing-awareatomicJSONwriter. Actualdeny-deleteCPUtestPASS,permanentfailurestillraises,pendingpayloadretained;bounded5.1sbackofflogged. NewconsumerPID6808reusescachedarchives. No numerical/sourcechangeinactiveGPUorproducer. Docs/phase4_compact_progress_recovery.md.
+
+## Expanded policy pool COMPLETE — 2026-12-23T01:55:17.940206+00:00
+
+Verified2000COMPLETEm anifests:1000J2+1000J3, fullcandidategrids,53919policyshards,67181795397bytes. Producerexitednormally. ConsumerrestartedCPUvalidatedwriter,revalidatingretained1949archivesbeforefinishingremaining;itsloopcountertemporarilybelowretainedcountisNOTdataloss. Calibration35/40healthy,0disposableupdates. Data-buildmilestoneonly,noproductiontrainingoraccuracyclaim. Claimsregisterandcompleted_policy_pool.jsonupdated.
