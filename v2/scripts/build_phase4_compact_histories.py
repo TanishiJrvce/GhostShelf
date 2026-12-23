@@ -6,7 +6,8 @@ from pathlib import Path
 import time
 import numpy as np
 import torch
-from build_phase4_expanded_worlds import OUT, REPORT, registry, sha, dump
+from build_phase4_expanded_worlds import OUT, REPORT, registry, sha
+from phase4_atomic_progress import dump
 from calibrate_phase4_downstream import histories
 from phase4_history_data import reference_from_record
 from phase4_observed_history import compile_observations, score_observations

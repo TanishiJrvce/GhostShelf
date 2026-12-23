@@ -432,3 +432,7 @@ CPUstreamed/referencehistorygradientsmatch0bothsizes;actualGPUallcomponentsPASS.
 ## GPU timings complete; >24h cost reported before preflight — 2026-12-22T14:39:40.618202+00:00
 
 All12timingscomplete,weightsunchanged. MedianJ2H8/H16 194.846/396.848s;J3H8/H16 1147.241/2496.843s. Chosen16worldsproject40cal+40disposable32.152h;future500/1000/2000updates200.95/401.90/803.80h(notauthorized). GPUmemorymax397MiB;posteriorfilter/replaydominates,CPU/GPUportionnotisolated. WorkerpausedREPORT_PROJECTED_RUNTIME,0cal/0updates;actualruntimeNOWreported,markerSHAlinked,continuealreadyapprovedpreflightwithoutshrinking/changingsettings. B965/2000;compact963/7704histories. Docs/phase4_C2_GPU_timing_results.md.
+
+## Calibration35/40; compact consumer recovered — 2026-12-23T01:54:23.926572+00:00
+
+GPUpreflighthealthyPID27476,35/40calibrationsaved,0/40disposableupdates. B1997/2000,lastJ3candidate28/36. Consumerstopped1949archives/15592historiesonWinError5atomicprogressreplace;lasttarget/source/indexSHAandcountsverified. Preservedtrace/progress,changedONLYstoppedconsumerimporttolocalWindows-sharing-awareatomicJSONwriter. Actualdeny-deleteCPUtestPASS,permanentfailurestillraises,pendingpayloadretained;bounded5.1sbackofflogged. NewconsumerPID6808reusescachedarchives. No numerical/sourcechangeinactiveGPUorproducer. Docs/phase4_compact_progress_recovery.md.
