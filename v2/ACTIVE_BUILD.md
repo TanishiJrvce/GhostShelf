@@ -440,3 +440,7 @@ GPUpreflighthealthyPID27476,35/40calibrationsaved,0/40disposableupdates. B1997/2
 ## Expanded policy pool COMPLETE — 2026-12-23T01:55:17.940206+00:00
 
 Verified2000COMPLETEm anifests:1000J2+1000J3, fullcandidategrids,53919policyshards,67181795397bytes. Producerexitednormally. ConsumerrestartedCPUvalidatedwriter,revalidatingretained1949archivesbeforefinishingremaining;itsloopcountertemporarilybelowretainedcountisNOTdataloss. Calibration35/40healthy,0disposableupdates. Data-buildmilestoneonly,noproductiontrainingoraccuracyclaim. Claimsregisterandcompleted_policy_pool.jsonupdated.
+
+## Full compact history pool complete — 2026-12-23T03:27:29.077955+00:00
+
+ConsumerCOMPLETE2000archives/16000full156weekhistories,1000worldsperbasketsize;errorlogempty,repairedwritercompletednormally. Policy poolalreadyCOMPLETE2000. GPUcalibration37/40saved,0disposableupdates,worker27476active,395MiB/noerrors. No newproductiontraining.
